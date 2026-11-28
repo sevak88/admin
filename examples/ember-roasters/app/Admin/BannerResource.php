@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Admin;
+
+use App\Models\Banner;
+use Illuminate\Database\Eloquent\Model;
+use Sevak88\Admin\Fields\Boolean;
+use Sevak88\Admin\Fields\Date;
+use Sevak88\Admin\Fields\FileManager;
+use Sevak88\Admin\Fields\Select;
+use Sevak88\Admin\Fields\Text;
+use Sevak88\Admin\Fields\Url;
+use Sevak88\Admin\Resource;
+
+class BannerResource extends Resource
+{
+    public static function model(): string
+    {
+        return Banner::class;
+    }
+
+    public function icon(): string
+    {
+        return 'image';
+    }
+
+    public function title(Model $record): string
+    {
+        return (string) $record->getAttribute('title');
+    }
+
+    public function fields(): array
+    {
+        return [
+            Text::make('Title')->rules(['required', 'string', 'max:120'])->sortable()->searchable(),
+            Select::make('Placement')->options(self::PLACEMENTS)->badges(['home' => 'blue', 'shop' => 'purple', 'newsletter' => 'amber'])->default('home')->rules(['required']),
+            FileManager::make('Image')->disk('public')->root('media')->images()->rules(['required', 'max:5120'])
+                ->help('Pick a photo from the media library, or upload a new one. 1600 by 600 pixels works best.'),
+            Url::make('Link')->rules(['nullable', 'max:255'])->help('Where the banner leads, such as a product or a collection.'),
+            Boolean::make('Active', 'is_active'),
+            Date::make('Starts on', 'starts_on')->sortable(),
+            Date::make('Ends on', 'ends_on')->rules(['nullable', 'after_or_equal:starts_on'])->sortable(),
+        ];
+    }
+
+    private const PLACEMENTS = ['home' => 'Home page', 'shop' => 'Shop', 'newsletter' => 'Newsletter'];
+}

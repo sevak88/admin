@@ -24,3 +24,6 @@
 /testbench.yaml export-ignore
 /examples export-ignore
 /AGENTS.md export-ignore
+/ai-docs export-ignore
+/docs export-ignore
+/bin export-ignore

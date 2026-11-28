@@ -6,22 +6,8 @@ It needs PHP 8.4 or later and Laravel 12 or 13. Hosts do not need Node.
 
 ## Installation
 
-The package is installed from a private Git repository, so your machine needs access to it through an SSH key.
-
-Add the repository to your project's `composer.json`:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "git@github.com:sevak88/admin-app.git" }
-    ]
-}
-```
-
-Then install it:
-
 ```bash
-composer require sevak88/admin:^0.8
+composer require sevak88/admin
 php artisan admin:install
 ```
 
@@ -71,7 +57,7 @@ The generated policy allows every admin user, so tighten it if admins need diffe
 | Relationships | `BelongsTo`, `BelongsToMany`, `HasMany` |
 | Groups | `Repeater`, and `Tab` to split a form into sections |
 
-[`docs/fields.md`](docs/fields.md) explains when to use each one.
+The [documentation](https://github.com/sevak88/admin-docs) explains when to use each one, with screenshots.
 
 Each field type validates its own values, and only declared fields are ever read or written.
 
@@ -116,7 +102,7 @@ class Dashboard extends \Sevak88\Admin\Dashboard
 }
 ```
 
-Widgets are metric cards, trend and breakdown charts, record lists, progress bars, tables, notes and quick actions. Widgets over a resource read only the records it shows, and only appear for admins who can list it. Each widget loads its own data, and charts load their drawing code only when the dashboard has one. See [`docs/dashboard.md`](docs/dashboard.md).
+Widgets are metric cards, trend and breakdown charts, record lists, progress bars, tables, notes and quick actions. Widgets over a resource read only the records it shows, and only appear for admins who can list it. Each widget loads its own data, and charts load their drawing code only when the dashboard has one. See the [documentation](https://github.com/sevak88/admin-docs).
 
 ## Users and access
 
@@ -174,11 +160,20 @@ Views, language files and config work as soon as you edit them. A published fiel
 
 To add a new field or widget type, write a plugin. `examples/color-picker` in the repository is a complete one.
 
+To see the admin with realistic data, copy `examples/ember-roasters`, a small coffee shop with products, customers, orders and a dashboard, into a fresh Laravel app. Its README has the three commands.
+
 ## Icons and themes
 
 Set a resource's sidebar icon with `icon()`, using a name from `resources/js/lib/icons.ts`, such as `file-text` or `users`.
 
-The admin has light and dark themes. It follows the system setting until someone chooses, and the choice is remembered in that browser. Change the colours by overriding the `--admin-*` CSS variables.
+The admin has light and dark themes. It follows the system setting until someone chooses, and the choice is remembered in that browser. Give it your logo and accent colour in `.env`:
+
+```env
+ADMIN_LOGO=images/logo.svg
+ADMIN_BRAND_COLOR=#c2410c
+```
+
+For anything more, override the `--admin-*` CSS variables.
 
 ## Languages
 
@@ -187,7 +182,7 @@ All text is in language files. To add a language, create `lang/vendor/admin/{loc
 ```php
 'locales' => [
     'en' => 'English',
-    'ru' => 'Русский',
+    'de' => 'Deutsch',
 ],
 ```
 
@@ -206,9 +201,7 @@ The install command is safe to run again. It refreshes the compiled assets, adds
 
 ## Documentation
 
-[`docs/`](docs/README.md) has guides for people using the package: installation, creating a CRUD, fields, the dashboard, configuration and more.
-
-`ai-docs/` is the technical specification, written for developers and AI agents working on the package itself. Start with `ai-docs/README.md`.
+The [documentation](https://github.com/sevak88/admin-docs) has a guide for everything in this README and more: installation, a first CRUD, every field, filters, actions, exports, the history, the dashboard, roles, two-factor login, languages, branding, extending the admin and a configuration reference, with screenshots of each screen.
 
 ## License
 

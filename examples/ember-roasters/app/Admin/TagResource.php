@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Admin;
+
+use App\Models\Tag;
+use Illuminate\Database\Eloquent\Model;
+use Sevak88\Admin\Fields\Slug;
+use Sevak88\Admin\Fields\Text;
+use Sevak88\Admin\Resource;
+
+class TagResource extends Resource
+{
+    public static function model(): string
+    {
+        return Tag::class;
+    }
+
+    public function icon(): string
+    {
+        return 'tag';
+    }
+
+    public function title(Model $record): string
+    {
+        return (string) $record->getAttribute('name');
+    }
+
+    public function fields(): array
+    {
+        return [
+            Text::make('Name')->rules(['required', 'string', 'max:60'])->sortable()->searchable(),
+            Slug::make('Slug')->from('name')->unique()->rules(['required', 'max:60']),
+        ];
+    }
+}

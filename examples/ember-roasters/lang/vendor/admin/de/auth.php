@@ -1,0 +1,53 @@
+<?php
+
+return [
+    'failed' => 'Diese Zugangsdaten stimmen nicht mit unseren Daten überein.',
+    'throttle' => 'Zu viele Anmeldeversuche. Versuchen Sie es in :seconds Sekunden erneut.',
+
+    'login_heading' => 'Bei :app anmelden',
+    'email' => 'E-Mail',
+    'password' => 'Passwort',
+    'log_in' => 'Anmelden',
+    'log_out' => 'Abmelden',
+    'new_here' => 'Neu hier?',
+    'create_an_account' => 'Konto anlegen',
+
+    'register_heading' => 'Konto anlegen',
+    'name' => 'Name',
+    'confirm_password' => 'Passwort bestätigen',
+    'create_account' => 'Konto anlegen',
+    'have_account' => 'Sie haben schon ein Konto?',
+
+    'forgot_password' => 'Passwort vergessen?',
+    'forgot_heading' => 'Passwort zurücksetzen',
+    'forgot_intro' => 'Geben Sie Ihre E-Mail-Adresse ein, und wir senden Ihnen einen Link, mit dem Sie ein neues Passwort wählen.',
+    'send_reset_link' => 'Link senden',
+    'reset_link_sent' => 'Falls ein Konto diese E-Mail-Adresse verwendet, haben wir einen Link zum Zurücksetzen des Passworts gesendet.',
+    'back_to_login' => 'Zurück zur Anmeldung',
+    'reset_heading' => 'Neues Passwort wählen',
+    'new_password' => 'Neues Passwort',
+    'reset_password' => 'Passwort zurücksetzen',
+    'reset_invalid' => 'Dieser Link ist ungültig oder abgelaufen. Fordern Sie einen neuen an.',
+    'reset_done' => 'Ihr Passwort wurde zurückgesetzt. Sie können sich jetzt anmelden.',
+
+    'verify_heading' => 'E-Mail-Adresse bestätigen',
+    'verify_notice' => 'Wir haben einen Bestätigungslink an :email gesendet. Öffnen Sie ihn, um Ihr Konto fertig einzurichten.',
+    'verify_resend' => 'Neuen Link senden',
+    'verify_resent' => 'Wir haben einen neuen Bestätigungslink gesendet.',
+    'verify_required' => 'Bestätigen Sie Ihre E-Mail-Adresse, um fortzufahren.',
+
+    'two_factor_heading' => 'Zwei-Faktor-Authentifizierung',
+    'two_factor_authenticator_notice' => 'Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.',
+    'two_factor_email_notice' => 'Wir haben einen 6-stelligen Code an :email gesendet. Geben Sie ihn ein, um die Anmeldung abzuschließen.',
+    'two_factor_recovery_notice' => 'Geben Sie einen der Wiederherstellungscodes ein, die Sie beim Einschalten der Zwei-Faktor-Authentifizierung gesichert haben. Jeder Code funktioniert einmal.',
+    'two_factor_code' => 'Code',
+    'two_factor_recovery_code' => 'Wiederherstellungscode',
+    'two_factor_verify' => 'Bestätigen',
+    'two_factor_use_recovery' => 'Wiederherstellungscode verwenden',
+    'two_factor_use_code' => 'Stattdessen einen Code verwenden',
+    'two_factor_resend' => 'Neuen Code senden',
+    'two_factor_resent' => 'Wir haben Ihnen einen neuen Code gesendet.',
+    'two_factor_resend_wait' => 'Vor weniger als einer Minute wurde ein Code gesendet. Sehen Sie in Ihr Postfach oder versuchen Sie es gleich noch einmal.',
+    'two_factor_invalid' => 'Dieser Code ist ungültig. Prüfen Sie ihn und versuchen Sie es erneut.',
+    'two_factor_expired' => 'Die Anmeldung hat zu lange gedauert. Melden Sie sich erneut an.',
+];

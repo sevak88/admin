@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.25.2
+
+### Changed
+
+- The package is published on Packagist as `sevak88/admin`, from the public repository `github.com/sevak88/admin`: install it with `composer require sevak88/admin`.
+- Tagged archives, which Composer installs, no longer include `ai-docs/` and `docs/`.
+
+### Added
+
+- `examples/ember-roasters` in the repository: a demo coffee shop with categories, tags, products with a recycle bin, customers, four months of orders and a dashboard, with list filters, record and bulk actions, exports, history, duplicating, a translatable tagline, a dependent shipping field, banners that pick images from a shared file library, a star rating field of its own, a dashboard slot and a complete German translation of the admin, ready to copy into a fresh Laravel app.
+
 ## 0.25.1
 
 ### Fixed
