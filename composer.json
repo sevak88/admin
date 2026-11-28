@@ -4,6 +4,12 @@
     "type": "library",
     "description": "A scalable CRUD admin for Laravel models.",
     "license": "MIT",
+    "homepage": "https://admin.webtop.us",
+    "support": {
+        "docs": "https://admin.webtop.us/docs/",
+        "source": "https://github.com/sevak88/admin",
+        "issues": "https://github.com/sevak88/admin/issues"
+    },
     "keywords": [
         "laravel",
         "admin",

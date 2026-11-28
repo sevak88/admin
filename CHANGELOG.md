@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.3
+
+### Changed
+
+- The README and the Packagist page link to the documentation at https://admin.webtop.us, with screenshots of every screen.
+
 ## 0.25.2
 
 ### Changed

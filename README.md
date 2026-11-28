@@ -4,6 +4,8 @@ A CRUD admin for Laravel models. Point it at a model and get a searchable list, 
 
 It needs PHP 8.4 or later and Laravel 12 or 13. Hosts do not need Node.
 
+**Documentation, with screenshots of every screen: [admin.webtop.us](https://admin.webtop.us)**
+
 ## Installation
 
 ```bash
@@ -57,7 +59,7 @@ The generated policy allows every admin user, so tighten it if admins need diffe
 | Relationships | `BelongsTo`, `BelongsToMany`, `HasMany` |
 | Groups | `Repeater`, and `Tab` to split a form into sections |
 
-The [documentation](https://github.com/sevak88/admin-docs) explains when to use each one, with screenshots.
+The [fields guide](https://admin.webtop.us/docs/fields/) explains when to use each one, with screenshots.
 
 Each field type validates its own values, and only declared fields are ever read or written.
 
@@ -102,7 +104,7 @@ class Dashboard extends \Sevak88\Admin\Dashboard
 }
 ```
 
-Widgets are metric cards, trend and breakdown charts, record lists, progress bars, tables, notes and quick actions. Widgets over a resource read only the records it shows, and only appear for admins who can list it. Each widget loads its own data, and charts load their drawing code only when the dashboard has one. See the [documentation](https://github.com/sevak88/admin-docs).
+Widgets are metric cards, trend and breakdown charts, record lists, progress bars, tables, notes and quick actions. Widgets over a resource read only the records it shows, and only appear for admins who can list it. Each widget loads its own data, and charts load their drawing code only when the dashboard has one. See [the dashboard guide](https://admin.webtop.us/docs/dashboard/).
 
 ## Users and access
 
@@ -201,7 +203,7 @@ The install command is safe to run again. It refreshes the compiled assets, adds
 
 ## Documentation
 
-The [documentation](https://github.com/sevak88/admin-docs) has a guide for everything in this README and more: installation, a first CRUD, every field, filters, actions, exports, the history, the dashboard, roles, two-factor login, languages, branding, extending the admin and a configuration reference, with screenshots of each screen.
+The [documentation](https://admin.webtop.us/docs/) has a guide for everything in this README and more: installation, a first CRUD, every field, filters, actions, exports, the history, the dashboard, roles, two-factor login, languages, branding, extending the admin and a configuration reference, with screenshots of each screen.
 
 ## License
 
