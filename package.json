@@ -1,0 +1,31 @@
+{
+    "name": "@sevak88/admin",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vue-tsc --noEmit && vite build && vite build --config vite.editor.config.ts && ADMIN_EDITOR=quill vite build --config vite.editors.config.ts && ADMIN_EDITOR=suneditor vite build --config vite.editors.config.ts && vite build --config vite.charts.config.ts",
+        "dev": "vite build --watch",
+        "types:check": "vue-tsc --noEmit",
+        "build:example": "vite build --config examples/color-picker/vite.config.js"
+    },
+    "dependencies": {
+        "@tiptap/pm": "^3.32.2",
+        "@tiptap/starter-kit": "^3.32.2",
+        "@tiptap/vue-3": "^3.32.2",
+        "chart.js": "^4.6.1",
+        "lucide-vue-next": "^1.0.0",
+        "quill": "^2.0.3",
+        "suneditor": "^3.4.3",
+        "vue": "^3.5.44",
+        "vue-router": "^5.4.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.3.3",
+        "@types/node": "^26.6.6",
+        "@vitejs/plugin-vue": "^6.0.10",
+        "tailwindcss": "^4.3.3",
+        "typescript": "^6.0.3",
+        "vite": "^8.3.5",
+        "vue-tsc": "^3.3.14"
+    }
+}

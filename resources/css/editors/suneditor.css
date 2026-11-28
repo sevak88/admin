@@ -1,0 +1,135 @@
+/*
+ * SunEditor in the admin's colours, for light and dark themes. Loaded with dist/admin-editor-suneditor.js.
+ *
+ * SunEditor reads its colours from --se-* properties, so these point them at the admin's own.
+ */
+.admin-suneditor .sun-editor,
+.admin-suneditor .sun-editor-editable,
+.sun-editor-carrier-wrapper {
+    --se-caret-color: var(--admin-ink);
+    --se-placeholder-color: var(--admin-muted);
+    --se-edit-font-color: var(--admin-ink);
+    --se-edit-font-pre: var(--admin-ink);
+    --se-edit-font-quote: var(--admin-muted);
+    --se-edit-background-color: var(--admin-surface);
+    --se-edit-background-pre: var(--admin-raised);
+    --se-edit-border-light: var(--admin-line);
+    --se-edit-border-dark: var(--admin-line);
+    --se-edit-border-dark-n1: var(--admin-line);
+    --se-edit-border-dark-n2: var(--admin-line);
+    --se-edit-anchor: var(--admin-accent);
+    --se-edit-anchor-on-back: var(--admin-accent-soft);
+    --se-edit-anchor-on-font: var(--admin-accent);
+    --se-edit-hr-color: var(--admin-line);
+    --se-edit-hr-on-back: var(--admin-accent-soft);
+    --se-edit-active: var(--admin-accent);
+    --se-edit-hover: var(--admin-accent-soft);
+    --se-edit-outline: var(--admin-line);
+
+    --se-main-out-color: var(--admin-raised);
+    --se-main-color: var(--admin-ink);
+    --se-main-color-lighter: var(--admin-muted);
+    --se-main-background-color: var(--admin-raised);
+    --se-main-font-color: var(--admin-ink);
+    --se-main-divider-color: var(--admin-line);
+    --se-main-border-color: var(--admin-line);
+    --se-main-outline-color: var(--admin-line);
+    --se-main-shadow-color: var(--admin-edge-shadow);
+    --se-code-view-color: var(--admin-ink);
+    --se-code-view-background-color: var(--admin-surface);
+    --se-code-view-line-color: var(--admin-muted);
+    --se-code-view-line-background-color: var(--admin-raised);
+    --se-statusbar-font-color: var(--admin-muted);
+    --se-dropdown-font-color: var(--admin-ink);
+
+    --se-hover-color: var(--admin-ink);
+    --se-hover-light-color: var(--admin-surface);
+    --se-hover-light2-color: var(--admin-surface);
+    --se-hover-light3-color: var(--admin-line);
+    --se-hover-dark-color: var(--admin-line);
+    --se-hover-dark2-color: var(--admin-line);
+    --se-hover-dark3-color: var(--admin-muted);
+
+    --se-active-color: var(--admin-accent);
+    --se-active-hover-color: var(--admin-accent);
+    --se-active-dark-color: var(--admin-accent);
+    --se-active-dark2-color: var(--admin-accent);
+    --se-active-dark3-color: var(--admin-accent);
+    --se-active-dark4-color: var(--admin-accent);
+    --se-active-dark5-color: var(--admin-accent);
+    --se-active-font-color: var(--admin-accent-ink);
+    --se-btn-primary-color: var(--admin-accent-ink);
+    --se-active-light-color: var(--admin-accent-soft);
+    --se-active-light2-color: var(--admin-accent-soft);
+    --se-active-light3-color: var(--admin-accent-soft);
+    --se-active-light4-color: var(--admin-accent-soft);
+    --se-active-light5-color: var(--admin-accent-soft);
+    --se-active-light6-color: var(--admin-accent-soft);
+
+    --se-modal-background-color: var(--admin-surface);
+    --se-modal-color: var(--admin-ink);
+    --se-modal-border-color: var(--admin-line);
+    --se-modal-anchor-color: var(--admin-accent);
+    --se-modal-preview-color: var(--admin-muted);
+    --se-modal-file-input-background-color: var(--admin-raised);
+    --se-modal-input-disabled-color: var(--admin-muted);
+    --se-modal-input-disabled-background-color: var(--admin-canvas);
+    --se-controller-background-color: var(--admin-surface);
+    --se-controller-border-color: var(--admin-line);
+    --se-controller-color: var(--admin-ink);
+    --se-select-menu-hover-bg: var(--admin-raised);
+    --se-select-menu-active-bg: var(--admin-accent-soft);
+    --se-input-btn-border-color: var(--admin-line);
+    --se-error-color: var(--admin-danger);
+    --se-success-color: var(--admin-success);
+}
+
+/* Dialogs and menus open in a carrier on the body, outside the editor. */
+.sun-editor-carrier-wrapper,
+.sun-editor-carrier-wrapper .se-modal-content input {
+    font-family: inherit;
+}
+
+.sun-editor-carrier-wrapper .se-modal-content {
+    border-radius: 0.5rem;
+}
+
+/* Controls for markup the server removes: image links, alignment and captions. Full HTML fields keep alignment and captions. */
+.sun-editor-carrier-wrapper .se-modal-tabs,
+.sun-editor-carrier-wrapper:not(.admin-suneditor-full) .se-figure-align,
+/* More specific than SunEditor's own rule for these labels, which shows them. */
+.sun-editor-carrier-wrapper:not(.admin-suneditor-full) .se-modal-area .se-modal-inner .se-modal-form-footer label:has(._se_image_check_caption) {
+    display: none;
+}
+
+/* The admin draws the border and focus ring around the editor. */
+.admin-suneditor .sun-editor {
+    border: 0;
+    border-radius: 0;
+    font-family: inherit;
+}
+
+.admin-suneditor .sun-editor .se-toolbar {
+    outline: 0;
+    border-bottom: 1px solid var(--admin-line);
+    background: var(--admin-raised);
+}
+
+.admin-suneditor .sun-editor-editable {
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.admin-suneditor .sun-editor .se-wrapper .se-code-viewer {
+    font-size: 0.75rem;
+}
+
+.admin-suneditor-disabled .sun-editor .se-toolbar {
+    display: none;
+}
+
+.admin-suneditor-disabled .sun-editor-editable {
+    background: var(--admin-canvas);
+    color: var(--admin-muted);
+}

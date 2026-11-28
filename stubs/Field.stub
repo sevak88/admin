@@ -1,0 +1,42 @@
+<?php
+
+namespace {{ namespace }};
+
+use Sevak88\Admin\Fields\Field;
+
+/**
+ * Use it in a resource like any field: {{ class }}::make('Label').
+ */
+class {{ class }} extends Field
+{
+    /**
+     * The component in resources/admin/fields/{{ class }}Field.vue, registered by its file name.
+     */
+    public function component(): string
+    {
+        return '{{ component }}';
+    }
+
+    /**
+     * Extra data for the component, which reads it as field.meta.
+     *
+     * Pass any text the component shows through __() here, because components
+     * cannot read your language files.
+     *
+     * @return array<string, mixed>
+     */
+    public function meta(): array
+    {
+        return [];
+    }
+
+    /**
+     * Rules every value must pass, whatever a resource adds with rules().
+     *
+     * @return array<int, mixed>
+     */
+    protected function typeRules(): array
+    {
+        return ['string', 'max:255'];
+    }
+}

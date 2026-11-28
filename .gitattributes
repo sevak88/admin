@@ -1,0 +1,26 @@
+* text=auto eol=lf
+
+/.github export-ignore
+/tests export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/phpstan.neon export-ignore
+/phpunit.xml export-ignore
+/pint.json export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/resources/css export-ignore
+/resources/js/*.ts export-ignore
+/resources/js/*.vue export-ignore
+/resources/js/components export-ignore
+/resources/js/lib export-ignore
+/resources/js/editors export-ignore
+/resources/js/pages export-ignore
+/tsconfig.json export-ignore
+/vite.config.ts export-ignore
+/vite.editor.config.ts export-ignore
+/vite.editors.config.ts export-ignore
+/vite.charts.config.ts export-ignore
+/testbench.yaml export-ignore
+/examples export-ignore
+/AGENTS.md export-ignore

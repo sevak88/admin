@@ -1,0 +1,34 @@
+<?php
+
+namespace Sevak88\Admin\Http\Controllers;
+
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Sevak88\Admin\Admin;
+use Sevak88\Admin\Http\Resources\ResourceDefinitionResource;
+use Sevak88\Admin\Resource;
+
+class ResourceController
+{
+    /**
+     * List the resources the current user may browse.
+     */
+    public function index(Admin $admin): AnonymousResourceCollection
+    {
+        $resources = array_values(array_filter(
+            $admin->registeredResources(),
+            fn (Resource $resource): bool => $resource->permits('viewAny'),
+        ));
+
+        return ResourceDefinitionResource::collection($resources);
+    }
+
+    /**
+     * Describe one resource and its fields.
+     */
+    public function show(Resource $adminResource): ResourceDefinitionResource
+    {
+        $adminResource->authorizeAbility('viewAny');
+
+        return new ResourceDefinitionResource($adminResource);
+    }
+}

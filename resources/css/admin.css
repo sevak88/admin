@@ -1,0 +1,380 @@
+@import 'tailwindcss' source(none);
+
+@source '../js';
+@source '../views';
+
+:root {
+    color-scheme: light;
+    --admin-canvas: #e6ebf2;
+    --admin-surface: #ffffff;
+    --admin-raised: #f6f8fc;
+    --admin-overlay: #ffffff;
+    --admin-overlay-hover: #f6f8fc;
+    --admin-ink: #111a2b;
+    --admin-muted: #526079;
+    --admin-line: #dbe2ee;
+    --admin-line-soft: #e9eef5;
+    --admin-accent: #2f5fe0;
+    --admin-accent-ink: #ffffff;
+    --admin-accent-soft: #e6edfd;
+    --admin-danger: #c22a35;
+    --admin-danger-soft: #fce9ea;
+    --admin-success: #127a4a;
+    --admin-success-soft: #e1f4ea;
+    --admin-warning: #8a5100;
+    --admin-warning-soft: #fdf0d6;
+    --admin-violet: #7442d8;
+    --admin-violet-soft: #efe8fc;
+    --admin-sidebar: #111c35;
+    --admin-sidebar-ink: #b3bed3;
+    --admin-sidebar-active: #22335a;
+    --admin-sidebar-strong: #ffffff;
+    --admin-chart-1: var(--admin-accent);
+    --admin-chart-2: #12a28f;
+    --admin-chart-3: #d99a0b;
+    --admin-chart-4: #8b5cf6;
+    --admin-chart-5: #e5487a;
+    --admin-chart-6: #1aa5d1;
+    --admin-chart-7: #ee7a2e;
+    --admin-chart-8: #64748b;
+    --admin-shadow: 0 1px 2px rgb(20 36 58 / 0.06), 0 4px 16px rgb(20 36 58 / 0.05);
+    --admin-control-shadow: 0 1px 2px rgb(20 36 58 / 0.05);
+    --admin-card-shadow: 0 1px 2px rgb(20 36 58 / 0.04);
+    --admin-overlay-shadow: 0 2px 6px rgb(20 36 58 / 0.06), 0 12px 32px rgb(20 36 58 / 0.12);
+    --admin-edge-shadow: rgb(20 36 58 / 0.16);
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --admin-canvas: #0f1526;
+    --admin-surface: #161e33;
+    --admin-raised: #1d2740;
+    --admin-overlay: #212b46;
+    --admin-overlay-hover: #2c3854;
+    --admin-ink: #e8edf6;
+    --admin-muted: #a1adc4;
+    --admin-line: #2c3854;
+    --admin-line-soft: #232d46;
+    --admin-accent: #91b1ff;
+    --admin-accent-ink: #0b1222;
+    --admin-accent-soft: #25365e;
+    --admin-danger: #ff8f96;
+    --admin-danger-soft: #4a2230;
+    --admin-success: #5fd49b;
+    --admin-success-soft: #173a2e;
+    --admin-warning: #f0c363;
+    --admin-warning-soft: #3d321b;
+    --admin-violet: #c3a6ff;
+    --admin-violet-soft: #33295a;
+    --admin-sidebar: #161e33;
+    --admin-sidebar-ink: #a9b5cc;
+    --admin-sidebar-active: #22335a;
+    --admin-sidebar-strong: #ffffff;
+    --admin-chart-1: var(--admin-accent);
+    --admin-chart-2: #3fd2bd;
+    --admin-chart-3: #f5c451;
+    --admin-chart-4: #b69cff;
+    --admin-chart-5: #ff7fa6;
+    --admin-chart-6: #5cc8ee;
+    --admin-chart-7: #ff9f5c;
+    --admin-chart-8: #9aa8bd;
+    --admin-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+    --admin-control-shadow: none;
+    --admin-card-shadow: none;
+    --admin-overlay-shadow: 0 4px 12px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.4);
+    --admin-edge-shadow: rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        color-scheme: dark;
+        --admin-canvas: #0f1526;
+        --admin-surface: #161e33;
+        --admin-raised: #1d2740;
+        --admin-overlay: #212b46;
+        --admin-overlay-hover: #2c3854;
+        --admin-ink: #e8edf6;
+        --admin-muted: #a1adc4;
+        --admin-line: #2c3854;
+        --admin-line-soft: #232d46;
+        --admin-accent: #91b1ff;
+        --admin-accent-ink: #0b1222;
+        --admin-accent-soft: #25365e;
+        --admin-danger: #ff8f96;
+        --admin-danger-soft: #4a2230;
+        --admin-success: #5fd49b;
+        --admin-success-soft: #173a2e;
+        --admin-warning: #f0c363;
+        --admin-warning-soft: #3d321b;
+        --admin-violet: #c3a6ff;
+        --admin-violet-soft: #33295a;
+        --admin-sidebar: #161e33;
+        --admin-sidebar-ink: #a9b5cc;
+        --admin-sidebar-active: #22335a;
+        --admin-sidebar-strong: #ffffff;
+        --admin-chart-1: var(--admin-accent);
+        --admin-chart-2: #3fd2bd;
+        --admin-chart-3: #f5c451;
+        --admin-chart-4: #b69cff;
+        --admin-chart-5: #ff7fa6;
+        --admin-chart-6: #5cc8ee;
+        --admin-chart-7: #ff9f5c;
+        --admin-chart-8: #9aa8bd;
+        --admin-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+        --admin-control-shadow: none;
+        --admin-card-shadow: none;
+        --admin-overlay-shadow: 0 4px 12px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.4);
+        --admin-edge-shadow: rgb(0 0 0 / 0.55);
+    }
+}
+
+@theme inline {
+    --color-canvas: var(--admin-canvas);
+    --color-surface: var(--admin-surface);
+    --color-raised: var(--admin-raised);
+    --color-overlay: var(--admin-overlay);
+    --color-overlay-hover: var(--admin-overlay-hover);
+    --color-ink: var(--admin-ink);
+    --color-muted: var(--admin-muted);
+    --color-line: var(--admin-line);
+    --color-line-soft: var(--admin-line-soft);
+    --color-accent: var(--admin-accent);
+    --color-accent-ink: var(--admin-accent-ink);
+    --color-accent-soft: var(--admin-accent-soft);
+    --color-danger: var(--admin-danger);
+    --color-danger-soft: var(--admin-danger-soft);
+    --color-success: var(--admin-success);
+    --color-success-soft: var(--admin-success-soft);
+    --color-warning: var(--admin-warning);
+    --color-warning-soft: var(--admin-warning-soft);
+    --color-violet: var(--admin-violet);
+    --color-violet-soft: var(--admin-violet-soft);
+    --color-sidebar: var(--admin-sidebar);
+    --color-sidebar-ink: var(--admin-sidebar-ink);
+    --color-sidebar-active: var(--admin-sidebar-active);
+    --color-sidebar-strong: var(--admin-sidebar-strong);
+    /* Chart series without a colour of their own take these in turn. */
+    --color-chart-1: var(--admin-chart-1);
+    --color-chart-2: var(--admin-chart-2);
+    --color-chart-3: var(--admin-chart-3);
+    --color-chart-4: var(--admin-chart-4);
+    --color-chart-5: var(--admin-chart-5);
+    --color-chart-6: var(--admin-chart-6);
+    --color-chart-7: var(--admin-chart-7);
+    --color-chart-8: var(--admin-chart-8);
+    /* Depth: controls sit on a card, cards sit on the canvas, the shell floats, and overlays float above everything. */
+    --shadow-control: var(--admin-control-shadow);
+    --shadow-card: var(--admin-card-shadow);
+    --shadow-panel: var(--admin-shadow);
+    --shadow-overlay: var(--admin-overlay-shadow);
+}
+
+/*
+ * Type scale on system fonts, about 1.25 from a 14px body: 12 for labels, 14 body, 16 card titles, 28 page titles.
+ * Hierarchy comes from weight and colour as much as size.
+ */
+@theme {
+    --text-2xl: 1.75rem;
+    --text-2xl--line-height: 1.2;
+}
+
+/* A dialog's entrance: a short fade with a slight drop and scale, skipped for reduced motion. */
+@keyframes admin-pop-in {
+    from {
+        opacity: 0;
+        transform: translateY(-0.5rem) scale(0.98);
+    }
+}
+
+@layer components {
+    @media (prefers-reduced-motion: no-preference) {
+        .admin-pop-in {
+            animation: admin-pop-in 180ms ease-out;
+        }
+    }
+}
+
+@layer base {
+    body {
+        background-color: var(--admin-canvas);
+        color: var(--admin-ink);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2 {
+        text-wrap: balance;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--admin-accent);
+        outline-offset: 2px;
+    }
+
+    dialog::backdrop {
+        background-color: rgb(10 18 28 / 0.5);
+    }
+}
+
+/*
+ * The auth pages and the sidebar print both brand logos when admin.brand sets two,
+ * and show the one for the current theme: the chosen one, or the device's when none is chosen.
+ */
+@layer components {
+    [data-admin-logo='dark'] {
+        display: none;
+    }
+
+    :root[data-theme='dark'] [data-admin-logo='light'] {
+        display: none;
+    }
+
+    :root[data-theme='dark'] [data-admin-logo='dark'] {
+        display: block;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) [data-admin-logo='light'] {
+            display: none;
+        }
+
+        :root:not([data-theme='light']) [data-admin-logo='dark'] {
+            display: block;
+        }
+    }
+}
+
+/*
+ * Browsers do not draw box-shadow or borders on sticky cells in a collapsed
+ * table, so the actions column draws its divider and shadow with pseudo-elements.
+ */
+@layer components {
+    .admin-actions-cell {
+        position: sticky;
+        right: 0;
+        z-index: 1;
+    }
+
+    .admin-actions-cell::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        left: 0;
+        width: 1px;
+        background-color: var(--admin-line);
+    }
+
+    .admin-actions-cell::before {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        left: -14px;
+        width: 14px;
+        pointer-events: none;
+        background: linear-gradient(to left, var(--admin-edge-shadow), transparent);
+        opacity: 0;
+        transition: opacity 150ms;
+    }
+
+    .admin-actions-cell.has-edge-shadow::before {
+        opacity: 1;
+    }
+}
+
+/*
+ * Rich text, in the editor and on the detail page. Tailwind's reset removes
+ * list markers and heading sizes, so they are restored here with the theme tokens.
+ */
+@layer components {
+    .admin-rich-text {
+        overflow-wrap: anywhere;
+        line-height: 1.6;
+    }
+
+    .admin-rich-text > * + * {
+        margin-top: 0.75em;
+    }
+
+    .admin-rich-text h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .admin-rich-text h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    .admin-rich-text h4 {
+        font-weight: 600;
+    }
+
+    .admin-rich-text ul {
+        list-style: disc;
+        padding-left: 1.5em;
+    }
+
+    .admin-rich-text ol {
+        list-style: decimal;
+        padding-left: 1.5em;
+    }
+
+    .admin-rich-text li > p {
+        margin: 0;
+    }
+
+    .admin-rich-text blockquote {
+        border-left: 3px solid var(--admin-line);
+        padding-left: 1em;
+        color: var(--admin-muted);
+    }
+
+    .admin-rich-text a {
+        color: var(--admin-accent);
+        text-decoration: underline;
+    }
+
+    /* Hosts' own image classes, such as w-100, mean nothing here, so images always fit the box. */
+    .admin-rich-text img {
+        display: block;
+        max-width: 100%;
+        max-height: 20rem;
+        height: auto;
+        border-radius: 0.25rem;
+    }
+
+    .admin-rich-text .ProseMirror-selectednode {
+        outline: 2px solid var(--admin-accent);
+    }
+
+    .admin-rich-text code {
+        border-radius: 0.25rem;
+        background-color: var(--admin-raised);
+        padding: 0.1em 0.3em;
+        font-size: 0.9em;
+    }
+
+    .admin-rich-text pre {
+        overflow-x: auto;
+        border-radius: 0.375rem;
+        background-color: var(--admin-raised);
+        padding: 0.75em 1em;
+    }
+
+    .admin-rich-text pre code {
+        background: none;
+        padding: 0;
+    }
+
+    .admin-rich-text hr {
+        border-color: var(--admin-line);
+    }
+
+    .admin-rich-text .ProseMirror {
+        min-height: 10rem;
+        outline: none;
+    }
+}

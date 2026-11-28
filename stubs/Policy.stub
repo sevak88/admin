@@ -1,0 +1,33 @@
+<?php
+
+namespace {{ namespace }};
+
+{{ imports }}
+
+class {{ class }}
+{
+    public function viewAny(AdminUser $user): bool
+    {
+        return true;
+    }
+
+    public function view(AdminUser $user, {{ model }} ${{ variable }}): bool
+    {
+        return true;
+    }
+
+    public function create(AdminUser $user): bool
+    {
+        return true;
+    }
+
+    public function update(AdminUser $user, {{ model }} ${{ variable }}): bool
+    {
+        return true;
+    }
+
+    public function delete(AdminUser $user, {{ model }} ${{ variable }}): bool
+    {
+        return true;
+    }
+}

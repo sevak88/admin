@@ -1,0 +1,88 @@
+<?php
+
+namespace Sevak88\Admin\Http\Resources;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Sevak88\Admin\Actions\Action;
+use Sevak88\Admin\Fields\FieldContext;
+use Sevak88\Admin\RecordAction;
+use Sevak88\Admin\Resource;
+use Sevak88\Admin\Support\Trash;
+
+/**
+ * @property Model $resource
+ */
+class RecordResource extends JsonResource
+{
+    /** @var string|null */
+    public static $wrap = 'data';
+
+    public function __construct(
+        Model $record,
+        private readonly Resource $adminResource,
+        private readonly FieldContext $context,
+    ) {
+        parent::__construct($record);
+    }
+
+    /**
+     * Only declared fields are exposed, never the whole model.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        $fields = [];
+        $labels = [];
+        $isReadContext = $this->context === FieldContext::Index || $this->context === FieldContext::Detail;
+        $hidden = $this->adminResource->hiddenAttributesFor($this->resource);
+
+        foreach ($this->adminResource->fieldsFor($this->context) as $field) {
+            // Lists and pages leave out a value its condition hides. A form keeps it, so the field can show again.
+            if ($isReadContext && in_array($field->attribute, $hidden, true)) {
+                $fields[$field->attribute] = null;
+
+                continue;
+            }
+
+            $fields[$field->attribute] = $field->resolve($this->resource);
+
+            $label = $field->resolveLabel($this->resource);
+
+            // A map of key => text is sent as an object, because JsonResource renumbers arrays with numeric keys.
+            if ($label !== null) {
+                $labels[$field->attribute] = is_array($label) ? (object) $label : $label;
+            }
+        }
+
+        // A soft deleted record can only be read, restored or deleted for good, so nothing else is offered.
+        $isTrashed = Trash::isTrashed($this->resource);
+
+        return [
+            'id' => $this->resource->getRouteKey(),
+            'title' => $this->adminResource->title($this->resource),
+            'fields' => $fields,
+            'labels' => $labels,
+            'hidden' => $hidden,
+            'trashed' => $isTrashed,
+            'deleted_at' => Trash::deletedAt($this->resource),
+            'abilities' => [
+                'view' => $this->adminResource->allows(RecordAction::View, $this->resource),
+                'update' => ! $isTrashed && $this->adminResource->allows(RecordAction::Update, $this->resource),
+                'delete' => ! $isTrashed && $this->adminResource->allows(RecordAction::Delete, $this->resource),
+                'restore' => $this->adminResource->allowsTrashAction(RecordAction::Restore, $this->resource),
+                'force_delete' => $this->adminResource->allowsTrashAction(RecordAction::ForceDelete, $this->resource),
+                'duplicate' => ! $isTrashed && $this->adminResource->duplicateFor($request->user(), $this->resource) !== null,
+                'audit' => $isReadContext && $this->adminResource->auditVisibleTo($request->user(), $this->resource),
+            ],
+            'actions' => $isReadContext && ! $isTrashed
+                ? array_map(
+                    fn (Action $action): array => $action->toDefinition($this->resource),
+                    $this->adminResource->recordActionsFor($request->user(), $this->resource),
+                )
+                : [],
+        ];
+    }
+}

@@ -1,0 +1,39 @@
+<!-- The {{ class }} field. The admin registers it as {{ component }}, from this file's name. -->
+<script setup>
+import { computed } from 'vue';
+
+/**
+ * One component shows the field everywhere: mode is index on lists, detail on
+ * the record page and form on create and edit forms. Emit update:modelValue
+ * with the new value. Values set in the PHP class's meta() are in field.meta.
+ */
+const props = defineProps({
+    field: { type: Object, required: true },
+    mode: { type: String, required: true },
+    modelValue: { type: null, default: null },
+    inputId: { type: String, default: undefined },
+    describedBy: { type: String, default: undefined },
+    invalid: { type: Boolean, default: false },
+});
+
+const emit = defineEmits(['update:modelValue']);
+
+const { inputClasses, t } = window.Admin;
+const hasValue = computed(() => props.modelValue !== null && props.modelValue !== '');
+</script>
+
+<template>
+    <input
+        v-if="mode === 'form'"
+        :id="inputId"
+        type="text"
+        :class="inputClasses"
+        :value="modelValue ?? ''"
+        :disabled="field.readonly"
+        :aria-invalid="invalid || undefined"
+        :aria-describedby="describedBy"
+        @input="emit('update:modelValue', $event.target.value || null)"
+    />
+    <span v-else-if="hasValue">{{ modelValue }}</span>
+    <span v-else>{{ t('empty') }}</span>
+</template>

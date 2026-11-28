@@ -1,0 +1,26 @@
+<?php
+
+namespace Sevak88\Admin\Facades;
+
+use Illuminate\Support\Facades\Facade;
+use Sevak88\Admin\Admin as AdminManager;
+use Sevak88\Admin\Resource as AdminResource;
+
+/**
+ * @method static AdminManager resources(array<int, class-string<AdminResource>> $resources)
+ * @method static array<int, AdminResource> registeredResources()
+ * @method static AdminResource|null findResource(string $uriKey)
+ * @method static AdminManager script(string $name, string $source)
+ * @method static AdminManager style(string $name, string $source)
+ * @method static array<int, string> scriptUrls()
+ * @method static array<int, string> styleUrls()
+ *
+ * @see AdminManager
+ */
+class Admin extends Facade
+{
+    protected static function getFacadeAccessor(): string
+    {
+        return AdminManager::class;
+    }
+}

@@ -1,0 +1,386 @@
+<?php
+
+use Sevak88\Admin\Models\AdminUser;
+use Sevak88\Admin\Roles\AdminRoleResource;
+use Sevak88\Admin\Users\AdminUserResource;
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Path
+    |--------------------------------------------------------------------------
+    |
+    | The URI prefix for every admin route, including the API. The admin is
+    | served from this path, and its API from this path followed by /api.
+    |
+    */
+
+    'path' => env('ADMIN_PATH', 'admin-app'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Domain
+    |--------------------------------------------------------------------------
+    |
+    | The domain where the admin is available. Leave this null to serve it
+    | from the host application's main domain.
+    |
+    */
+
+    'domain' => env('ADMIN_DOMAIN'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Middleware
+    |--------------------------------------------------------------------------
+    |
+    | The middleware applied to every admin route. The package adds its own
+    | authentication and viewAdmin gate checks after these.
+    |
+    */
+
+    'middleware' => ['web'],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Guard
+    |--------------------------------------------------------------------------
+    |
+    | The authentication guard for the admin. The package registers it, with
+    | the user model below, so admin logins stay separate from the host
+    | application's users. A guard with this name in config/auth.php is
+    | used as it stands.
+    |
+    */
+
+    'guard' => 'admin',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin User Model
+    |--------------------------------------------------------------------------
+    |
+    | The model that logs in to the admin. If you change it, also define the
+    | viewAdmin gate, because the default gate only accepts AdminUser.
+    |
+    */
+
+    'user_model' => AdminUser::class,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Brand
+    |--------------------------------------------------------------------------
+    |
+    | Logo images for the sidebar and the auth pages, in place of the first
+    | letter of the application's name. Each value is a full URL or a path
+    | inside the public folder, such as images/logo.svg. logo shows in the
+    | light theme and logo_dark in the dark theme. When only one is set, it
+    | is used for both. The sidebar is dark navy in both themes, so it shows
+    | logo_dark.
+    |
+    | color sets the accent of buttons, links and the first chart colour,
+    | as a hex value such as #0f766e, and color_dark the same for the dark
+    | theme. When only one is set, the other theme gets a lighter or darker
+    | shade of it. Each is adjusted just enough to keep text readable.
+    |
+    */
+
+    'brand' => [
+        'logo' => env('ADMIN_LOGO'),
+        'logo_dark' => env('ADMIN_LOGO_DARK'),
+        'color' => env('ADMIN_BRAND_COLOR'),
+        'color_dark' => env('ADMIN_BRAND_COLOR_DARK'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Locales
+    |--------------------------------------------------------------------------
+    |
+    | The languages people can choose, as locale => name. The language
+    | selector appears when more than one is listed. A choice only affects
+    | the admin, and falls back to the application's locale when none is set.
+    | Translate a locale in lang/vendor/admin/{locale}.
+    |
+    */
+
+    'locales' => [
+        'en' => 'English',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Content Locales
+    |--------------------------------------------------------------------------
+    |
+    | The languages records are written in, as locale => name, for fields
+    | marked translatable(). These are separate from the interface languages
+    | above. The first one is the main language: a required field must be
+    | filled in it, and it is shown wherever another language is empty.
+    |
+    */
+
+    'content_locales' => [
+        'en' => 'English',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Resources
+    |--------------------------------------------------------------------------
+    |
+    | Resource classes in this directory are registered automatically, and
+    | admin:resource creates new ones here. Set the path to null to list
+    | every resource yourself with Admin::resources().
+    |
+    */
+
+    'resources' => [
+        'path' => app_path('Admin'),
+        'namespace' => 'App\\Admin',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Pagination
+    |--------------------------------------------------------------------------
+    |
+    | How many records a list shows per page, and the page sizes people can
+    | choose below it. A resource can change both with perPage() and
+    | perPageOptions(). The default size is always one of the choices.
+    |
+    */
+
+    'pagination' => [
+        'per_page' => 25,
+        'per_page_options' => [10, 25, 50, 100],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Exports
+    |--------------------------------------------------------------------------
+    |
+    | The most rows a list export of all matching records may have. Larger
+    | exports are refused, and people narrow the list first. A resource can
+    | change it with Export::maxRows().
+    |
+    */
+
+    'export' => [
+        'max_rows' => 10000,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Audit Log
+    |--------------------------------------------------------------------------
+    |
+    | Resources with audit() record the changes admins make. Entries older
+    | than this many days are removed by `php artisan model:prune --model=
+    | "Sevak88\Admin\Models\AdminAuditLog"`. Null keeps them for ever.
+    |
+    */
+
+    'audit' => [
+        'keep_days' => null,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Uploads
+    |--------------------------------------------------------------------------
+    |
+    | File fields upload to this folder first, on the field's own disk, and
+    | move the file into place when the form is saved. Uploads that are
+    | never saved stay here, so clear out files older than a day.
+    |
+    */
+
+    'uploads' => [
+        'temporary_directory' => 'admin-tmp',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Rich Text
+    |--------------------------------------------------------------------------
+    |
+    | The editor RichText fields use, unless a field picks one with editor().
+    | Built in are tiptap, quill and suneditor. A plugin can register more
+    | in the browser with window.Admin.editor(), under its own name.
+    |
+    */
+
+    'rich_text' => [
+        'editor' => env('ADMIN_RICH_TEXT_EDITOR', 'tiptap'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Registration
+    |--------------------------------------------------------------------------
+    |
+    | When registration is enabled, anyone can create an account at the
+    | /register path. New accounts pass the default viewAdmin gate, so limit
+    | access with your own gate and policies before you enable it.
+    |
+    | With email verification enabled, unverified users cannot open the admin
+    | until they follow the link sent to them. This applies to every user,
+    | including accounts created before it was enabled.
+    |
+    */
+
+    'registration' => [
+        'enabled' => (bool) env('ADMIN_REGISTRATION', false),
+        'email_verification' => (bool) env('ADMIN_EMAIL_VERIFICATION', true),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Password reset
+    |--------------------------------------------------------------------------
+    |
+    | Admin users can ask for a reset link by email from the login page. It
+    | needs a working mail setup. Links stop working after `expire` minutes.
+    |
+    */
+
+    'password_reset' => [
+        'enabled' => (bool) env('ADMIN_PASSWORD_RESET', true),
+        'expire' => 60,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Account
+    |--------------------------------------------------------------------------
+    |
+    | The account page, opened from the user's name in the top bar, where
+    | people change their own name, email and password, and log out their
+    | other browsers. With deletion on, they can also delete their own
+    | account, unless it is the only one left.
+    |
+    */
+
+    'account' => [
+        'enabled' => (bool) env('ADMIN_ACCOUNT', true),
+        'deletion' => (bool) env('ADMIN_ACCOUNT_DELETION', true),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Two-factor authentication
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, people can turn on a second login step from their account
+    | page. The method sets how they get the code: "authenticator" for an app
+    | such as Google Authenticator, or "email" for a code sent to their email
+    | address. Each person also gets one-time recovery codes.
+    |
+    | People who turned it on keep their method if you change it here. Turning
+    | it off here skips the second step for everyone, and keeps their setup.
+    |
+    */
+
+    'two_factor' => [
+        'enabled' => (bool) env('ADMIN_TWO_FACTOR', false),
+        'method' => env('ADMIN_TWO_FACTOR_METHOD', 'authenticator'),
+        'email_code_expire' => 10,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin users
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, an Admin users screen lets admins create, edit and delete
+    | other admins. Turning roles on below also turns it on, because roles
+    | are given there. While roles are off, every admin may use it, unless you
+    | define a policy for the user model or the manageAdminUsers gate. While
+    | roles are on, the admin-users permissions decide, and admins can also
+    | choose each other's roles there.
+    |
+    | The resource is the screen's class. Replace it with your own class
+    | extending it.
+    |
+    */
+
+    'users' => [
+        'enabled' => (bool) env('ADMIN_USERS', false),
+        'resource' => AdminUserResource::class,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Roles and permissions
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, an admin can only do what their roles allow, such as
+    | viewing or editing one resource's records. A super admin role allows
+    | everything. Model policies still apply on top of roles, and a model
+    | without a policy is allowed by its role alone.
+    |
+    | Run "php artisan admin:roles" before turning it on, so the current
+    | admins get the super admin role and nobody is locked out.
+    |
+    | The resource is the Roles screen's class, shown while it is on. Replace
+    | it with your own class extending it. The Admin users screen above is
+    | always on with roles, so admins can be given their roles.
+    |
+    | With dashboard_permission on, the dashboard is only shown to admins
+    | whose roles grant View the dashboard. Others open their first screen.
+    |
+    */
+
+    'roles' => [
+        'enabled' => (bool) env('ADMIN_ROLES', false),
+        'resource' => AdminRoleResource::class,
+        'dashboard_permission' => (bool) env('ADMIN_DASHBOARD_PERMISSION', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Log in as another admin
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, super admins can log in as any other admin from the Admin
+    | users screen, to see the admin exactly as that admin does, and return
+    | to their own account from a bar at the top. It needs roles above, since
+    | only super admins may use it. Changes made meanwhile are recorded in the
+    | history with the super admin's name. Turning it off only hides the
+    | button: an admin already logged in as someone else can still return.
+    |
+    */
+
+    'impersonation' => [
+        'enabled' => (bool) env('ADMIN_IMPERSONATION', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Log files
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, a Logs screen in the sidebar lists the *.log files in the
+    | directory, shows their entries newest first, and downloads or deletes
+    | a file. Logs can hold stack traces, queries and secrets, so it is off
+    | by default.
+    |
+    | While roles are off, every admin may view and delete logs, unless you
+    | define the viewAdminLogs and deleteAdminLogs gates. While roles are on,
+    | the View log files and Delete log files permissions also decide.
+    |
+    | per_page is how many entries load at a time.
+    |
+    */
+
+    'logs' => [
+        'enabled' => (bool) env('ADMIN_LOGS', false),
+        'directory' => storage_path('logs'),
+        'per_page' => 50,
+    ],
+
+];

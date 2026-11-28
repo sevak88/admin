@@ -1,0 +1,19 @@
+<?php
+
+namespace {{ namespace }}Providers;
+
+use Illuminate\Support\ServiceProvider;
+
+class AdminServiceProvider extends ServiceProvider
+{
+    /**
+     * Configure the admin.
+     *
+     * Resource classes in app/Admin are found automatically. Use this method
+     * to register resources from elsewhere, or plugins with Admin::script().
+     */
+    public function boot(): void
+    {
+        //
+    }
+}

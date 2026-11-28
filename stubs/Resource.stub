@@ -1,0 +1,20 @@
+<?php
+
+namespace {{ namespace }};
+
+{{ imports }}
+
+class {{ class }} extends Resource
+{
+    public static function model(): string
+    {
+        return {{ model }}::class;
+    }
+{{ title }}
+    public function fields(): array
+    {
+        return [
+{{ fields }}
+        ];
+    }
+}

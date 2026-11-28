@@ -1,0 +1,53 @@
+<?php
+
+return [
+    'failed' => 'These credentials do not match our records.',
+    'throttle' => 'Too many login attempts. Try again in :seconds seconds.',
+
+    'login_heading' => 'Log in to :app',
+    'email' => 'Email',
+    'password' => 'Password',
+    'log_in' => 'Log in',
+    'log_out' => 'Log out',
+    'new_here' => 'New here?',
+    'create_an_account' => 'Create an account',
+
+    'register_heading' => 'Create your account',
+    'name' => 'Name',
+    'confirm_password' => 'Confirm password',
+    'create_account' => 'Create account',
+    'have_account' => 'Already have an account?',
+
+    'forgot_password' => 'Forgot your password?',
+    'forgot_heading' => 'Reset your password',
+    'forgot_intro' => 'Enter your email address and we will send you a link to choose a new password.',
+    'send_reset_link' => 'Send reset link',
+    'reset_link_sent' => 'If an account uses that email, we have sent it a link to reset the password.',
+    'back_to_login' => 'Back to log in',
+    'reset_heading' => 'Choose a new password',
+    'new_password' => 'New password',
+    'reset_password' => 'Reset password',
+    'reset_invalid' => 'This reset link is invalid or has expired. Ask for a new one.',
+    'reset_done' => 'Your password has been reset. You can log in now.',
+
+    'verify_heading' => 'Verify your email',
+    'verify_notice' => 'We sent a verification link to :email. Open it to finish setting up your account.',
+    'verify_resend' => 'Send a new link',
+    'verify_resent' => 'We sent a new verification link.',
+    'verify_required' => 'Verify your email address to continue.',
+
+    'two_factor_heading' => 'Two-factor authentication',
+    'two_factor_authenticator_notice' => 'Enter the 6-digit code from your authenticator app.',
+    'two_factor_email_notice' => 'We emailed a 6-digit code to :email. Enter it to finish logging in.',
+    'two_factor_recovery_notice' => 'Enter one of the recovery codes you saved when you turned on two-factor authentication. Each code works once.',
+    'two_factor_code' => 'Code',
+    'two_factor_recovery_code' => 'Recovery code',
+    'two_factor_verify' => 'Verify',
+    'two_factor_use_recovery' => 'Use a recovery code',
+    'two_factor_use_code' => 'Use a code instead',
+    'two_factor_resend' => 'Email a new code',
+    'two_factor_resent' => 'We emailed you a new code.',
+    'two_factor_resend_wait' => 'A code was sent less than a minute ago. Check your inbox, or try again shortly.',
+    'two_factor_invalid' => 'This code is not valid. Check it and try again.',
+    'two_factor_expired' => 'The login took too long. Log in again.',
+];
