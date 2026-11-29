@@ -144,6 +144,13 @@ watch(() => [props.resource.uri_key, props.recordId, props.refreshKey], () => lo
                         <time class="text-xs text-muted" :datetime="entry.created_at ?? undefined">{{ formatDate(entry.created_at) }}</time>
                     </div>
 
+                    <dl v-if="entry.meta.input?.length" class="mt-2 grid gap-1.5" data-audit-input>
+                        <div v-for="(answer, index) in entry.meta.input" :key="index" class="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-4">
+                            <dt class="text-muted">{{ answer.label }}</dt>
+                            <dd class="min-w-0 break-words whitespace-pre-line text-ink">{{ answer.value }}</dd>
+                        </div>
+                    </dl>
+
                     <dl v-if="rows(entry).length > 0" class="mt-2 grid gap-1.5">
                         <div v-for="row in rows(entry)" :key="row.key" class="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-4">
                             <dt class="flex items-start gap-1.5 text-muted">

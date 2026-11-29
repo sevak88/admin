@@ -333,7 +333,7 @@ export interface AuditEntry {
     /** The admin's name when the entry was written, or null. */
     user: string | null;
     changes: Record<string, AuditChange>;
-    meta: { inline?: string; bulk?: boolean; deleted?: boolean; duplicate_of?: string; impersonator?: { id: string | number; name: string | null } };
+    meta: { input?: { label: string; value: string }[]; inline?: string; bulk?: boolean; deleted?: boolean; duplicate_of?: string; impersonator?: { id: string | number; name: string | null } };
     created_at: string | null;
 }
 
@@ -409,8 +409,17 @@ export interface ActionDefinition {
     destructive: boolean;
     url: string | null;
     new_tab: boolean;
+    /** The action asks for values in a dialog before it runs. */
+    form?: boolean;
     /** Runs in the browser instead of calling the API, for menu items the page adds, such as Duplicate. */
     handler?: () => void;
+}
+
+/** The dialog of an action with fields, and the values it starts with. */
+export interface ActionForm {
+    fields: FieldDefinition[];
+    layout: ResourceLayoutNode[];
+    values: Record<string, unknown>;
 }
 
 /**

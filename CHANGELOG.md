@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.28.0
+
+### Added
+
+- Actions and bulk actions can ask for values in a dialog before they run, with `fields()`. The handler gets the checked values as its last argument. `fillUsing()` sets what the dialog starts with, and `auditData()` keeps the answers in the history. Actions without `fields()` are unchanged.
+
 ## 0.27.0
 
 ### Added

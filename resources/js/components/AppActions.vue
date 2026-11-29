@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Ellipsis } from 'lucide-vue-next';
 import { computed, nextTick, onBeforeUnmount, ref, useId } from 'vue';
+import ActionFormDialog from '@/components/ActionFormDialog.vue';
 import AppButton from '@/components/AppButton.vue';
 import AppPopoverLayer from '@/components/AppPopoverLayer.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -40,6 +41,10 @@ const emit = defineEmits<{ done: [action: ActionDefinition, result: ActionResult
 
 const runningKey = ref<string | null>(null);
 const pendingAction = ref<ActionDefinition | null>(null);
+/** The action whose dialog is open, and what its last run answered. */
+const formAction = ref<ActionDefinition | null>(null);
+const formErrors = ref<Record<string, string[]>>({});
+const formMessage = ref<string | null>(null);
 const isMenuOpen = ref(false);
 const menuButton = ref<HTMLButtonElement>();
 const menu = ref<HTMLElement>();
@@ -65,6 +70,14 @@ function choose(action: ActionDefinition): void {
         return;
     }
 
+    if (action.form) {
+        formErrors.value = {};
+        formMessage.value = null;
+        formAction.value = action;
+
+        return;
+    }
+
     if (action.confirm !== null) {
         pendingAction.value = action;
 
@@ -81,15 +94,35 @@ function openUrl(url: string): void {
     }
 }
 
-async function run(action: ActionDefinition): Promise<void> {
+/** The question, with the number of selected records in place of `:count`. */
+function questionOf(action: ActionDefinition | null): string | null {
+    const question = action?.confirm ?? null;
+
+    return props.recordIds !== null && question !== null ? question.replaceAll(':count', String(props.recordIds.length)) : question;
+}
+
+/**
+ * Run the action, with the dialog's values when it has one. Its dialog stays open for errors, so nothing typed is lost.
+ */
+async function run(action: ActionDefinition, data?: Record<string, unknown>): Promise<void> {
     if (runningKey.value !== null) {
         return;
     }
 
     runningKey.value = action.key;
+    formErrors.value = {};
+    formMessage.value = null;
 
     try {
-        const result = props.recordIds !== null ? await api.runBulkAction(props.uriKey, props.recordIds, action.key) : await api.runAction(props.uriKey, props.recordId, action.key);
+        const result = props.recordIds !== null ? await api.runBulkAction(props.uriKey, props.recordIds, action.key, data) : await api.runAction(props.uriKey, props.recordId, action.key, data);
+
+        if (result.type === 'error' && data) {
+            formMessage.value = result.message ?? t('error_server');
+
+            return;
+        }
+
+        formAction.value = null;
 
         if (result.type === 'error') {
             showNotice(result.message ?? t('error_server'), 'error');
@@ -107,7 +140,14 @@ async function run(action: ActionDefinition): Promise<void> {
 
         emit('done', action, result);
     } catch (error) {
-        showNotice((error as ApiError).message, 'error');
+        const apiError = error as ApiError;
+
+        if (data) {
+            formErrors.value = apiError.errors;
+            formMessage.value = apiError.status === 422 ? (apiError.errors.ids?.[0] ?? t('action_fix_fields')) : apiError.message;
+        } else {
+            showNotice(apiError.message, 'error');
+        }
     } finally {
         runningKey.value = null;
         pendingAction.value = null;
@@ -317,7 +357,22 @@ onBeforeUnmount(() => closeMenu(false));
             @cancel="pendingAction = null"
             @confirm="confirmPending"
         >
-            {{ recordIds !== null ? pendingAction?.confirm?.replaceAll(':count', String(recordIds.length)) : pendingAction?.confirm }}
+            {{ questionOf(pendingAction) }}
         </ConfirmDialog>
+
+        <ActionFormDialog
+            v-if="formAction !== null"
+            :key="formAction.key"
+            :action="formAction"
+            :uri-key="uriKey"
+            :record-id="recordId"
+            :record-ids="recordIds"
+            :description="questionOf(formAction)"
+            :busy="runningKey !== null"
+            :errors="formErrors"
+            :message="formMessage"
+            @submit="run(formAction, $event)"
+            @cancel="formAction = null"
+        />
     </div>
 </template>

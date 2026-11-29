@@ -33,7 +33,6 @@ class Action
 
     protected RecordAction $ability = RecordAction::Update;
 
-    /** @var (Closure(?Model): mixed)|null */
     protected ?Closure $handler = null;
 
     /** @var (Closure(?Model): string)|null */
@@ -78,9 +77,12 @@ class Action
     /**
      * Set the code that runs. It receives the record, or null for a standalone action.
      *
+     * With fields(), it also receives the entered values: the record and the
+     * values, or only the values for a standalone action.
+     *
      * Return an ActionResult, a Symfony response to download, or nothing for a default message.
      *
-     * @param  Closure(?Model): mixed  $handler
+     * @param  Closure  $handler  Gets the record, then the entered values with fields().
      */
     public function handle(Closure $handler): static
     {
@@ -90,7 +92,7 @@ class Action
     }
 
     /**
-     * Run the action. Subclasses override this in place of passing a callback to handle().
+     * Run the action. Subclasses override this in place of passing a callback to handle(), and read input() for the entered values.
      *
      * @throws LogicException When the action has no handler.
      */
@@ -100,7 +102,11 @@ class Action
             throw new LogicException(static::class." [{$this->key}] needs ->handle() or its own run() method.");
         }
 
-        return ($this->handler)($record);
+        return match (true) {
+            $this->form() === null => ($this->handler)($record),
+            $this->standalone => ($this->handler)($this->input()),
+            default => ($this->handler)($record, $this->input()),
+        };
     }
 
     /**
@@ -148,6 +154,11 @@ class Action
     protected function defaultConfirmation(): string
     {
         return __('admin::ui.action_confirm_body', ['action' => $this->label]);
+    }
+
+    protected function canAskForInput(): bool
+    {
+        return ! $this->isLink();
     }
 
     public function isStandalone(): bool
@@ -204,7 +215,7 @@ class Action
     /**
      * Get the definition the frontend renders a button from.
      *
-     * @return array{key: string, label: string, icon: string|null, confirm: string|null, destructive: bool, url: string|null, new_tab: bool}
+     * @return array{key: string, label: string, icon: string|null, confirm: string|null, destructive: bool, url: string|null, new_tab: bool, form: bool}
      */
     public function toDefinition(?Model $record = null): array
     {
@@ -216,6 +227,7 @@ class Action
             'destructive' => $this->destructive,
             'url' => $this->url($record),
             'new_tab' => $this->opensInNewTab,
+            'form' => $this->form() !== null,
         ];
     }
 }

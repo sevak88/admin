@@ -30,7 +30,7 @@ class BulkAction
 
     protected bool $deletesRecords = false;
 
-    /** @var (Closure(Collection<int, Model>): mixed)|null */
+    /** @var (Closure(Collection<int, Model>, array<string, mixed>=): mixed)|null */
     protected ?Closure $handler = null;
 
     /**
@@ -76,11 +76,11 @@ class BulkAction
     }
 
     /**
-     * Set the code that runs. It receives the selected records, in one collection.
+     * Set the code that runs. It receives the selected records, in one collection, and with fields() the entered values.
      *
      * Return an ActionResult, a Symfony response to download, or nothing for a default message.
      *
-     * @param  Closure(Collection<int, Model>): mixed  $handler
+     * @param  Closure(Collection<int, Model>, array<string, mixed>=): mixed  $handler
      */
     public function handle(Closure $handler): static
     {
@@ -90,7 +90,7 @@ class BulkAction
     }
 
     /**
-     * Run the action. Subclasses override this in place of passing a callback to handle().
+     * Run the action. Subclasses override this in place of passing a callback to handle(), and read input() for the entered values.
      *
      * @param  Collection<int, Model>  $records
      *
@@ -102,7 +102,7 @@ class BulkAction
             throw new LogicException(static::class." [{$this->key}] needs ->handle() or its own run() method.");
         }
 
-        return ($this->handler)($records);
+        return $this->form() === null ? ($this->handler)($records) : ($this->handler)($records, $this->input());
     }
 
     /**
@@ -135,6 +135,14 @@ class BulkAction
     }
 
     /**
+     * The built-in delete runs no code of the host's.
+     */
+    protected function canAskForInput(): bool
+    {
+        return ! $this->deletesRecords;
+    }
+
+    /**
      * The confirmation text may contain :count, which the list replaces with the number selected.
      */
     protected function defaultConfirmation(): string
@@ -146,7 +154,7 @@ class BulkAction
      * Get the definition the frontend renders a button from. The ability tells it which rows allow the action.
      *
      * @param  bool  $recordsCanBeRestored  Whether deleted records stay restorable, which changes the delete confirmation
-     * @return array{key: string, label: string, icon: string|null, confirm: string|null, destructive: bool, url: null, new_tab: false, ability: string}
+     * @return array{key: string, label: string, icon: string|null, confirm: string|null, destructive: bool, url: null, new_tab: false, form: bool, ability: string}
      */
     public function toDefinition(bool $recordsCanBeRestored = false): array
     {
@@ -165,6 +173,7 @@ class BulkAction
             'destructive' => $this->destructive,
             'url' => null,
             'new_tab' => false,
+            'form' => $this->form() !== null,
             'ability' => $this->ability->value,
         ];
     }

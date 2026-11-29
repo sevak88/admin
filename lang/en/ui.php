@@ -324,6 +324,7 @@ return [
     'key_value_input' => ':column, row :number',
     'key_value_empty' => 'No rows yet.',
     'key_value_max' => 'At most :count rows.',
+    'action_fix_fields' => 'Fix the highlighted fields, then try again.',
     'pivot_empty' => 'Nothing chosen yet.',
     'pivot_added' => ':title added',
     'pivot_removed' => ':title removed',

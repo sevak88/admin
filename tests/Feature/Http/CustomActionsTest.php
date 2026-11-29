@@ -46,6 +46,7 @@ it('lists the record actions offered for each record', function () {
             'destructive' => false,
             'url' => null,
             'new_tab' => false,
+            'form' => false,
         ])
         ->and($actions->firstWhere('key', 'wipe'))->toMatchArray(['destructive' => true, 'confirm' => 'Run Wipe now?'])
         ->and($actions->firstWhere('key', 'preview'))->toMatchArray(['url' => "/posts/{$post->getKey()}", 'new_tab' => true]);

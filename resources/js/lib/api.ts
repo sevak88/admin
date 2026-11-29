@@ -1,5 +1,5 @@
 import { t } from '@/lib/i18n';
-import type { Account, AccountResult, ActionResult, AdminRecord, AuditEntry, GlobalSearchGroup, FieldDefinition, FieldOption, FieldOptionPage, FileUpload, LibraryItem, LibraryPage, LogEntry, LogFile, PaginatedRecords, ResourceDefinition, TwoFactorResult, TwoFactorSetup, WidgetDefinition } from '@/types';
+import type { Account, AccountResult, ActionForm, ActionResult, AdminRecord, AuditEntry, GlobalSearchGroup, FieldDefinition, FieldOption, FieldOptionPage, FileUpload, LibraryItem, LibraryPage, LogEntry, LogFile, PaginatedRecords, ResourceDefinition, TwoFactorResult, TwoFactorSetup, WidgetDefinition } from '@/types';
 
 export class ApiError extends Error {
     constructor(
@@ -453,16 +453,29 @@ export const api = {
      *
      * A JSON answer is the action's result. Anything else is a file, which is saved and reported as a download.
      */
-    async runAction(uriKey: string, id: string | number | null, key: string): Promise<ActionResult> {
+    async runAction(uriKey: string, id: string | number | null, key: string, data?: Record<string, unknown>): Promise<ActionResult> {
         const base = id === null ? `/resources/${encodeURIComponent(uriKey)}` : recordPath(uriKey, id);
 
-        return actionResult(await send(`${base}/actions/${encodeURIComponent(key)}`, { method: 'POST' }));
+        return actionResult(await send(`${base}/actions/${encodeURIComponent(key)}`, { method: 'POST', ...(data ? { body: JSON.stringify({ data }) } : {}) }));
     },
 
-    async runBulkAction(uriKey: string, ids: (string | number)[], key: string): Promise<ActionResult> {
+    async runBulkAction(uriKey: string, ids: (string | number)[], key: string, data?: Record<string, unknown>): Promise<ActionResult> {
         const path = `/resources/${encodeURIComponent(uriKey)}/bulk-actions/${encodeURIComponent(key)}`;
 
-        return actionResult(await send(path, { method: 'POST', body: JSON.stringify({ ids }) }));
+        return actionResult(await send(path, { method: 'POST', body: JSON.stringify({ ids, ...(data ? { data } : {}) }) }));
+    },
+
+    /**
+     * Get the dialog of an action with fields. A bulk action sends the selected keys, as when it runs.
+     */
+    async actionForm(uriKey: string, id: string | number | null, ids: (string | number)[] | null, key: string): Promise<ActionForm> {
+        const resourceBase = `/resources/${encodeURIComponent(uriKey)}`;
+
+        if (ids !== null) {
+            return (await request<{ data: ActionForm }>(`${resourceBase}/bulk-actions/${encodeURIComponent(key)}/form`, { method: 'POST', body: JSON.stringify({ ids }) })).data;
+        }
+
+        return (await request<{ data: ActionForm }>(`${id === null ? resourceBase : recordPath(uriKey, id)}/actions/${encodeURIComponent(key)}/form`)).data;
     },
 
     /**

@@ -411,6 +411,16 @@ abstract class Field
     }
 
     /**
+     * Whether the field can hold a value outside a record, as in a repeater's items and an action's dialog.
+     *
+     * @internal
+     */
+    public function worksWithoutRecord(): bool
+    {
+        return $this->supportsRepeating();
+    }
+
+    /**
      * Determine whether this field type can be edited in a list cell.
      *
      * Override and return false in a field whose editor does not fit a cell,

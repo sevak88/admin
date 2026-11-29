@@ -10,10 +10,12 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Options shared by record, standalone and bulk actions: the button's look,
- * the confirmation, who may run it, and turning what it returned into a result.
+ * the confirmation, the values it asks for, who may run it, and turning what it returned into a result.
  */
 trait ConfiguresAction
 {
+    use AsksForInput;
+
     protected ?string $icon = null;
 
     protected ?string $confirmation = null;

@@ -80,7 +80,7 @@ function resolveNodes(
  * The nodes of a tab that show, or of the whole form without a tab key. A resource without a layout gives its fields in order.
  */
 export function layoutNodes(
-    resource: ResourceDefinition,
+    resource: Pick<ResourceDefinition, 'fields' | 'layout'>,
     fields: readonly FieldDefinition[],
     passes: (condition: FieldCondition) => boolean,
     tab?: string | null,

@@ -186,6 +186,21 @@ class ProductResource extends Resource
 
                     return ActionResult::message("Featured {$products->count()} products");
                 }),
+            BulkAction::make('Change prices', 'prices')
+                ->icon('percent')
+                ->confirm('New prices for :count products, rounded to whole cents.')
+                ->fields([
+                    Slider::make('Change')->min(-50)->max(50)->step(5)->suffix('%')->default(10)->rules(['required']),
+                    Boolean::make('Show the old price crossed out', 'keep'),
+                ])
+                ->handle(function (Collection $products, array $data): ActionResult {
+                    $products->each(fn (Product $product): bool => $product->update([
+                        'price' => round((float) $product->price * (1 + $data['change'] / 100), 2),
+                        'compare_at_price' => $data['keep'] ? $product->price : $product->compare_at_price,
+                    ]));
+
+                    return ActionResult::message("Changed {$products->count()} prices");
+                }),
             BulkAction::make('Archive')
                 ->icon('box')
                 ->confirm('Archive :count products? They stop showing in the shop.')

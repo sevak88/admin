@@ -56,6 +56,7 @@ describe('definitions', function () {
                 'destructive' => false,
                 'url' => null,
                 'new_tab' => false,
+                'form' => false,
                 'ability' => 'update',
             ])
             ->and($actions->firstWhere('key', 'delete'))->toMatchArray([

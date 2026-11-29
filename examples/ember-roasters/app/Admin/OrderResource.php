@@ -14,6 +14,7 @@ use Sevak88\Admin\Actions\BulkAction;
 use Sevak88\Admin\Audit\Audit;
 use Sevak88\Admin\Exports\Export;
 use Sevak88\Admin\Fields\BelongsTo;
+use Sevak88\Admin\Fields\Boolean;
 use Sevak88\Admin\Fields\Columns;
 use Sevak88\Admin\Fields\Country;
 use Sevak88\Admin\Fields\Date;
@@ -138,12 +139,23 @@ class OrderResource extends Resource
             Action::make('Refund')
                 ->icon('dollar-sign')
                 ->destructive()
-                ->confirm('Refund the full amount to the customer? This cannot be undone.')
+                ->confirm('The money goes back to the customer. This cannot be undone.')
                 ->visibleWhen(fn (Order $order): bool => in_array($order->status, [OrderStatus::Paid, OrderStatus::Shipped, OrderStatus::Delivered], true))
-                ->handle(function (Order $order): ActionResult {
+                ->fields([
+                    Columns::make([
+                        Price::make('Amount')->currency('EUR')->min(0.01)
+                            ->rules(fn (?Order $order): array => ['required', ...($order === null ? [] : ["max:{$order->total}"])]),
+                        Select::make('Reason')->options(self::REFUND_REASONS)->rules(['required']),
+                    ]),
+                    Textarea::make('Note')->rows(3)->showWhen('reason', 'other')->rules(['required', 'max:500']),
+                    Boolean::make('Email the customer', 'notify')->default(true),
+                ])
+                ->fillUsing(fn (Order $order): array => ['amount' => $order->total])
+                ->auditData()
+                ->handle(function (Order $order, array $data): ActionResult {
                     $order->update(['status' => OrderStatus::Refunded]);
 
-                    return ActionResult::message("Refunded €{$order->total} for order {$order->number}");
+                    return ActionResult::message("Refunded €{$data['amount']} for order {$order->number}");
                 }),
             Action::make('Packing list')
                 ->standalone()
@@ -233,6 +245,8 @@ class OrderResource extends Resource
         'express' => 'Next working day, for €9.90.',
         'pickup' => 'Collect from the roastery bar in Hamburg.',
     ];
+
+    private const REFUND_REASONS = ['damaged' => 'Damaged in transit', 'late' => 'Arrived too late', 'wrong' => 'Wrong item', 'other' => 'Something else'];
 
     private const PAYMENT_METHODS = ['card' => 'Card', 'paypal' => 'PayPal', 'bank_transfer' => 'Bank transfer'];
 }

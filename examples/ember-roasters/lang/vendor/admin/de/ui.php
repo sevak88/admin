@@ -322,6 +322,7 @@ return [
     'key_value_input' => ':column, Zeile :number',
     'key_value_empty' => 'Noch keine Zeilen.',
     'key_value_max' => 'Höchstens :count Zeilen.',
+    'action_fix_fields' => 'Korrigiere die markierten Felder und versuche es erneut.',
     'pivot_empty' => 'Noch nichts ausgewählt.',
     'pivot_added' => ':title hinzugefügt',
     'pivot_removed' => ':title entfernt',

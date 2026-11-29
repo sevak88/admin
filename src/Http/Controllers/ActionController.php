@@ -29,20 +29,15 @@ class ActionController
      */
     public function record(Request $request, Resource $adminResource, Model&UrlRoutable $adminRecord, string $action): Response
     {
-        $recordAction = $this->find($adminResource, $request, $action, standalone: false);
-
-        if (! $recordAction->isVisibleFor($adminRecord)) {
-            throw new AuthorizationException;
-        }
-
-        $adminResource->authorize($recordAction->requiredAbility(), $adminRecord);
+        $recordAction = $this->authorizedRecordAction($request, $adminResource, $adminRecord, $action);
+        $this->readInput($request, $recordAction, $adminRecord);
 
         // The action may log in as someone else, as Log in as does, so the entry names who ran it.
         $user = $request->user();
         $before = AuditRecorder::snapshot($adminResource, $adminRecord);
         $result = $recordAction->result($recordAction->run($adminRecord));
 
-        $this->auditAction($adminResource, $adminRecord, $before, $recordAction->key, user: $user);
+        $this->auditAction($adminResource, $adminRecord, $before, $recordAction->key, $recordAction->auditMeta(), $user);
 
         return $this->respond($result);
     }
@@ -55,6 +50,7 @@ class ActionController
         $standaloneAction = $this->find($adminResource, $request, $action, standalone: true);
 
         $adminResource->authorizeAbility('viewAny');
+        $this->readInput($request, $standaloneAction, null);
 
         return $this->respond($standaloneAction->result($standaloneAction->run(null)));
     }
@@ -69,6 +65,80 @@ class ActionController
      * @throws ValidationException When the keys are invalid, or a selected record is missing or out of scope.
      */
     public function bulk(Request $request, Resource $adminResource, string $action): Response
+    {
+        [$bulkAction, $records] = $this->authorizedBulkAction($request, $adminResource, $action);
+
+        if ($bulkAction->deletesRecords()) {
+            return $this->respond($this->deleteRecords($adminResource, $records));
+        }
+
+        $this->readInput($request, $bulkAction, null);
+
+        $before = $records->mapWithKeys(fn (Model $record): array => [$record->getKey() => AuditRecorder::snapshot($adminResource, $record)])->all();
+        $result = $bulkAction->result($bulkAction->run($records));
+
+        foreach ($records as $record) {
+            $this->auditAction($adminResource, $record, $before[$record->getKey()] ?? null, $bulkAction->key, ['bulk' => true, ...$bulkAction->auditMeta()]);
+        }
+
+        return $this->respond($result);
+    }
+
+    /**
+     * Get the form of a record action, with the values it starts with. Every check of running it is made here too.
+     */
+    public function recordForm(Request $request, Resource $adminResource, Model&UrlRoutable $adminRecord, string $action): JsonResponse
+    {
+        return $this->respondWithForm($this->authorizedRecordAction($request, $adminResource, $adminRecord, $action), $adminRecord);
+    }
+
+    /**
+     * Get the form of a standalone action.
+     */
+    public function standaloneForm(Request $request, Resource $adminResource, string $action): JsonResponse
+    {
+        $standaloneAction = $this->find($adminResource, $request, $action, standalone: true);
+
+        $adminResource->authorizeAbility('viewAny');
+
+        return $this->respondWithForm($standaloneAction, null);
+    }
+
+    /**
+     * Get the form of a bulk action for the selected records. The keys are sent in the body, as when running it.
+     */
+    public function bulkForm(Request $request, Resource $adminResource, string $action): JsonResponse
+    {
+        [$bulkAction, $records] = $this->authorizedBulkAction($request, $adminResource, $action);
+
+        return $this->respondWithForm($bulkAction, $records);
+    }
+
+    /**
+     * @throws AuthorizationException When the record is not one the action is offered for, or the policy refuses.
+     */
+    private function authorizedRecordAction(Request $request, Resource $adminResource, Model $adminRecord, string $action): Action
+    {
+        $recordAction = $this->find($adminResource, $request, $action, standalone: false);
+
+        if (! $recordAction->isVisibleFor($adminRecord)) {
+            throw new AuthorizationException;
+        }
+
+        $adminResource->authorize($recordAction->requiredAbility(), $adminRecord);
+
+        return $recordAction;
+    }
+
+    /**
+     * Find a bulk action and the selected records, every one of which must allow its ability.
+     *
+     * @return array{0: BulkAction, 1: Collection<int, Model>}
+     *
+     * @throws AuthorizationException When the list is refused, or any selected record refuses the ability.
+     * @throws ValidationException When the keys are invalid, or a selected record is missing or out of scope.
+     */
+    private function authorizedBulkAction(Request $request, Resource $adminResource, string $action): array
     {
         $adminResource->authorizeAbility('viewAny');
 
@@ -90,18 +160,34 @@ class ActionController
             $adminResource->authorize($bulkAction->requiredAbility(), $record);
         }
 
-        if ($bulkAction->deletesRecords()) {
-            return $this->respond($this->deleteRecords($adminResource, $records));
+        return [$bulkAction, $records];
+    }
+
+    /**
+     * Check the entered values of an action with fields and hand them to it. Errors are keyed by attribute.
+     *
+     * @throws ValidationException
+     */
+    private function readInput(Request $request, Action|BulkAction $action, ?Model $record): void
+    {
+        $form = $action->form();
+
+        if ($form !== null) {
+            $submitted = $request->input('data');
+            $action->withInput($form->validate(is_array($submitted) ? $submitted : [], $record));
         }
+    }
 
-        $before = $records->mapWithKeys(fn (Model $record): array => [$record->getKey() => AuditRecorder::snapshot($adminResource, $record)])->all();
-        $result = $bulkAction->result($bulkAction->run($records));
+    /**
+     * @param  Model|Collection<int, Model>|null  $subject
+     */
+    private function respondWithForm(Action|BulkAction $action, Model|Collection|null $subject): JsonResponse
+    {
+        $definition = $action->formDefinition($subject);
 
-        foreach ($records as $record) {
-            $this->auditAction($adminResource, $record, $before[$record->getKey()] ?? null, $bulkAction->key, ['bulk' => true]);
-        }
+        abort_if($definition === null, 404);
 
-        return $this->respond($result);
+        return new JsonResponse(['data' => [...$definition, 'values' => (object) $definition['values']]]);
     }
 
     /**

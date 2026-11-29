@@ -85,8 +85,10 @@ Route::get('resources/{adminResource}/fields/{attribute}/slug', FieldSlugControl
     ->name('fields.slug');
 
 Route::post('resources/{adminResource}/actions/{action}', [ActionController::class, 'standalone'])->name('actions.run');
+Route::get('resources/{adminResource}/actions/{action}/form', [ActionController::class, 'standaloneForm'])->name('actions.form');
 
 Route::post('resources/{adminResource}/bulk-actions/{action}', [ActionController::class, 'bulk'])->name('bulk-actions.run');
+Route::post('resources/{adminResource}/bulk-actions/{action}/form', [ActionController::class, 'bulkForm'])->name('bulk-actions.form');
 
 Route::delete('resources/{adminResource}/trash', [TrashController::class, 'empty'])
     ->middleware('throttle:6,1')
@@ -132,6 +134,7 @@ Route::controller(RecordController::class)
         Route::get('{adminRecord}/fields/{attribute}', [InlineEditController::class, 'show'])->name('fields.show');
         Route::patch('{adminRecord}/fields/{attribute}', [InlineEditController::class, 'update'])->name('fields.update');
         Route::post('{adminRecord}/actions/{action}', [ActionController::class, 'record'])->name('actions.run');
+        Route::get('{adminRecord}/actions/{action}/form', [ActionController::class, 'recordForm'])->name('actions.form');
         Route::delete('{adminRecord}', 'destroy')->name('destroy');
         Route::post('{adminRecord}/restore', [TrashController::class, 'restore'])->withTrashed()->name('restore');
         Route::delete('{adminRecord}/force', [TrashController::class, 'forceDelete'])->withTrashed()->name('force-delete');
