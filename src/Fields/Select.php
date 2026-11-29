@@ -263,7 +263,7 @@ class Select extends Field
         $rules = parent::validationRules($context, $record);
 
         if ($this->isMultiple) {
-            $rules["{$this->attribute}.*"] = ['distinct', Rule::in(array_keys($this->resolveOptions()))];
+            $rules["{$this->attribute}.*"] = ['distinct', Rule::in($this->allowedValues())];
         }
 
         return $rules;
@@ -282,13 +282,33 @@ class Select extends Field
 
     protected function typeRules(): array
     {
-        return $this->isMultiple ? ['array'] : [Rule::in(array_keys($this->resolveOptions()))];
+        return $this->isMultiple ? ['array'] : [Rule::in($this->allowedValues())];
+    }
+
+    /**
+     * Get the option keys a submitted choice may have.
+     *
+     * @return array<int, int|string>
+     */
+    protected function allowedValues(): array
+    {
+        return array_keys($this->resolveOptions());
+    }
+
+    /**
+     * Get the text of every value the field may show, for exports. The default is the options.
+     *
+     * @return array<int|string, string>
+     */
+    protected function valueLabels(): array
+    {
+        return $this->resolveOptions();
     }
 
     /**
      * @return array<int|string, string>
      */
-    private function resolveOptions(): array
+    protected function resolveOptions(): array
     {
         return $this->options instanceof Closure ? ($this->options)() : $this->options;
     }
@@ -301,9 +321,9 @@ class Select extends Field
     /**
      * Export the option text, not the stored key, with several choices joined by commas.
      */
-    public function exportValue(Model $record): ?string
+    public function exportValue(Model $record): string|int|float|bool|null
     {
-        $options = $this->resolveOptions();
+        $options = $this->valueLabels();
         $resolved = $this->resolve($record);
         $labels = [];
 

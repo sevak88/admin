@@ -4,6 +4,7 @@ namespace Sevak88\Admin\Fields;
 
 use Illuminate\Support\Str;
 use InvalidArgumentException;
+use Sevak88\Admin\Support\FormLayout;
 
 /**
  * Groups fields under a tab on the form, and a heading on the detail page.
@@ -17,23 +18,23 @@ class Tab
 {
     private string $key;
 
-    /** @var array<int, Field> */
-    private readonly array $fields;
+    /** @var list<Field|LayoutElement> */
+    private readonly array $items;
 
     /**
-     * @param  array<int, Field|Tab>  $fields
+     * @param  array<int, Field|LayoutElement|Tab>  $items
      *
      * @throws InvalidArgumentException When the list holds another tab.
      */
-    public function __construct(public readonly string $label, array $fields)
+    public function __construct(public readonly string $label, array $items)
     {
-        $this->fields = array_values(array_map(function (Field|Tab $field) use ($label): Field {
-            if ($field instanceof Tab) {
-                throw new InvalidArgumentException("The [{$label}] tab can only hold fields. Tabs cannot be nested.");
+        $this->items = array_values(array_map(function (Field|LayoutElement|Tab $item) use ($label): Field|LayoutElement {
+            if ($item instanceof Tab) {
+                throw new InvalidArgumentException("The [{$label}] tab can only hold fields, sections, columns, headings and notes. Tabs cannot be nested.");
             }
 
-            return $field;
-        }, $fields));
+            return $item;
+        }, $items));
 
         $this->key = Str::slug($label) ?: 'tab';
     }
@@ -41,11 +42,11 @@ class Tab
     /**
      * Create a new tab.
      *
-     * @param  array<int, Field|Tab>  $fields
+     * @param  array<int, Field|LayoutElement|Tab>  $items
      */
-    public static function make(string $label, array $fields): static
+    public static function make(string $label, array $items): static
     {
-        return new static($label, $fields);
+        return new static($label, $items);
     }
 
     /**
@@ -64,11 +65,29 @@ class Tab
     }
 
     /**
+     * Get the fields and layout elements inside, in order.
+     *
+     * @return list<Field|LayoutElement>
+     */
+    public function items(): array
+    {
+        return $this->items;
+    }
+
+    /**
+     * Get every field inside, including those in sections and columns.
+     *
      * @return array<int, Field>
      */
     public function fields(): array
     {
-        return $this->fields;
+        $fields = [];
+
+        FormLayout::eachField($this->items, function (Field $field) use (&$fields): void {
+            $fields[] = $field;
+        });
+
+        return $fields;
     }
 
     /**

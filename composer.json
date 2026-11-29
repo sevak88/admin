@@ -33,7 +33,8 @@
     "suggest": {
         "spatie/laravel-medialibrary": "Needed for the Media field (^11.0).",
         "ext-zip": "Needed for Excel (XLSX) list exports.",
-        "ext-xmlwriter": "Needed for Excel (XLSX) list exports."
+        "ext-xmlwriter": "Needed for Excel (XLSX) list exports.",
+        "ext-intl": "Names countries and languages in the admin's language."
     },
     "autoload": {
         "psr-4": {

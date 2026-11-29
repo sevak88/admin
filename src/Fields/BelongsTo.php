@@ -79,17 +79,29 @@ class BelongsTo extends Field implements ChoosesScopedRecords
     }
 
     /**
-     * Check through optionsQuery(), so the related resource's scoping and scopeOptions() also limit what can be chosen.
+     * Check through acceptedQuery(), so the related resource's scoping and scopeOptions() also limit what can be chosen.
      */
     protected function typeRules(): array
     {
+        $record = $this->editedRecord;
+
         return [
-            function (string $attribute, mixed $value, Closure $fail): void {
-                if (! is_scalar($value) || ! $this->optionsQuery()->whereKey($value)->exists()) {
+            function (string $attribute, mixed $value, Closure $fail) use ($record): void {
+                if (! is_scalar($value) || ! $this->acceptedQuery($record)->whereKey($value)->exists()) {
                     $fail(__('validation.exists'));
                 }
             },
         ];
+    }
+
+    /**
+     * The stored record, from the foreign key as it was loaded.
+     */
+    protected function heldKeys(Model $record): array
+    {
+        $key = $record->getOriginal($record->{$this->attribute}()->getForeignKeyName());
+
+        return $key === null ? [] : [$key];
     }
 
     protected function supportsTranslations(): bool

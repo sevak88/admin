@@ -44,6 +44,7 @@ class ResourceDefinitionResource extends JsonResource
                 $adminResource->flatFields(),
             ),
             'tabs' => $adminResource->tabs(),
+            'layout' => $adminResource->layout(),
             'actions' => array_map(
                 fn (Action $action): array => $action->toDefinition(),
                 $adminResource->standaloneActionsFor($request->user()),

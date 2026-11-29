@@ -46,7 +46,9 @@ const chosenValues = computed<OptionValue[]>(() => {
 });
 
 const optionFor = (value: OptionValue): FieldOption | undefined => options.value.find((option) => String(option.value) === String(value));
-const labelFor = (value: OptionValue): string => optionFor(value)?.label ?? String(value);
+/** Text the server sends for values no longer offered, such as a country left out later. */
+const sentLabels = computed<Record<string, string>>(() => (typeof props.displayValue === 'object' ? (props.displayValue as Record<string, string>) : {}));
+const labelFor = (value: OptionValue): string => optionFor(value)?.label ?? sentLabels.value[String(value)] ?? String(value);
 const isChosen = (value: OptionValue): boolean => chosenValues.value.some((chosen) => String(chosen) === String(value));
 
 /**
@@ -91,6 +93,8 @@ const choiceClasses = computed(() =>
         :model-value="isMultiple ? chosenValues : modelValue"
         :options="options"
         :multiple="isMultiple"
+        :selected-label="chosenValues.length > 0 ? labelFor(chosenValues[0]) : undefined"
+        :selected-labels="sentLabels"
         :input-id="inputId"
         :described-by="describedBy"
         :disabled="field.readonly"

@@ -10,7 +10,7 @@ class Order extends Model
 {
     protected $fillable = [
         'number', 'customer_id', 'status', 'payment_method', 'shipping_method', 'items',
-        'subtotal', 'shipping', 'total', 'shipped_on', 'notes', 'created_at',
+        'subtotal', 'shipping', 'total', 'shipped_on', 'notes', 'review', 'created_at',
     ];
 
     /**
@@ -25,6 +25,7 @@ class Order extends Model
             'shipping' => 'decimal:2',
             'total' => 'decimal:2',
             'shipped_on' => 'date',
+            'review' => 'integer',
         ];
     }
 

@@ -31,6 +31,18 @@ use Sevak88\Admin\TwoFactor\TwoFactorMethod;
  */
 class ShopSeeder extends Seeder
 {
+    private const LANGUAGES = [
+        'AT' => 'de', 'BE' => 'nl', 'HR' => 'hr', 'CZ' => 'cs', 'DK' => 'da', 'FI' => 'fi', 'FR' => 'fr', 'DE' => 'de', 'IE' => 'en', 'IT' => 'it',
+        'NL' => 'nl', 'NO' => 'nb', 'PL' => 'pl', 'PT' => 'pt', 'RO' => 'ro', 'ES' => 'es', 'SE' => 'sv', 'CH' => 'de', 'GB' => 'en',
+    ];
+
+    private const TIMEZONES = [
+        'AT' => 'Europe/Vienna', 'BE' => 'Europe/Brussels', 'HR' => 'Europe/Zagreb', 'CZ' => 'Europe/Prague', 'DK' => 'Europe/Copenhagen',
+        'FI' => 'Europe/Helsinki', 'FR' => 'Europe/Paris', 'DE' => 'Europe/Berlin', 'IE' => 'Europe/Dublin', 'IT' => 'Europe/Rome',
+        'NL' => 'Europe/Amsterdam', 'NO' => 'Europe/Oslo', 'PL' => 'Europe/Warsaw', 'PT' => 'Europe/Lisbon', 'RO' => 'Europe/Bucharest',
+        'ES' => 'Europe/Madrid', 'SE' => 'Europe/Stockholm', 'CH' => 'Europe/Zurich', 'GB' => 'Europe/London',
+    ];
+
     /**
      * Seed categories, tags, products, customers and four months of orders.
      */
@@ -323,6 +335,12 @@ class ShopSeeder extends Seeder
                     ['path' => $this->storeImage("products/gallery/{$slug}-beans.webp", "{$slug}-beans.webp"), 'alt' => "Roasted {$name} beans"],
                 ] : [],
                 'brew_guide' => $index < 10 ? $brewGuide : [],
+                'intensity' => match ($roast) {
+                    'light' => 3 + $index % 2,
+                    'medium' => 5 + $index % 2,
+                    default => 8 + $index % 2,
+                },
+                'best_before' => CarbonImmutable::now()->startOfMonth()->addMonths(6 + $index % 4)->format('Y-m'),
                 'specifications' => ['Altitude' => (1500 + $index % 6 * 100).' m', 'Harvest' => $index % 2 === 0 ? 'October to January' : 'May to August', 'Bag' => 'Compostable, resealable'],
                 'released_on' => CarbonImmutable::now()->subDays(20 + $index * 23)->toDateString(),
                 'units_sold' => 0,
@@ -354,6 +372,13 @@ class ShopSeeder extends Seeder
                 'units_sold' => 0,
             ]);
         }
+
+        $byName = collect($products)->keyBy('name');
+        $byName['Discovery Box']->contents()->attach([
+            $byName['Kochere Washed']->id => ['quantity' => 1, 'grind' => 'filter'],
+            $byName['Huila La Esperanza']->id => ['quantity' => 2, 'grind' => 'whole'],
+            $byName['Ember House']->id => ['quantity' => 1, 'grind' => 'espresso'],
+        ]);
 
         $this->discontinued($categories);
 
@@ -467,6 +492,9 @@ class ShopSeeder extends Seeder
                 'marketing_opt_in' => $index % 3 !== 0,
                 'interests' => array_slice([['espresso', 'single origin', 'workshops'], ['filter', 'single origin', 'brewing gear'], ['decaf', 'gifts', 'filter']][$index % 3], 0, 2 + $index % 2),
                 'source' => 'shop',
+                'language' => self::LANGUAGES[$country],
+                'timezone' => self::TIMEZONES[$country],
+                'partner_since' => $company !== null ? 2016 + $index % 9 : null,
                 'notes' => $company !== null ? 'Wholesale customer. Invoices go to the accounts address on file.' : null,
                 'created_at' => CarbonImmutable::now()->subDays(130 - intdiv($index * 125, count($people)))->setTime(mt_rand(8, 20), mt_rand(0, 59)),
             ]);
@@ -545,6 +573,7 @@ class ShopSeeder extends Seeder
                     'total' => number_format($subtotal + $shipping, 2, '.', ''),
                     'shipped_on' => in_array($status, [OrderStatus::Shipped, OrderStatus::Delivered], true) ? $placedAt->addDays(1)->toDateString() : null,
                     'notes' => mt_rand(1, 12) === 1 ? 'Please leave the parcel with the neighbour if nobody is home.' : null,
+                    'review' => $status === OrderStatus::Delivered && $number % 3 !== 0 ? [5, 4, 5, 3, 5][$number % 5] : null,
                     'created_at' => $placedAt,
                     'updated_at' => $placedAt,
                 ]);

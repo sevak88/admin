@@ -90,6 +90,16 @@ function passes(condition: FieldCondition, valueOf: (attribute: string) => unkno
  * A translatable field is compared by its main language.
  */
 export function hiddenAttributes(fields: readonly FieldDefinition[], values: Readonly<Record<string, unknown>>): Set<string> {
+    return testConditions(fields, values).hidden;
+}
+
+/**
+ * The hidden fields, and a test for the conditions of anything else on the form, such as a section or a note.
+ */
+export function testConditions(
+    fields: readonly FieldDefinition[],
+    values: Readonly<Record<string, unknown>>,
+): { hidden: Set<string>; passes: (condition: FieldCondition) => boolean } {
     const byAttribute = new Map(fields.map((field) => [field.attribute, field]));
     const shown = new Map<string, boolean>();
 
@@ -124,5 +134,8 @@ export function hiddenAttributes(fields: readonly FieldDefinition[], values: Rea
         return result;
     };
 
-    return new Set(fields.filter((field) => !isShown(field)).map((field) => field.attribute));
+    return {
+        hidden: new Set(fields.filter((field) => !isShown(field)).map((field) => field.attribute)),
+        passes: (condition) => passes(condition, valueOf),
+    };
 }

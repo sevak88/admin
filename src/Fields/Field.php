@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use LogicException;
+use Sevak88\Admin\Fields\Concerns\HasCondition;
 use Sevak88\Admin\Resource as AdminResource;
 use Sevak88\Admin\Support\ContentLocales;
 use Stringable;
@@ -23,6 +24,8 @@ use UnitEnum;
  */
 abstract class Field
 {
+    use HasCondition;
+
     public readonly string $attribute;
 
     protected bool $isSortable = false;
@@ -41,7 +44,7 @@ abstract class Field
 
     protected ?string $tabKey = null;
 
-    protected ?Condition $visibilityCondition = null;
+    private ?Condition $layoutCondition = null;
 
     protected bool $isClearedWhenHidden = false;
 
@@ -180,51 +183,6 @@ abstract class Field
     }
 
     /**
-     * Show the field only while another field has the given value, or one of a list of values.
-     *
-     * Pass a Condition to test several fields or other comparisons. Calling it
-     * again adds a condition, and every one must pass. A hidden field is not
-     * validated or written, so its stored value is kept unless clearWhenHidden()
-     * is set. List and detail pages leave out the value for records where it is hidden.
-     *
-     * @throws InvalidArgumentException When a field name is given without a value.
-     */
-    public function showWhen(Condition|string $attributeOrCondition, mixed $value = null): static
-    {
-        if (is_string($attributeOrCondition) && func_num_args() < 2) {
-            throw new InvalidArgumentException("showWhen('{$attributeOrCondition}') needs a value to compare with. Use showWhenFilled() to test for any value.");
-        }
-
-        return $this->addVisibilityCondition(
-            $attributeOrCondition instanceof Condition ? $attributeOrCondition : Condition::equals($attributeOrCondition, $value),
-        );
-    }
-
-    /**
-     * Hide the field while another field has the given value, or one of a list of values.
-     *
-     * @throws InvalidArgumentException When a field name is given without a value.
-     */
-    public function hideWhen(Condition|string $attributeOrCondition, mixed $value = null): static
-    {
-        if (is_string($attributeOrCondition) && func_num_args() < 2) {
-            throw new InvalidArgumentException("hideWhen('{$attributeOrCondition}') needs a value to compare with. Use showWhen(Condition::blank('{$attributeOrCondition}')) to test for no value.");
-        }
-
-        return $this->addVisibilityCondition(Condition::not(
-            $attributeOrCondition instanceof Condition ? $attributeOrCondition : Condition::equals($attributeOrCondition, $value),
-        ));
-    }
-
-    /**
-     * Show the field only while another field has a value.
-     */
-    public function showWhenFilled(string $attribute): static
-    {
-        return $this->addVisibilityCondition(Condition::filled($attribute));
-    }
-
-    /**
      * Write an empty value when the form is saved while this field is hidden by its condition.
      */
     public function clearWhenHidden(bool $isClearedWhenHidden = true): static
@@ -292,11 +250,13 @@ abstract class Field
     }
 
     /**
-     * Get the condition that decides whether the field shows, or null when it always does.
+     * Get the condition that decides whether the field shows, with those of the section or columns around it, or null when it always does.
      */
     public function visibilityCondition(): ?Condition
     {
-        return $this->visibilityCondition;
+        return $this->visibilityCondition !== null && $this->layoutCondition !== null
+            ? Condition::all($this->layoutCondition, $this->visibilityCondition)
+            : $this->visibilityCondition ?? $this->layoutCondition;
     }
 
     public function isClearedWhenHidden(): bool
@@ -374,6 +334,18 @@ abstract class Field
     public function inTab(?string $tabKey): static
     {
         $this->tabKey = $tabKey;
+
+        return $this;
+    }
+
+    /**
+     * Record the condition of the section or columns this field is in. Resource::flatFields() calls this.
+     *
+     * @internal
+     */
+    public function inLayout(?Condition $condition): static
+    {
+        $this->layoutCondition = $condition;
 
         return $this;
     }
@@ -851,7 +823,7 @@ abstract class Field
             'help' => $this->helpText,
             'default' => $this->defaultValue,
             'tab' => $this->tabKey,
-            'show_when' => $this->visibilityCondition?->toDefinition(),
+            'show_when' => $this->visibilityCondition()?->toDefinition(),
             'depends_on' => $this->dependencies,
             'required' => [
                 FieldContext::Create->value => $this->isRequiredOn(FieldContext::Create),
@@ -865,15 +837,6 @@ abstract class Field
             ],
             'meta' => $this->meta(),
         ];
-    }
-
-    protected function addVisibilityCondition(Condition $condition): static
-    {
-        $this->visibilityCondition = $this->visibilityCondition === null
-            ? $condition
-            : Condition::all($this->visibilityCondition, $condition);
-
-        return $this;
     }
 
     protected function hideOn(FieldContext $context): static

@@ -295,7 +295,7 @@ onBeforeUnmount(() => {
                     />
                 </div>
                 <RouterLink
-                    v-if="related.abilities.create"
+                    v-if="related.abilities.create && field.meta.creatable !== false"
                     :to="createLink"
                     class="inline-flex flex-none items-center gap-1.5 rounded-md border border-transparent bg-surface px-2.5 py-2 text-sm font-medium whitespace-nowrap text-ink shadow-control hover:bg-raised sm:px-3"
                     :title="t('create_named', { name: related.singular_label.toLowerCase() })"

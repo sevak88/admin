@@ -3,12 +3,14 @@ import { CircleAlert, Copy, LoaderCircle } from 'lucide-vue-next';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import ContentLocaleSwitcher from '@/components/ContentLocaleSwitcher.vue';
+import FormLayout from '@/components/FormLayout.vue';
 import { resolveField } from '@/fields/registry';
 import { type AfterSave, rememberAfterSave, rememberedAfterSave } from '@/lib/afterSave';
 import { api, ApiError } from '@/lib/api';
-import { hiddenAttributes } from '@/lib/conditions';
+import { testConditions } from '@/lib/conditions';
 import { asTranslations, contentLocales, emptyTranslations, mainContentLocale } from '@/lib/content';
 import { t } from '@/lib/i18n';
+import { type LayoutNode, layoutNodes, widestColumns } from '@/lib/layout';
 import { resolvePart } from '@/lib/parts';
 import { showNotice, useResource } from '@/lib/state';
 import NotFoundPage from '@/pages/NotFoundPage.vue';
@@ -66,7 +68,8 @@ const canShowForm = computed(() => (recordId.value ? !hasLoadFailed.value : Bool
 const refreshedFields = ref<Record<string, FieldDefinition>>({});
 const resourceFields = computed(() => (resource.value?.fields ?? []).map((field) => refreshedFields.value[field.attribute] ?? field));
 /** Fields whose `showWhen()` condition fails for the values on the form, tested again on every change. */
-const hiddenByCondition = computed(() => hiddenAttributes(resourceFields.value, values.value));
+const conditions = computed(() => testConditions(resourceFields.value, values.value));
+const hiddenByCondition = computed(() => conditions.value.hidden);
 /** Every field of this form, including those a condition hides for now, which still start with their defaults. */
 const formFields = computed(() => resourceFields.value.filter((field) => field.visibility[recordId.value ? 'update' : 'create']));
 /** The fields drawn. A `Hidden` field has no input, and its value is sent all the same. */
@@ -97,7 +100,7 @@ function clearRelationshipValue(field: FieldDefinition): void {
     if (field.component === 'belongs-to') {
         values.value[field.attribute] = null;
         delete labels.value[field.attribute];
-    } else if (field.component === 'belongs-to-many') {
+    } else if (field.component === 'belongs-to-many' || field.component === 'belongs-to-many-pivot') {
         values.value[field.attribute] = [];
         delete labels.value[field.attribute];
     }
@@ -211,6 +214,18 @@ function isMarkedRequired(field: FieldDefinition): boolean {
 function fieldsInTab(key: string): FieldDefinition[] {
     return fields.value.filter((field) => tabKeyOf(field) === key);
 }
+
+/** What a panel draws: the fields and the layout around them that show for the values on the form. */
+function nodesInTab(key: string): LayoutNode[] {
+    if (!resource.value) {
+        return [];
+    }
+
+    return layoutNodes(resource.value, fields.value, conditions.value.passes, formTabs.value.length === 0 ? undefined : key === GENERAL_TAB ? null : key);
+}
+
+/** Three or more columns need the width that tabs already have. */
+const isWide = computed(() => formTabs.value.length > 0 || widestColumns(resource.value?.layout ?? []) > 2);
 
 function tabOfAttribute(attribute: string): string | null {
     const field = fields.value.find((candidate) => candidate.attribute === attribute);
@@ -591,7 +606,7 @@ watch(formTabs, restoreTab);
 
 <template>
     <NotFoundPage v-if="!resource" />
-    <div v-else :class="formTabs.length > 0 ? 'max-w-5xl' : 'max-w-2xl'">
+    <div v-else :class="isWide ? 'max-w-5xl' : 'max-w-2xl'">
         <component :is="formHeader" :resource="resource" :heading="heading" :record-id="recordId ?? null" />
 
         <p v-if="duplicatedTitle" class="mt-3 flex items-center gap-2 text-sm text-muted" data-duplicate-of>
@@ -658,43 +673,47 @@ watch(formTabs, restoreTab);
                             :tabindex="formTabs.length > 0 ? 0 : undefined"
                             class="flex flex-col gap-6 p-6 focus-visible:outline-2 focus-visible:outline-accent"
                         >
-                            <div v-for="field in fieldsInTab(panel.key)" :key="field.attribute">
-                                <label :for="`field-${inputKey(field)}`" class="flex items-center gap-1.5 text-sm font-medium">
-                                    <span>
-                                        {{ field.label }}
-                                        <template v-if="isMarkedRequired(field)">
-                                            <span class="text-danger" aria-hidden="true">*</span>
-                                            <span class="sr-only">{{ t('required') }}</span>
-                                        </template>
-                                    </span>
-                                    <span v-if="field.translatable && showsLanguages" class="rounded bg-raised px-1.5 py-px text-xs font-medium text-muted uppercase">
-                                        <span aria-hidden="true">{{ activeLocale }}</span>
-                                        <span class="sr-only">{{ contentLocales()[activeLocale] }}</span>
-                                    </span>
-                                </label>
-                                <div class="mt-1.5">
-                                    <component
-                                        :is="resolveField(field.component)"
-                                        :key="inputKey(field)"
-                                        :model-value="fieldValue(field)"
-                                        :field="field"
-                                        mode="form"
-                                        :form-values="values"
-                                        :locale="activeLocale"
-                                        :display-value="labels[field.attribute]"
-                                        :input-id="`field-${inputKey(field)}`"
-                                        :described-by="fieldErrors(field) ? `error-${inputKey(field)}` : field.help ? `help-${field.attribute}` : undefined"
-                                        :invalid="Boolean(fieldErrors(field))"
-                                        :errors="nestedErrors(field)"
-                                        :record-id="recordId"
-                                        @update:model-value="setFieldValue(field, $event)"
-                                    />
-                                </div>
-                                <p v-if="fieldErrors(field)" :id="`error-${inputKey(field)}`" class="mt-1 text-sm text-danger">
-                                    {{ fieldErrors(field)?.[0] }}
-                                </p>
-                                <p v-else-if="field.help" :id="`help-${field.attribute}`" class="mt-1 text-sm text-muted">{{ field.help }}</p>
-                            </div>
+                            <FormLayout :nodes="nodesInTab(panel.key)" :errors="errors" :heading-level="formTabs.length > 0 ? 3 : 2">
+                                <template #field="{ field }">
+                                    <div class="min-w-0">
+                                        <label :for="`field-${inputKey(field)}`" class="flex items-center gap-1.5 text-sm font-medium">
+                                            <span>
+                                                {{ field.label }}
+                                                <template v-if="isMarkedRequired(field)">
+                                                    <span class="text-danger" aria-hidden="true">*</span>
+                                                    <span class="sr-only">{{ t('required') }}</span>
+                                                </template>
+                                            </span>
+                                            <span v-if="field.translatable && showsLanguages" class="rounded bg-raised px-1.5 py-px text-xs font-medium text-muted uppercase">
+                                                <span aria-hidden="true">{{ activeLocale }}</span>
+                                                <span class="sr-only">{{ contentLocales()[activeLocale] }}</span>
+                                            </span>
+                                        </label>
+                                        <div class="mt-1.5">
+                                            <component
+                                                :is="resolveField(field.component)"
+                                                :key="inputKey(field)"
+                                                :model-value="fieldValue(field)"
+                                                :field="field"
+                                                mode="form"
+                                                :form-values="values"
+                                                :locale="activeLocale"
+                                                :display-value="labels[field.attribute]"
+                                                :input-id="`field-${inputKey(field)}`"
+                                                :described-by="fieldErrors(field) ? `error-${inputKey(field)}` : field.help ? `help-${field.attribute}` : undefined"
+                                                :invalid="Boolean(fieldErrors(field))"
+                                                :errors="nestedErrors(field)"
+                                                :record-id="recordId"
+                                                @update:model-value="setFieldValue(field, $event)"
+                                            />
+                                        </div>
+                                        <p v-if="fieldErrors(field)" :id="`error-${inputKey(field)}`" class="mt-1 text-sm text-danger">
+                                            {{ fieldErrors(field)?.[0] }}
+                                        </p>
+                                        <p v-else-if="field.help" :id="`help-${field.attribute}`" class="mt-1 text-sm text-muted">{{ field.help }}</p>
+                                    </div>
+                                </template>
+                            </FormLayout>
                         </div>
                     </div>
                 </div>

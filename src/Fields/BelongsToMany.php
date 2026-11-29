@@ -7,24 +7,32 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany as BelongsToManyRelation;
 use LogicException;
+use Sevak88\Admin\Fields\Concerns\HasPivotFields;
 use Sevak88\Admin\Fields\Concerns\ScopesOptions;
 use Sevak88\Admin\Resource as AdminResource;
 use Sevak88\Admin\Support\Trash;
 use WeakMap;
 
+/**
+ * Several related records through a pivot table, chosen from the related resource.
+ *
+ * The method may return a BelongsToMany, MorphToMany or MorphedByMany
+ * relationship, so polymorphic tags are edited the same way.
+ */
 class BelongsToMany extends Field implements ChoosesScopedRecords
 {
+    use HasPivotFields;
     use ScopesOptions;
 
     /** @var class-string<AdminResource>|null */
     private ?string $relatedResource = null;
 
     /**
-     * Keys waiting to be synced once the record is saved, by record and attribute.
+     * Keys waiting to be synced once the record is saved, with their submitted pivot values, by record and attribute.
      *
-     * The request builds new field objects for fill() and afterSave(), so the keys are kept per record instead.
+     * The request builds new field objects for fill() and afterSave(), so they are kept per record instead.
      *
-     * @var WeakMap<Model, array<string, list<int|string>>>|null
+     * @var WeakMap<Model, array<string, array<int|string, array<array-key, mixed>>>>|null
      */
     private static ?WeakMap $pendingKeys = null;
 
@@ -35,7 +43,34 @@ class BelongsToMany extends Field implements ChoosesScopedRecords
 
     public function component(): string
     {
-        return 'belongs-to-many';
+        return $this->hasPivotFields() ? 'belongs-to-many-pivot' : 'belongs-to-many';
+    }
+
+    public function meta(): array
+    {
+        if (! $this->hasPivotFields()) {
+            return [];
+        }
+
+        return [
+            'pivot_fields' => array_map(fn (Field $field): array => $field->toDefinition(), $this->pivotFields),
+            'related_label' => mb_strtolower($this->relatedResource()->singularLabel()),
+            'owns_item_errors' => true,
+        ];
+    }
+
+    /**
+     * Check the pivot fields against the relationship's keys.
+     *
+     * @internal
+     */
+    public function forResource(AdminResource $resource): static
+    {
+        if ($this->hasPivotFields()) {
+            $this->refusePivotKeys($this->relation($resource::newModel()));
+        }
+
+        return $this;
     }
 
     /**
@@ -70,7 +105,7 @@ class BelongsToMany extends Field implements ChoosesScopedRecords
     public function relationshipConstraint(): Closure
     {
         return function (BelongsToManyRelation $relation): void {
-            $this->constrainToRelatedScope($relation);
+            $this->constrainToRelatedScope($relation->withPivot($this->pivotAttributes()));
         };
     }
 
@@ -85,13 +120,26 @@ class BelongsToMany extends Field implements ChoosesScopedRecords
     }
 
     /**
-     * Get the keys of the related records the related resource's query allows.
+     * Get the keys of the related records the related resource's query allows, or with pivot fields their {id, pivot} rows.
      *
-     * @return list<int|string>
+     * @return list<mixed>
      */
     public function resolve(Model $record): array
     {
-        return array_values($this->visibleRelated($record)->modelKeys());
+        $related = $this->visibleRelated($record);
+
+        if (! $this->hasPivotFields()) {
+            return array_values($related->modelKeys());
+        }
+
+        $accessor = $this->relation($record)->getPivotAccessor();
+        $rows = [];
+
+        foreach ($related as $model) {
+            $rows[] = ['id' => $model->getKey(), 'pivot' => $this->resolvePivot($this->pivotOf($model, $accessor))];
+        }
+
+        return $rows;
     }
 
     /**
@@ -116,13 +164,18 @@ class BelongsToMany extends Field implements ChoosesScopedRecords
      */
     public function fill(Model $record, mixed $value): void
     {
-        $keys = array_values(array_unique(array_filter(
-            is_array($value) ? $value : [],
-            fn (mixed $key): bool => is_int($key) || is_string($key),
-        )));
+        $chosen = [];
+
+        foreach (is_array($value) ? $value : [] as $item) {
+            $key = $this->keyOf($item);
+
+            if ($key !== null) {
+                $chosen[$key] = is_array($item) && is_array($item['pivot'] ?? null) ? $item['pivot'] : [];
+            }
+        }
 
         $pending = self::pendingKeys()[$record] ?? [];
-        $pending[$this->attribute] = $keys;
+        $pending[$this->attribute] = $chosen;
         self::pendingKeys()[$record] = $pending;
     }
 
@@ -146,7 +199,13 @@ class BelongsToMany extends Field implements ChoosesScopedRecords
         $visibleKeys = $this->relatedResource()->query()->whereKey($attachedKeys)->pluck($relatedKey)->all();
         $hiddenKeys = array_values(array_diff(array_map('strval', $attachedKeys), array_map('strval', $visibleKeys)));
 
-        $relation->sync([...$pending[$this->attribute], ...$hiddenKeys]);
+        $synced = array_fill_keys($hiddenKeys, []);
+
+        foreach ($pending[$this->attribute] as $key => $pivot) {
+            $synced[$key] = $this->hasPivotFields() ? $this->pivotValues($relation, $pivot) : [];
+        }
+
+        $relation->sync($synced);
 
         unset($pending[$this->attribute]);
         self::pendingKeys()[$record] = $pending;
@@ -168,28 +227,76 @@ class BelongsToMany extends Field implements ChoosesScopedRecords
      */
     protected function typeRules(): array
     {
+        $record = $this->editedRecord;
+
         return [
             'array',
-            function (string $attribute, mixed $value, Closure $fail): void {
+            function (string $attribute, mixed $value, Closure $fail) use ($record): void {
                 if (! is_array($value) || $value === []) {
                     return;
                 }
 
-                $keys = array_unique($value, SORT_REGULAR);
+                $keys = array_map($this->keyOf(...), $value);
 
-                foreach ($keys as $key) {
-                    if (! is_int($key) && ! is_string($key)) {
-                        $fail(__('validation.exists'));
+                if (in_array(null, $keys, true)) {
+                    $fail(__('validation.exists'));
 
-                        return;
-                    }
+                    return;
                 }
 
-                if ($this->optionsQuery()->whereKey($keys)->count() !== count($keys)) {
+                $keys = array_unique($keys, SORT_REGULAR);
+
+                if ($this->acceptedQuery($record)->whereKey($keys)->count() !== count($keys)) {
                     $fail(__('validation.exists'));
                 }
             },
         ];
+    }
+
+    /**
+     * The attached records.
+     */
+    protected function heldKeys(Model $record): array
+    {
+        $relation = $this->relation($record);
+
+        return $relation->newPivotQuery()->pluck($relation->getQualifiedRelatedPivotKeyName())->all();
+    }
+
+    public function validationRules(FieldContext $context, ?Model $record = null): array
+    {
+        return [
+            ...parent::validationRules($context, $record),
+            ...($this->hasPivotFields() ? $this->pivotRules($context, $record) : []),
+        ];
+    }
+
+    public function validationAttributes(): array
+    {
+        return [
+            ...parent::validationAttributes(),
+            ...($this->hasPivotFields() ? $this->pivotValidationAttributes() : []),
+        ];
+    }
+
+    /**
+     * Export the titles joined by commas, each with its pivot values in brackets.
+     */
+    public function exportValue(Model $record): string|int|float|bool|null
+    {
+        if (! $this->hasPivotFields()) {
+            return parent::exportValue($record);
+        }
+
+        $accessor = $this->relation($record)->getPivotAccessor();
+        $parts = [];
+
+        foreach ($this->visibleRelated($record) as $model) {
+            $pivot = $this->exportPivot($this->pivotOf($model, $accessor));
+            $parts[] = $this->relatedResource()->title($model).($pivot === '' ? '' : " ({$pivot})");
+        }
+
+        return $parts === [] ? null : implode(', ', $parts);
     }
 
     protected function supportsTranslations(): bool
@@ -204,12 +311,17 @@ class BelongsToMany extends Field implements ChoosesScopedRecords
      */
     private function visibleRelated(Model $record): Collection
     {
+        $relation = $this->relation($record);
+
         if ($record->relationLoaded($this->attribute)) {
-            /** @var Collection<int, Model> */
-            return $record->getRelation($this->attribute);
+            /** @var Collection<int, Model> $loaded */
+            $loaded = $record->getRelation($this->attribute);
+
+            if (! $this->hasPivotFields() || $this->pivotIsLoaded($loaded, $relation->getPivotAccessor())) {
+                return $loaded;
+            }
         }
 
-        $relation = $this->relation($record);
         $this->constrainToRelatedScope($relation);
 
         /** @var Collection<int, Model> */
@@ -237,11 +349,31 @@ class BelongsToMany extends Field implements ChoosesScopedRecords
             throw new LogicException("The [{$this->attribute}] method on ".$record::class.' must return a BelongsToMany relationship.');
         }
 
-        return $relation;
+        return $this->hasPivotFields() ? $relation->withPivot($this->pivotAttributes()) : $relation;
     }
 
     /**
-     * @return WeakMap<Model, array<string, list<int|string>>>
+     * Get the key in a submitted item: the item itself, or with pivot fields its id. Null for anything else.
+     */
+    private function keyOf(mixed $item): int|string|null
+    {
+        $key = $this->hasPivotFields() ? (is_array($item) ? ($item['id'] ?? null) : null) : $item;
+
+        return is_int($key) || is_string($key) ? $key : null;
+    }
+
+    /**
+     * @throws LogicException When the related record was loaded without its pivot row.
+     */
+    private function pivotOf(Model $related, string $accessor): Model
+    {
+        $pivot = $related->getRelation($accessor);
+
+        return $pivot instanceof Model ? $pivot : throw new LogicException("The [{$this->attribute}] field found no pivot row on ".$related::class.'.');
+    }
+
+    /**
+     * @return WeakMap<Model, array<string, array<int|string, array<array-key, mixed>>>>
      */
     private static function pendingKeys(): WeakMap
     {

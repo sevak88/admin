@@ -10,7 +10,7 @@ import { useResource } from '@/lib/state';
 import type { AdminRecord, FieldDefinition } from '@/types';
 
 /**
- * The one related record of a parent, for a HasOne field on the detail page.
+ * The one related record of a parent, for a HasOne, MorphOne or HasOneThrough field on the detail page.
  *
  * It shows the related resource's detail fields, with View and Edit links, or
  * a Create button that starts the related form with the parent chosen.
@@ -41,11 +41,21 @@ const headingId = computed(() => `related-${props.field.attribute}`);
 
 /** Create starts the related form with the parent chosen, so it is offered only when the inverse field exists. */
 const canCreate = computed(() => !exists.value && related.value?.abilities.create === true && inverseAttribute.value !== null && props.parentKey !== null);
-const createLink = computed(() => ({
-    name: 'records.create',
-    params: { resource: relatedUriKey.value },
-    query: inverseAttribute.value ? { [`fill[${inverseAttribute.value}]`]: String(props.parentKey), [`label[${inverseAttribute.value}]`]: props.parentTitle } : {},
-}));
+/** A MorphOne's inverse is a MorphTo field, which starts with the parent's type as well as its key. */
+const inverseType = computed(() => (typeof props.field.meta.inverse_type === 'string' ? props.field.meta.inverse_type : null));
+const createLink = computed(() => {
+    const inverse = inverseAttribute.value;
+
+    if (inverse === null) {
+        return { name: 'records.create', params: { resource: relatedUriKey.value }, query: {} };
+    }
+
+    const fill = inverseType.value !== null
+        ? { [`fill[${inverse}][type]`]: inverseType.value, [`fill[${inverse}][id]`]: String(props.parentKey) }
+        : { [`fill[${inverse}]`]: String(props.parentKey) };
+
+    return { name: 'records.create', params: { resource: relatedUriKey.value }, query: { ...fill, [`label[${inverse}]`]: props.parentTitle } };
+});
 
 let latestRequest = 0;
 

@@ -5,6 +5,7 @@ namespace Sevak88\Admin\Fields;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
 use LogicException;
+use Sevak88\Admin\Fields\Concerns\HoldsSubFields;
 use Sevak88\Admin\Resource as AdminResource;
 use Sevak88\Admin\Support\ContentLocales;
 
@@ -17,6 +18,8 @@ use Sevak88\Admin\Support\ContentLocales;
  */
 class Repeater extends Field
 {
+    use HoldsSubFields;
+
     /** @var list<Field> */
     private array $subFields = [];
 
@@ -46,43 +49,7 @@ class Repeater extends Field
      */
     public function fields(array $subFields): static
     {
-        if ($subFields === []) {
-            throw new InvalidArgumentException("The [{$this->attribute}] repeater needs at least one sub-field.");
-        }
-
-        $attributes = [];
-
-        foreach ($subFields as $subField) {
-            $name = "[{$subField->attribute}] in the [{$this->attribute}] repeater";
-
-            if (! $subField->supportsRepeating()) {
-                throw new LogicException($subField::class." fields cannot be used in a repeater, so {$name} is not allowed.");
-            }
-
-            if ($subField->visibilityCondition() !== null) {
-                throw new LogicException("Sub-field {$name} cannot have a showWhen() or hideWhen() condition.");
-            }
-
-            if ($subField->dependencies() !== []) {
-                throw new LogicException("Sub-field {$name} cannot use dependsOn().");
-            }
-
-            if ($subField->isTranslatable()) {
-                throw new LogicException("Sub-field {$name} cannot be translatable. Make the repeater translatable instead.");
-            }
-
-            if (! $subField->isWritableOn(FieldContext::Create) || ! $subField->isWritableOn(FieldContext::Update)) {
-                throw new LogicException("Sub-field {$name} cannot be read-only or hidden on a form.");
-            }
-
-            if (in_array($subField->attribute, $attributes, true)) {
-                throw new LogicException("Sub-field {$name} is listed more than once.");
-            }
-
-            $attributes[] = $subField->attribute;
-        }
-
-        $this->subFields = $subFields;
+        $this->subFields = $this->checkedSubFields($subFields, 'repeater');
 
         return $this;
     }

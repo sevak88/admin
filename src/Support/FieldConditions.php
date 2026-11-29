@@ -6,6 +6,7 @@ use Closure;
 use LogicException;
 use Sevak88\Admin\Fields\Field;
 use Sevak88\Admin\Fields\FieldContext;
+use Sevak88\Admin\Fields\LayoutElement;
 
 /**
  * Tests the conditions of `showWhen()` and `hideWhen()` across a resource's fields.
@@ -60,6 +61,36 @@ final class FieldConditions
 
         foreach ($fields as $field) {
             self::refuseCycle($field, $byAttribute, [], $owner);
+        }
+    }
+
+    /**
+     * Refuse conditions of headings, notes and other layout that the form could not test.
+     *
+     * Fields inside an element carry its condition, so check() covers those too.
+     *
+     * @param  list<LayoutElement>  $elements
+     * @param  array<int, Field>  $fields  Every field of the resource, as `flatFields()` lists them.
+     *
+     * @throws LogicException When a condition names a missing or unsuitable field.
+     */
+    public static function checkElements(array $elements, array $fields, string $owner): void
+    {
+        $byAttribute = self::keyed($fields);
+
+        foreach ($elements as $element) {
+            foreach ($element->visibilityCondition()?->attributes() ?? [] as $attribute) {
+                $source = $byAttribute[$attribute] ?? null;
+                $name = "{$owner} shows a ".mb_strtolower(class_basename($element))." depending on [{$attribute}]";
+
+                if ($source === null) {
+                    throw new LogicException("{$name}, but no field in fields() has that attribute.");
+                }
+
+                if (! $source->isAuditable() || $source->masksAuditValue()) {
+                    throw new LogicException("{$name}, which has no value a condition can read.");
+                }
+            }
         }
     }
 

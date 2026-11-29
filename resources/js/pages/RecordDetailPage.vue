@@ -11,6 +11,7 @@ import { api, ApiError } from '@/lib/api';
 import { asTranslations, contentLocales, currentContentLocale, displayedValue } from '@/lib/content';
 import { useDuplicate } from '@/lib/duplicate';
 import { t } from '@/lib/i18n';
+import { layoutFields, layoutNodes } from '@/lib/layout';
 import { resolvePart } from '@/lib/parts';
 import { currentRecordTitle, showNotice, useResource } from '@/lib/state';
 import NotFoundPage from '@/pages/NotFoundPage.vue';
@@ -43,20 +44,60 @@ const visibleFields = computed(
 /** Fields with `meta.panel`, such as HasMany, get their own full-width section after the others. */
 const panelFields = computed(() => visibleFields.value.filter((field) => field.meta.panel === true));
 const fields = computed(() => visibleFields.value.filter((field) => field.meta.panel !== true));
+interface DetailBlock {
+    key: string;
+    /** The tab's label, on its first block. */
+    tabLabel: string | null;
+    /** A Section's own label and description. */
+    label: string | null;
+    description: string | null;
+    fields: FieldDefinition[];
+}
+
 /**
- * Tabs become headed sections, so nothing is hidden while reading. Without tabs there is one section with no heading.
+ * Each run of fields is a block, and so is each Section. Columns, headings and notes are for the form only.
+ * The server already left out hidden fields, so conditions are not tested again.
  */
-const sections = computed<{ key: string; label: string | null; fields: FieldDefinition[] }[]>(() => {
+function blocksOf(key: string, tabLabel: string | null, tab: string | null | undefined): DetailBlock[] {
+    const blocks: DetailBlock[] = [];
+    let isRunning = false;
+
+    for (const node of resource.value ? layoutNodes(resource.value, fields.value, () => true, tab) : []) {
+        const isSection = node.type === 'section';
+        const nodeFields = layoutFields([node]);
+
+        if (nodeFields.length === 0) {
+            continue;
+        }
+
+        if (isSection || !isRunning) {
+            blocks.push({ key: `${key}-${blocks.length}`, tabLabel: null, label: isSection ? node.label : null, description: isSection ? node.description : null, fields: [] });
+        }
+
+        blocks[blocks.length - 1].fields.push(...nodeFields);
+        isRunning = !isSection;
+    }
+
+    if (blocks.length > 0) {
+        blocks[0].tabLabel = tabLabel;
+    }
+
+    return blocks;
+}
+
+/**
+ * Tabs become headed groups, so nothing is hidden while reading. Without tabs and sections there is one block with no heading.
+ */
+const blocks = computed<DetailBlock[]>(() => {
     const tabs = resource.value?.tabs ?? [];
 
     if (tabs.length === 0) {
-        return [{ key: 'all', label: null, fields: fields.value }];
+        const all = blocksOf('all', null, undefined);
+
+        return all.length > 0 ? all : [{ key: 'all', tabLabel: null, label: null, description: null, fields: [] }];
     }
 
-    return [
-        { key: '__general', label: t('general_tab'), fields: fields.value.filter((field) => field.tab === null) },
-        ...tabs.map((tab) => ({ key: tab.key, label: tab.label, fields: fields.value.filter((field) => field.tab === tab.key) })),
-    ].filter((section) => section.fields.length > 0);
+    return [...blocksOf('__general', t('general_tab'), null), ...tabs.flatMap((tab) => blocksOf(tab.key, tab.label, tab.key))];
 });
 /** Translatable fields show one language at a time, chosen like on the form. The choice is kept between records. */
 const showsLanguages = computed(() => Object.keys(contentLocales()).length > 1 && fields.value.some((field) => field.translatable));
@@ -166,10 +207,14 @@ watch([uriKey, recordId], loadRecord, { immediate: true });
                 <ContentLocaleSwitcher v-model="activeLocale" labelledby="detail-content-language" />
             </div>
 
-            <section v-for="section in sections" :key="section.key" class="mt-5" :aria-labelledby="section.label ? `section-${section.key}` : undefined">
-                <h2 v-if="section.label" :id="`section-${section.key}`" class="mb-2 text-xs font-semibold tracking-wider text-muted uppercase">{{ section.label }}</h2>
+            <section v-for="block in blocks" :key="block.key" class="mt-5" :aria-labelledby="block.label ? `section-${block.key}` : block.tabLabel ? `section-tab-${block.key}` : undefined">
+                <h2 v-if="block.tabLabel" :id="`section-tab-${block.key}`" class="mb-2 text-xs font-semibold tracking-wider text-muted uppercase">{{ block.tabLabel }}</h2>
+                <component :is="(resource.tabs ?? []).length > 0 ? 'h3' : 'h2'" v-if="block.label" :id="`section-${block.key}`" class="text-sm font-semibold" :class="block.description ? 'mb-0.5' : 'mb-2'">
+                    {{ block.label }}
+                </component>
+                <p v-if="block.description" class="mb-2 text-sm text-muted">{{ block.description }}</p>
                 <dl class="divide-y divide-line-soft overflow-hidden rounded-lg bg-surface text-sm shadow-card">
-                    <div v-for="field in section.fields" :key="field.attribute" class="grid gap-1 px-5 py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-4">
+                    <div v-for="field in block.fields" :key="field.attribute" class="grid gap-1 px-5 py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-4">
                         <dt class="flex items-start gap-1.5 text-muted">
                             <span>{{ field.label }}</span>
                             <span v-if="field.translatable && showsLanguages" class="mt-px rounded bg-raised px-1.5 py-px text-xs font-medium uppercase">

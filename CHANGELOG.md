@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.27.0
+
+### Added
+
+- `Country`, `Locale` and `Timezone`: selects with built-in lists, narrowed and ordered with `only()`, `except()`, `first()` and `add()`. Country and language names follow the admin's language when PHP has the `intl` extension, and are English without it. `Country::all()` and its siblings give the same list to a filter.
+- `Year`: a dropdown of years, newest first.
+- `Month`: a month and year, stored as text such as `2026-11` or as its first day with a date cast.
+- `Rating`: stars.
+- `Slider`: a number chosen on a range.
+- `BelongsToMany::pivotFields()`: edit columns of the pivot row, such as a quantity, with each chosen record. The field's API value is then a list of `{id, pivot}` rows. Fields without it are unchanged.
+- `MorphOne`: the one related record through a polymorphic relationship.
+- `HasManyThrough` and `HasOneThrough`: read-only records related through another model.
+- `BelongsToMany` is tested and documented with `morphToMany()` and `morphedByMany()` relationships.
+- Form layout: `Section` groups fields under a title, with `description()`, `collapsible()` and `collapsed()`, `Columns` puts fields side by side, and `Heading` and `Note` add text between them. All take `showWhen()`, `hideWhen()` and `showWhenFilled()`, work inside and outside tabs, and sections show on the detail page.
+
+### Fixed
+
+- A record that a `BelongsTo` or `BelongsToMany` field already holds no longer blocks saving the form after it left the field's `scopeOptions()`. New choices outside the scope are still refused, and fields with `dependsOn()` still accept only what they offer.
+
+### Changed
+
+- `Select::exportValue()` may return a number, for fields that extend it.
+
 ## 0.26.0
 
 ### Added

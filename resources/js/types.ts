@@ -253,6 +253,27 @@ export interface ResourceTab {
     label: string;
 }
 
+/**
+ * A part of the form's layout, from `Sevak88\Admin\Support\FormLayout`. Fields are named by attribute, and only top nodes have a tab.
+ */
+export interface ResourceLayoutNode {
+    type: 'field' | 'section' | 'columns' | 'heading' | 'note';
+    tab?: string | null;
+    /** Fields only. */
+    attribute?: string;
+    /** Sections only: unique in the form. */
+    key?: string;
+    label?: string;
+    description?: string | null;
+    collapsible?: boolean;
+    collapsed?: boolean;
+    columns?: number;
+    text?: string;
+    tone?: string;
+    show_when?: FieldCondition | null;
+    items?: ResourceLayoutNode[];
+}
+
 export interface ResourceDefinition {
     uri_key: string;
     label: string;
@@ -268,6 +289,8 @@ export interface ResourceDefinition {
     fields: FieldDefinition[];
     columns: FieldDefinition[];
     tabs: ResourceTab[];
+    /** The form's layout. Without it, fields are listed in order. */
+    layout?: ResourceLayoutNode[];
     filters?: FilterDefinition[];
     /** Standalone actions shown at the top of the list. */
     actions?: ActionDefinition[];

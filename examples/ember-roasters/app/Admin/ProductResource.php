@@ -22,11 +22,13 @@ use Sevak88\Admin\Fields\Date;
 use Sevak88\Admin\Fields\Gallery;
 use Sevak88\Admin\Fields\Image;
 use Sevak88\Admin\Fields\KeyValue;
+use Sevak88\Admin\Fields\Month;
 use Sevak88\Admin\Fields\Number;
 use Sevak88\Admin\Fields\Price;
 use Sevak88\Admin\Fields\Repeater;
 use Sevak88\Admin\Fields\RichText;
 use Sevak88\Admin\Fields\Select;
+use Sevak88\Admin\Fields\Slider;
 use Sevak88\Admin\Fields\Slug;
 use Sevak88\Admin\Fields\Tab;
 use Sevak88\Admin\Fields\Text;
@@ -104,6 +106,7 @@ class ProductResource extends Resource
                     ->multiple()
                     ->rules(['max:4'])
                     ->help('Up to four, in the order they appear in the cup.'),
+                Slider::make('Intensity')->min(1)->max(10)->suffix(' / 10'),
                 StarRating::make('Staff rating', 'rating')->rules(['nullable'])
                     ->help('How the team rates it at the weekly cupping.'),
             ]),
@@ -116,6 +119,7 @@ class ProductResource extends Resource
                 Number::make('Stock')->min(0)->sortable(),
                 Number::make('Weight', 'weight_grams')->min(0)->step(5)->suffix(' g'),
                 Date::make('Released on', 'released_on')->sortable(),
+                Month::make('Best before', 'best_before'),
                 Number::make('Sold', 'units_sold')->readonly()->hideWhenCreating()->sortable(),
             ])->key('pricing'),
 
@@ -136,6 +140,14 @@ class ProductResource extends Resource
                     ->keyLabel('Detail')
                     ->maxRows(8)
                     ->help('Listed beside the photo in the shop.'),
+                BelongsToMany::make('In the box', 'contents')
+                    ->resource(ProductResource::class)
+                    ->scopeOptions(fn (Builder $query): Builder => $query->where('status', 'active'))
+                    ->pivotFields([
+                        Number::make('Quantity')->min(1)->default(1)->rules(['required', 'integer']),
+                        Select::make('Grind')->options(['whole' => 'Whole bean', 'filter' => 'Filter', 'espresso' => 'Espresso']),
+                    ])
+                    ->help('For gift sets: what is packed, and how the coffee is ground.'),
             ]),
 
             Tab::make('Images', [

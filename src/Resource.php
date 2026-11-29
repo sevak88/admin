@@ -16,14 +16,17 @@ use Sevak88\Admin\Actions\BulkAction;
 use Sevak88\Admin\Actions\Duplicate;
 use Sevak88\Admin\Audit\Audit;
 use Sevak88\Admin\Exports\Export;
+use Sevak88\Admin\Fields\Condition;
 use Sevak88\Admin\Fields\Field;
 use Sevak88\Admin\Fields\FieldContext;
+use Sevak88\Admin\Fields\LayoutElement;
 use Sevak88\Admin\Fields\Tab;
 use Sevak88\Admin\Filters\Filter;
 use Sevak88\Admin\Roles\Roles;
 use Sevak88\Admin\Search\GlobalSearch;
 use Sevak88\Admin\Support\FieldConditions;
 use Sevak88\Admin\Support\FieldDependencies;
+use Sevak88\Admin\Support\FormLayout;
 use Sevak88\Admin\Support\Trash;
 
 abstract class Resource
@@ -36,17 +39,17 @@ abstract class Resource
     abstract public static function model(): string;
 
     /**
-     * Get the fields shown for this resource, optionally grouped in tabs.
+     * Get the fields shown for this resource, optionally grouped in tabs, sections and columns.
      *
-     * @return array<int, Field|Tab>
+     * @return array<int, Field|Tab|LayoutElement>
      */
     abstract public function fields(): array;
 
     /**
-     * Get every field in order, with tabs expanded and each field told its tab.
+     * Get every field in order, with tabs and layout elements expanded and each field told its tab.
      *
-     * Read fields through this method, never fields(), so fields inside tabs
-     * are validated, written and searched like any other.
+     * Read fields through this method, never fields(), so fields inside tabs and
+     * sections are validated, written and searched like any other.
      *
      * @return array<int, Field>
      *
@@ -57,23 +60,21 @@ abstract class Resource
         $fields = [];
         $tabKeys = [];
 
-        foreach ($this->fields() as $item) {
+        $items = $this->fields();
+
+        foreach ($items as $item) {
             if ($item instanceof Tab) {
                 if (in_array($item->keyName(), $tabKeys, true)) {
                     throw new LogicException(static::class." has two tabs with the key [{$item->keyName()}].");
                 }
 
                 $tabKeys[] = $item->keyName();
-
-                foreach ($item->fields() as $field) {
-                    $fields[] = $field->inTab($item->keyName())->forResource($this);
-                }
-
-                continue;
             }
-
-            $fields[] = $item->inTab(null)->forResource($this);
         }
+
+        FormLayout::eachField($items, function (Field $field, ?string $tabKey, ?Condition $condition) use (&$fields): void {
+            $fields[] = $field->inTab($tabKey)->inLayout($condition)->forResource($this);
+        });
 
         $attributes = array_map(fn (Field $field): string => $field->attribute, $fields);
 
@@ -84,6 +85,7 @@ abstract class Resource
         }
 
         FieldConditions::check($fields, static::class);
+        FieldConditions::checkElements(FormLayout::elements($items), $fields, static::class);
         FieldDependencies::check($fields, static::class);
 
         return $fields;
@@ -151,8 +153,18 @@ abstract class Resource
     {
         return array_values(array_map(
             fn (Tab $tab): array => $tab->toDefinition(),
-            array_filter($this->fields(), fn (Field|Tab $item): bool => $item instanceof Tab),
+            array_filter($this->fields(), fn (Field|Tab|LayoutElement $item): bool => $item instanceof Tab),
         ));
+    }
+
+    /**
+     * Get the form's layout, as a tree that names fields by attribute.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function layout(): array
+    {
+        return FormLayout::nodes($this->fields());
     }
 
     /**

@@ -14,10 +14,14 @@ use Sevak88\Admin\Actions\BulkAction;
 use Sevak88\Admin\Audit\Audit;
 use Sevak88\Admin\Exports\Export;
 use Sevak88\Admin\Fields\BelongsTo;
+use Sevak88\Admin\Fields\Columns;
+use Sevak88\Admin\Fields\Country;
 use Sevak88\Admin\Fields\Date;
 use Sevak88\Admin\Fields\DateTime;
+use Sevak88\Admin\Fields\Heading;
 use Sevak88\Admin\Fields\Number;
 use Sevak88\Admin\Fields\Price;
+use Sevak88\Admin\Fields\Rating;
 use Sevak88\Admin\Fields\Repeater;
 use Sevak88\Admin\Fields\Select;
 use Sevak88\Admin\Fields\Tab;
@@ -82,9 +86,12 @@ class OrderResource extends Resource
                     ])
                     ->itemLabel('product')
                     ->minItems(1),
-                Price::make('Subtotal')->currency('EUR')->min(0)->rules(['required']),
-                Price::make('Shipping')->currency('EUR')->min(0),
-                Price::make('Total')->currency('EUR')->min(0)->rules(['required'])->sortable(),
+                Heading::make('Totals')->description('With VAT, in euros.'),
+                Columns::make([
+                    Price::make('Subtotal')->currency('EUR')->min(0)->rules(['required']),
+                    Price::make('Shipping')->currency('EUR')->min(0),
+                    Price::make('Total')->currency('EUR')->min(0)->rules(['required'])->sortable(),
+                ]),
             ]),
 
             Tab::make('Payment & delivery', [
@@ -97,6 +104,7 @@ class OrderResource extends Resource
                     ->dependsOn('customer', fn (Select $field, array $values): ?Select => $this->shippingFor($field, $values['customer'] ?? null)),
                 Textarea::make('Notes')->rows(3)->rules(['nullable', 'string', 'max:2000'])
                     ->help('Delivery instructions from the customer.'),
+                Rating::make('Review')->showWhen('status', 'delivered')->help('What the customer thought of the order.'),
             ])->key('delivery'),
         ];
     }
@@ -215,7 +223,7 @@ class OrderResource extends Resource
         return $field
             ->options($methods)
             ->descriptions(array_intersect_key(self::SHIPPING_DESCRIPTIONS, $methods))
-            ->help("Pickup is only for customers in Germany. {$customer->name} is in ".CustomerResource::COUNTRIES[$customer->country].'.');
+            ->help("Pickup is only for customers in Germany. {$customer->name} is in ".Country::all()[$customer->country].'.');
     }
 
     private const SHIPPING_METHODS = ['standard' => 'Standard', 'express' => 'Express', 'pickup' => 'Pickup'];

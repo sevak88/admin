@@ -16,7 +16,7 @@ class Product extends Model
     protected $fillable = [
         'category_id', 'name', 'slug', 'sku', 'status', 'roast', 'origin', 'process', 'tasting_notes',
         'price', 'compare_at_price', 'stock', 'weight_grams', 'is_featured', 'description', 'image',
-        'gallery', 'brew_guide', 'specifications', 'released_on', 'units_sold',
+        'gallery', 'brew_guide', 'specifications', 'released_on', 'units_sold', 'intensity', 'best_before',
     ];
 
     /**
@@ -32,6 +32,7 @@ class Product extends Model
             'price' => 'decimal:2',
             'compare_at_price' => 'decimal:2',
             'rating' => 'integer',
+            'intensity' => 'integer',
             'stock' => 'integer',
             'weight_grams' => 'integer',
             'is_featured' => 'boolean',
@@ -57,5 +58,15 @@ class Product extends Model
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class);
+    }
+
+    /**
+     * The products in a gift box.
+     *
+     * @return BelongsToMany<Product, $this>
+     */
+    public function contents(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class, 'bundle_items', 'bundle_id', 'product_id');
     }
 }
