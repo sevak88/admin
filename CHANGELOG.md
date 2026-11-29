@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.26.0
+
+### Added
+
+- `Tags`: free-text tags in a JSON column, with suggestions, a limit and rules for each tag.
+- `KeyValue`: names and values people add themselves, stored as one JSON object. Numbers, booleans and nested values written by other code keep their type unless they are edited.
+- `Computed`: a value from a closure, shown on lists and detail pages and exported, with `with()` to eager load what it reads.
+- `Hidden`: a value the form sends without showing an input.
+- `Phone`: a checked phone number, shown as a link that calls it.
+- `prefix()` and `suffix()` on `Text` and `Number`, such as `#` or ` kg`. A published `TextField` or `NumberField` does not show them until it is published again.
+
 ## 0.25.4
 
 ### Changed

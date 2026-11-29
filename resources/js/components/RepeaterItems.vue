@@ -15,6 +15,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: RepeaterItem[] | null] }
 const route = useRoute();
 
 const subFields = computed(() => (props.field.meta.fields as FieldDefinition[] | undefined) ?? []);
+const formSubFields = computed(() => subFields.value.filter((subField) => subField.meta.hidden_input !== true));
 const detailSubFields = computed(() => subFields.value.filter((subField) => subField.visibility.detail));
 const itemLabelAttribute = computed(() => (props.field.meta.item_label as string | null | undefined) ?? null);
 const maxItems = computed(() => (props.field.meta.max_items as number | null | undefined) ?? null);
@@ -157,7 +158,7 @@ async function addItem(): Promise<void> {
 
     await nextTick();
 
-    const firstSubField = subFields.value[0];
+    const firstSubField = formSubFields.value[0];
 
     if (firstSubField) {
         document.getElementById(subFieldId(index, firstSubField))?.focus();
@@ -332,7 +333,7 @@ const iconButtonClasses =
 
             <div v-show="!isCollapsed(index)" :id="`${baseId}.${index}.body`" class="flex flex-col gap-4 p-3 sm:p-4">
                 <p v-if="errors?.[String(index)]" role="alert" class="text-sm text-danger">{{ errors[String(index)][0] }}</p>
-                <div v-for="subField in subFields" :key="subField.attribute">
+                <div v-for="subField in formSubFields" :key="subField.attribute">
                     <label :for="subFieldId(index, subField)" class="text-sm font-medium">
                         {{ subField.label }}
                         <template v-if="isMarkedRequired(subField)">

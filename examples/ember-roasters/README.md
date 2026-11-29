@@ -8,7 +8,7 @@ The folders mirror a Laravel app, and every class is in the `App` namespace, so 
 | --- | --- |
 | `app/Admin` | `BannerResource`, `CategoryResource`, `TagResource`, `ProductResource`, `CustomerResource`, `OrderResource` and the `Dashboard` |
 | `app/Models`, `app/Enums`, `app/Policies` | The models, the `ProductStatus`, `Roast` and `OrderStatus` enums, and policies that allow every admin |
-| `database/migrations` | One migration for the `categories`, `tags`, `product_tag`, `products`, `customers`, `orders` and `banners` tables |
+| `database/migrations` | The `categories`, `tags`, `product_tag`, `products`, `customers`, `orders` and `banners` tables, and the columns behind specifications, interests and the customer's source |
 | `database/seeders` | `ShopSeeder` and the product photos in `images/`, 600 px WebP |
 | `public/images` | The Ember Roasters logo |
 | `lang/vendor/admin/de` | A complete German translation of the admin's interface |

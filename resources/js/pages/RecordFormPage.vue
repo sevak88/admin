@@ -69,7 +69,8 @@ const resourceFields = computed(() => (resource.value?.fields ?? []).map((field)
 const hiddenByCondition = computed(() => hiddenAttributes(resourceFields.value, values.value));
 /** Every field of this form, including those a condition hides for now, which still start with their defaults. */
 const formFields = computed(() => resourceFields.value.filter((field) => field.visibility[recordId.value ? 'update' : 'create']));
-const fields = computed(() => formFields.value.filter((field) => !hiddenByCondition.value.has(field.attribute)));
+/** The fields drawn. A `Hidden` field has no input, and its value is sent all the same. */
+const fields = computed(() => formFields.value.filter((field) => !hiddenByCondition.value.has(field.attribute) && field.meta.hidden_input !== true));
 
 /** Whether the form holds loaded values, so changes from now on are people's own. */
 const areValuesReady = ref(false);

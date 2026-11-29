@@ -323,6 +323,7 @@ class ShopSeeder extends Seeder
                     ['path' => $this->storeImage("products/gallery/{$slug}-beans.webp", "{$slug}-beans.webp"), 'alt' => "Roasted {$name} beans"],
                 ] : [],
                 'brew_guide' => $index < 10 ? $brewGuide : [],
+                'specifications' => ['Altitude' => (1500 + $index % 6 * 100).' m', 'Harvest' => $index % 2 === 0 ? 'October to January' : 'May to August', 'Bag' => 'Compostable, resealable'],
                 'released_on' => CarbonImmutable::now()->subDays(20 + $index * 23)->toDateString(),
                 'units_sold' => 0,
             ]);
@@ -464,6 +465,8 @@ class ShopSeeder extends Seeder
                 'country' => $country,
                 'city' => $city,
                 'marketing_opt_in' => $index % 3 !== 0,
+                'interests' => array_slice([['espresso', 'single origin', 'workshops'], ['filter', 'single origin', 'brewing gear'], ['decaf', 'gifts', 'filter']][$index % 3], 0, 2 + $index % 2),
+                'source' => 'shop',
                 'notes' => $company !== null ? 'Wholesale customer. Invoices go to the accounts address on file.' : null,
                 'created_at' => CarbonImmutable::now()->subDays(130 - intdiv($index * 125, count($people)))->setTime(mt_rand(8, 20), mt_rand(0, 59)),
             ]);

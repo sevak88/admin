@@ -16,7 +16,7 @@ class Product extends Model
     protected $fillable = [
         'category_id', 'name', 'slug', 'sku', 'status', 'roast', 'origin', 'process', 'tasting_notes',
         'price', 'compare_at_price', 'stock', 'weight_grams', 'is_featured', 'description', 'image',
-        'gallery', 'brew_guide', 'released_on', 'units_sold',
+        'gallery', 'brew_guide', 'specifications', 'released_on', 'units_sold',
     ];
 
     /**
@@ -37,6 +37,7 @@ class Product extends Model
             'is_featured' => 'boolean',
             'gallery' => 'array',
             'brew_guide' => 'array',
+            'specifications' => 'array',
             'released_on' => 'date',
             'units_sold' => 'integer',
         ];

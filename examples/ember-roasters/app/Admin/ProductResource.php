@@ -21,6 +21,7 @@ use Sevak88\Admin\Fields\Boolean;
 use Sevak88\Admin\Fields\Date;
 use Sevak88\Admin\Fields\Gallery;
 use Sevak88\Admin\Fields\Image;
+use Sevak88\Admin\Fields\KeyValue;
 use Sevak88\Admin\Fields\Number;
 use Sevak88\Admin\Fields\Price;
 use Sevak88\Admin\Fields\Repeater;
@@ -113,7 +114,7 @@ class ProductResource extends Resource
                     ->help('The old price, shown crossed out while the product is on sale.'),
                 Text::make('SKU', 'sku')->rules(fn (?Model $record): array => ['required', 'string', 'max:32', Rule::unique('products', 'sku')->ignore($record)])->searchable(),
                 Number::make('Stock')->min(0)->sortable(),
-                Number::make('Weight (g)', 'weight_grams')->min(0)->step(5),
+                Number::make('Weight', 'weight_grams')->min(0)->step(5)->suffix(' g'),
                 Date::make('Released on', 'released_on')->sortable(),
                 Number::make('Sold', 'units_sold')->readonly()->hideWhenCreating()->sortable(),
             ])->key('pricing'),
@@ -131,6 +132,10 @@ class ProductResource extends Resource
                     ->itemLabel('method')
                     ->maxItems(4)
                     ->help('Recipes printed on the product page.'),
+                KeyValue::make('Specifications')
+                    ->keyLabel('Detail')
+                    ->maxRows(8)
+                    ->help('Listed beside the photo in the shop.'),
             ]),
 
             Tab::make('Images', [

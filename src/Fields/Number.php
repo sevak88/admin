@@ -3,9 +3,12 @@
 namespace Sevak88\Admin\Fields;
 
 use Illuminate\Database\Eloquent\Model;
+use Sevak88\Admin\Fields\Concerns\HasAffixes;
 
 class Number extends Field
 {
+    use HasAffixes;
+
     private int|float|null $min = null;
 
     private int|float|null $max = null;
@@ -40,7 +43,7 @@ class Number extends Field
 
     public function meta(): array
     {
-        return ['min' => $this->min, 'max' => $this->max, 'step' => $this->step];
+        return ['min' => $this->min, 'max' => $this->max, 'step' => $this->step, ...$this->affixes()];
     }
 
     protected function typeRules(): array
