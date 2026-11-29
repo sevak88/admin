@@ -466,6 +466,13 @@ export const api = {
     },
 
     /**
+     * Render Markdown as a saved value will be shown. Null for nothing to show.
+     */
+    async previewMarkdown(markdown: string, images: boolean): Promise<string | null> {
+        return (await request<{ data: { html: string | null } }>('/markdown', { method: 'POST', body: JSON.stringify({ markdown, images }) })).data.html;
+    },
+
+    /**
      * Get the dialog of an action with fields. A bulk action sends the selected keys, as when it runs.
      */
     async actionForm(uriKey: string, id: string | number | null, ids: (string | number)[] | null, key: string): Promise<ActionForm> {

@@ -55,7 +55,7 @@ class PublishCommand extends Command
     TS;
 
     /** Fields that depend on a separately built file, internal components or API calls missing from window.Admin, so a published copy could not build, or that the form never draws. */
-    public const UNPUBLISHABLE_FIELDS = ['BelongsToManyPivotField', 'HasManyField', 'HasOneField', 'HiddenField', 'KeyValueField', 'MediaField', 'RepeaterField', 'RichTextField', 'TagsField'];
+    public const UNPUBLISHABLE_FIELDS = ['BelongsToManyPivotField', 'DateRangeField', 'HasManyField', 'HasOneField', 'HiddenField', 'IconField', 'KeyValueField', 'MarkdownField', 'MediaField', 'RepeaterField', 'RichTextField', 'TagsField'];
 
     /** Records the package version of each published file, so later runs can tell when the package changed it. */
     public const MANIFEST = 'admin/published.json';

@@ -31,6 +31,22 @@ use Sevak88\Admin\TwoFactor\TwoFactorMethod;
  */
 class ShopSeeder extends Seeder
 {
+    private const STORY = <<<'MARKDOWN'
+        ## From the washing station
+
+        Grown by **640 smallholders** around Kochere, and dried slowly on raised beds.
+
+        - Picked by hand from November to January
+        - Roasted in Hamburg every _Tuesday_
+
+        | Brew | Grams |
+        | --- | ---: |
+        | Filter | 15 |
+        | AeroPress | 14 |
+
+        [How we buy coffee](https://emberroasters.example/sourcing)
+        MARKDOWN;
+
     private const LANGUAGES = [
         'AT' => 'de', 'BE' => 'nl', 'HR' => 'hr', 'CZ' => 'cs', 'DK' => 'da', 'FI' => 'fi', 'FR' => 'fr', 'DE' => 'de', 'IE' => 'en', 'IT' => 'it',
         'NL' => 'nl', 'NO' => 'nb', 'PL' => 'pl', 'PT' => 'pt', 'RO' => 'ro', 'ES' => 'es', 'SE' => 'sv', 'CH' => 'de', 'GB' => 'en',
@@ -255,8 +271,8 @@ class ShopSeeder extends Seeder
     {
         $tags = [];
 
-        foreach (['New harvest', 'Limited', 'Bestseller', 'Organic', 'Fairtrade', 'Staff pick', 'Filter', 'Milk friendly'] as $name) {
-            $tags[$name] = Tag::create(['name' => $name, 'slug' => Str::slug($name)]);
+        foreach (['New harvest' => 'sprout', 'Limited' => 'hourglass', 'Bestseller' => 'trophy', 'Organic' => 'leaf', 'Fairtrade' => 'handshake', 'Staff pick' => 'heart', 'Filter' => 'funnel', 'Milk friendly' => 'milk'] as $name => $icon) {
+            $tags[$name] = Tag::create(['name' => $name, 'slug' => Str::slug($name), 'icon' => $icon]);
         }
 
         return $tags;
@@ -340,6 +356,8 @@ class ShopSeeder extends Seeder
                     'medium' => 5 + $index % 2,
                     default => 8 + $index % 2,
                 },
+                'story' => $index < 6 ? self::STORY : null,
+                'shop_data' => $index < 6 ? ['layout' => 'wide', 'badges' => ['origin', 'roast'], 'seo' => ['index' => true]] : null,
                 'best_before' => CarbonImmutable::now()->startOfMonth()->addMonths(6 + $index % 4)->format('Y-m'),
                 'specifications' => ['Altitude' => (1500 + $index % 6 * 100).' m', 'Harvest' => $index % 2 === 0 ? 'October to January' : 'May to August', 'Bag' => 'Compostable, resealable'],
                 'released_on' => CarbonImmutable::now()->subDays(20 + $index * 23)->toDateString(),

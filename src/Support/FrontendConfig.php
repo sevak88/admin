@@ -40,6 +40,7 @@ class FrontendConfig
      *     translations: array<string, string>,
      *     editorUrls: array<string, ?string>,
      *     chartsUrl: ?string,
+     *     iconsUrl: ?string,
      * }
      */
     public static function make(?string $userName = null, bool $showsDashboard = true, ?array $logs = null, ?array $impersonation = null): array
@@ -73,6 +74,7 @@ class FrontendConfig
                 'suneditor' => Assets::url('admin-editor-suneditor.js'),
             ],
             'chartsUrl' => Assets::url('admin-charts.js'),
+            'iconsUrl' => Assets::url('admin-icons.js'),
         ];
     }
 }

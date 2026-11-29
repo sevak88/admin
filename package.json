@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vue-tsc --noEmit && vite build && vite build --config vite.editor.config.ts && ADMIN_EDITOR=quill vite build --config vite.editors.config.ts && ADMIN_EDITOR=suneditor vite build --config vite.editors.config.ts && vite build --config vite.charts.config.ts",
+        "build": "vue-tsc --noEmit && vite build && vite build --config vite.editor.config.ts && ADMIN_EDITOR=quill vite build --config vite.editors.config.ts && ADMIN_EDITOR=suneditor vite build --config vite.editors.config.ts && vite build --config vite.charts.config.ts && vite build --config vite.icons.config.ts",
         "dev": "vite build --watch",
         "types:check": "vue-tsc --noEmit",
         "build:example": "vite build --config examples/color-picker/vite.config.js"

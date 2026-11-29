@@ -76,7 +76,7 @@ abstract class Resource
             $fields[] = $field->inTab($tabKey)->inLayout($condition)->forResource($this);
         });
 
-        $attributes = array_map(fn (Field $field): string => $field->attribute, $fields);
+        $attributes = array_merge(...array_map(fn (Field $field): array => $field->writtenAttributes(), $fields));
 
         foreach (array_count_values($attributes) as $attribute => $count) {
             if ($count > 1) {

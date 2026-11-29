@@ -477,6 +477,16 @@ abstract class Field
     }
 
     /**
+     * Get the model attributes this field writes. No two fields of a resource may write the same one.
+     *
+     * @return list<string>
+     */
+    public function writtenAttributes(): array
+    {
+        return [$this->attribute];
+    }
+
+    /**
      * Determine whether submitted values may be written to the model.
      */
     public function isWritableOn(FieldContext $context): bool

@@ -116,6 +116,14 @@ abstract class PresetSelect extends Select
         return $labels === [] ? null : $labels;
     }
 
+    /**
+     * Whether the host changed which options are offered, or their order.
+     */
+    protected function isNarrowed(): bool
+    {
+        return $this->only !== null || $this->except !== [] || $this->first !== [];
+    }
+
     protected function allowedValues(): array
     {
         return [...parent::allowedValues(), ...$this->storedValues];

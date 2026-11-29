@@ -21,6 +21,7 @@
 /vite.editor.config.ts export-ignore
 /vite.editors.config.ts export-ignore
 /vite.charts.config.ts export-ignore
+/vite.icons.config.ts export-ignore
 /testbench.yaml export-ignore
 /examples export-ignore
 /AGENTS.md export-ignore

@@ -188,6 +188,8 @@ export interface AdminConfig {
     editorUrls: Record<string, string | null>;
     /** Versioned URL of admin-charts.js, loaded only when a chart widget shows. */
     chartsUrl: string | null;
+    /** Versioned URL of admin-icons.js, loaded only when an icon field shows. */
+    iconsUrl: string | null;
 }
 
 /** A file on the log files screen. */
@@ -482,6 +484,7 @@ declare global {
         AdminConfig: AdminConfig;
         /** Set by dist/admin-charts.js. Internal, not part of the plugin API. */
         AdminChartCanvas?: import('vue').Component;
+        AdminIcons?: Record<string, [tag: string, attributes: Record<string, string>][]>;
         AdminTheme: { current: () => 'light' | 'dark'; toggle: () => 'light' | 'dark' };
         Admin: {
             AppActions: import('vue').Component;

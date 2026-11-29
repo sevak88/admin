@@ -19,6 +19,7 @@ use Sevak88\Admin\Http\Controllers\GlobalSearchController;
 use Sevak88\Admin\Http\Controllers\ImpersonationController;
 use Sevak88\Admin\Http\Controllers\InlineEditController;
 use Sevak88\Admin\Http\Controllers\LogController;
+use Sevak88\Admin\Http\Controllers\MarkdownPreviewController;
 use Sevak88\Admin\Http\Controllers\MediaController;
 use Sevak88\Admin\Http\Controllers\RecordController;
 use Sevak88\Admin\Http\Controllers\RelatedRecordController;
@@ -62,6 +63,7 @@ Route::controller(LogController::class)
         Route::delete('{logFile}', 'destroy')->middleware('throttle:30,1')->name('destroy');
     });
 
+Route::post('markdown', MarkdownPreviewController::class)->middleware('throttle:120,1')->name('markdown.preview');
 Route::get('search', GlobalSearchController::class)->middleware('throttle:60,1')->name('search');
 
 Route::get('resources', [ResourceController::class, 'index'])->name('resources.index');

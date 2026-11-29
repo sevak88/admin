@@ -5,7 +5,7 @@ namespace App\Admin;
 use App\Models\Banner;
 use Illuminate\Database\Eloquent\Model;
 use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\Date;
+use Sevak88\Admin\Fields\DateRange;
 use Sevak88\Admin\Fields\FileManager;
 use Sevak88\Admin\Fields\Select;
 use Sevak88\Admin\Fields\Text;
@@ -38,8 +38,8 @@ class BannerResource extends Resource
                 ->help('Pick a photo from the media library, or upload a new one. 1600 by 600 pixels works best.'),
             Url::make('Link')->rules(['nullable', 'max:255'])->help('Where the banner leads, such as a product or a collection.'),
             Boolean::make('Active', 'is_active'),
-            Date::make('Starts on', 'starts_on')->sortable(),
-            Date::make('Ends on', 'ends_on')->rules(['nullable', 'after_or_equal:starts_on'])->sortable(),
+            DateRange::make('Shown', 'starts_on')->endsAt('ends_on')->openEnded()->sortable()
+                ->help('Leave the end open to show it until further notice.'),
         ];
     }
 

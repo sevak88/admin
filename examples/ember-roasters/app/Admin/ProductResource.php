@@ -18,10 +18,12 @@ use Sevak88\Admin\Exports\Export;
 use Sevak88\Admin\Fields\BelongsTo;
 use Sevak88\Admin\Fields\BelongsToMany;
 use Sevak88\Admin\Fields\Boolean;
+use Sevak88\Admin\Fields\Code;
 use Sevak88\Admin\Fields\Date;
 use Sevak88\Admin\Fields\Gallery;
 use Sevak88\Admin\Fields\Image;
 use Sevak88\Admin\Fields\KeyValue;
+use Sevak88\Admin\Fields\Markdown;
 use Sevak88\Admin\Fields\Month;
 use Sevak88\Admin\Fields\Number;
 use Sevak88\Admin\Fields\Price;
@@ -148,6 +150,8 @@ class ProductResource extends Resource
                         Select::make('Grind')->options(['whole' => 'Whole bean', 'filter' => 'Filter', 'espresso' => 'Espresso']),
                     ])
                     ->help('For gift sets: what is packed, and how the coffee is ground.'),
+                Markdown::make('Story')->rows(8)->help('Printed on the card in the parcel.'),
+                Code::make('Shop data', 'shop_data')->json()->rows(8)->help('Extra settings the shop’s theme reads.'),
             ]),
 
             Tab::make('Images', [

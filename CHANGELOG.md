@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.29.0
+
+### Added
+
+- `Markdown`: text with a toolbar and a preview, stored as typed and shown formatted.
+- `Code`: code or other text in a monospace editor with line numbers. `json()` accepts only valid JSON.
+- `Icon`: an icon picked from Lucide, stored by its name. The icons are a new file, `admin-icons.js`, which loads only where an icon field shows.
+- `DateRange`: a first and a last date in two columns, chosen in one calendar.
+- `Field::writtenAttributes()`, for fields that write more than one attribute. Two fields of a resource writing one attribute are refused.
+
 ## 0.28.0
 
 ### Added
