@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.4
+
+### Changed
+
+- The admin has a logo of its own, shown in the sidebar and above the login forms in place of the first letter of the application's name. It uses your brand colour. `ADMIN_LOGO` and `ADMIN_LOGO_DARK` replace it as before. A sidebar or logo view published before this version keeps the letter until it is published again.
+- The README shows screenshots, which link to the documentation.
+
 ## 0.25.3
 
 ### Changed

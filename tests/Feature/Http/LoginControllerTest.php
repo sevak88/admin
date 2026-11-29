@@ -19,13 +19,19 @@ it('serves the login page under the admin prefix', function () {
     get(route('admin.login'))->assertOk()->assertSee('Log in to');
 });
 
-it('shows the first letter of the application name without a logo', function () {
-    config()->set('app.name', 'Backoffice');
-
+it('shows the default logo without a brand logo', function () {
     get(route('admin.login'))
-        ->assertSee('aria-hidden="true">B</span>', false)
+        ->assertSee('data-admin-default-logo', false)
         ->assertDontSee('<img', false);
 });
+
+it('replaces the default logo with the brand logo', function (string $key) {
+    config()->set("admin.brand.{$key}", 'images/logo.svg');
+
+    get(route('admin.login'))
+        ->assertSee('<img src="'.asset('images/logo.svg').'"', false)
+        ->assertDontSee('data-admin-default-logo', false);
+})->with(['logo', 'logo_dark']);
 
 it('shows one logo when the brand sets one', function () {
     config()->set('admin.brand.logo', 'images/logo.svg');

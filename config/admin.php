@@ -73,9 +73,9 @@ return [
     | Admin Brand
     |--------------------------------------------------------------------------
     |
-    | Logo images for the sidebar and the auth pages, in place of the first
-    | letter of the application's name. Each value is a full URL or a path
-    | inside the public folder, such as images/logo.svg. logo shows in the
+    | Logo images for the sidebar and the auth pages, in place of the
+    | admin's own logo. Each value is a full URL or a path inside the
+    | public folder, such as images/logo.svg. logo shows in the
     | light theme and logo_dark in the dark theme. When only one is set, it
     | is used for both. The sidebar is dark navy in both themes, so it shows
     | logo_dark.

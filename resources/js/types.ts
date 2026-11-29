@@ -159,9 +159,9 @@ export interface AccountResult {
 
 export interface AdminConfig {
     appName: string;
-    /** The admin.brand logo for the light theme, or null for the letter mark. */
+    /** The admin.brand logo for the light theme, or null for the package's own logo. */
     logoUrl: string | null;
-    /** The admin.brand logo for the dark theme, or null for the letter mark. */
+    /** The admin.brand logo for the dark theme, or null for the package's own logo. */
     darkLogoUrl: string | null;
     /** Whether the account page is on, which links the user's name in the top bar to it. */
     accountEnabled: boolean;

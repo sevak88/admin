@@ -1,3 +1,5 @@
+<img src=".github/logo.svg" alt="" width="72" height="72">
+
 # sevak88/admin
 
 A CRUD admin for Laravel models. Point it at a model and get a searchable list, forms and a detail page, with its own login that stays separate from your application's users.
@@ -5,6 +7,19 @@ A CRUD admin for Laravel models. Point it at a model and get a searchable list, 
 It needs PHP 8.4 or later and Laravel 12 or 13. Hosts do not need Node.
 
 **Documentation, with screenshots of every screen: [admin.webtop.us](https://admin.webtop.us)**
+
+<a href="https://admin.webtop.us/docs/dashboard/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://admin.webtop.us/docs/assets/screens/home-dashboard-dark.webp"><img src="https://admin.webtop.us/docs/assets/screens/home-dashboard-light.webp" alt="The admin dashboard of a coffee shop, with revenue, orders and charts"></picture></a>
+
+<table>
+    <tr>
+        <td width="50%" valign="top"><a href="https://admin.webtop.us/docs/crud/screens.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://admin.webtop.us/docs/assets/screens/screen-list-dark.webp"><img src="https://admin.webtop.us/docs/assets/screens/screen-list-light.webp" alt="A product list with images, status badges and row actions"></picture></a><br><a href="https://admin.webtop.us/docs/crud/screens.html">Lists with search, sorting and inline editing</a></td>
+        <td width="50%" valign="top"><a href="https://admin.webtop.us/docs/crud/screens.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://admin.webtop.us/docs/assets/screens/screen-form-dark.webp"><img src="https://admin.webtop.us/docs/assets/screens/screen-form-light.webp" alt="A product form with sections, choices and tags"></picture></a><br><a href="https://admin.webtop.us/docs/crud/screens.html">Forms with sections and validation</a></td>
+    </tr>
+    <tr>
+        <td width="50%" valign="top"><a href="https://admin.webtop.us/docs/records/filters.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://admin.webtop.us/docs/assets/screens/filters-panel-dark.webp"><img src="https://admin.webtop.us/docs/assets/screens/filters-panel-light.webp" alt="An order list with its filter panel open"></picture></a><br><a href="https://admin.webtop.us/docs/records/filters.html">Filters</a></td>
+        <td width="50%" valign="top"><a href="https://admin.webtop.us/docs/records/bulk-actions.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://admin.webtop.us/docs/assets/screens/bulk-bar-dark.webp"><img src="https://admin.webtop.us/docs/assets/screens/bulk-bar-light.webp" alt="A product list with several rows selected and a bar of bulk actions"></picture></a><br><a href="https://admin.webtop.us/docs/records/bulk-actions.html">Bulk actions</a></td>
+    </tr>
+</table>
 
 ## Installation
 

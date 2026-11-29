@@ -16,7 +16,7 @@ interface SidebarItem {
 
 const props = defineProps<{
     appName: string;
-    /** The admin.brand logo for the light theme. Without one, the name's first letter is the mark. */
+    /** The admin.brand logo for the light theme. Without one, the package's own logo is shown. */
     logoUrl?: string | null;
     /** The admin.brand logo for the dark theme. Both are printed when they differ, and CSS shows the one for the theme. */
     darkLogoUrl?: string | null;
@@ -31,7 +31,6 @@ const props = defineProps<{
     collapsed?: boolean;
 }>();
 
-const brandInitial = computed(() => props.appName.charAt(0).toUpperCase());
 const userInitial = computed(() => (props.userName ?? '').charAt(0).toUpperCase());
 
 /**
@@ -95,7 +94,11 @@ onBeforeUnmount(() => {
                     class="h-8 w-auto max-w-32 flex-none object-contain object-left"
                     :class="{ 'md:max-w-8': collapsed }"
                 />
-                <span v-else class="flex size-8 flex-none items-center justify-center rounded-lg bg-accent text-sm text-accent-ink">{{ brandInitial }}</span>
+                <!-- The package's own logo, also drawn in the guest brand view. The accent is lightened, because a dark brand colour would be lost on the navy. -->
+                <svg v-else viewBox="0 0 40 40" class="size-8 flex-none p-0.5" data-admin-default-logo aria-hidden="true">
+                    <path class="fill-current" d="M3.5 0h6a3.5 3.5 0 0 1 3.5 3.5v33a3.5 3.5 0 0 1 -3.5 3.5h-6a3.5 3.5 0 0 1 -3.5 -3.5v-33a3.5 3.5 0 0 1 3.5 -3.5zM20.5 26h16a3.5 3.5 0 0 1 3.5 3.5v7a3.5 3.5 0 0 1 -3.5 3.5h-16a3.5 3.5 0 0 1 -3.5 -3.5v-7a3.5 3.5 0 0 1 3.5 -3.5z" />
+                    <rect class="fill-[color-mix(in_srgb,var(--admin-accent)_75%,white)]" x="17" width="23" height="22" rx="3.5" />
+                </svg>
                 <span class="truncate" :class="{ 'md:sr-only': collapsed }">{{ appName }}</span>
             </RouterLink>
             <!-- The drawer's close button, shown below the md breakpoint. Keep it in a replaced sidebar. -->
