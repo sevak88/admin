@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.33.0
+
+### Added
+
+- Records can move to the next or previous page of an ordered list, from the row's menu or with Page Up and Page Down on the drag handle. The record becomes the first row of the next page or the last of the previous one.
+
+### Changed
+
+- The reorder route takes one key more than the largest page size.
+
 ## 0.32.0
 
 ### Changed

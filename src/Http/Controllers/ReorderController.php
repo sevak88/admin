@@ -22,7 +22,9 @@ class ReorderController
      * Put the sent records in the order they are listed in, as the admin dragged them on a list page.
      *
      * The records swap their own positions among themselves, so records on other
-     * pages keep theirs. Every record whose position changes needs the update
+     * pages keep theirs. Moving a record to the next or previous page sends the
+     * page plus the neighbouring page's nearest record, so one more key than the
+     * largest page size is allowed. Every record whose position changes needs the update
      * ability, or nothing is written.
      *
      * @throws AuthorizationException When the list is refused, or a moved record refuses the update ability.
@@ -38,7 +40,7 @@ class ReorderController
 
         /** @var array{ids: list<int|string>} $validated */
         $validated = $request->validate([
-            'ids' => ['required', 'array', 'list', 'min:2', 'max:'.max($adminResource->pageSizes())],
+            'ids' => ['required', 'array', 'list', 'min:2', 'max:'.(max($adminResource->pageSizes()) + 1)],
             'ids.*' => ['required', 'distinct', Rule::anyOf([['integer'], ['string', 'max:255']])],
         ]);
 

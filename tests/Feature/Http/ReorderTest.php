@@ -93,6 +93,29 @@ it('hands the sent records their own positions in the new order, leaving other r
         ->and(chapterOrder())->toBe(['One', 'Four', 'Two', 'Three', 'Five']);
 });
 
+it('moves a record to the start of the next page, or the end of the previous one', function () {
+    $chapters = chapters(['One' => 10, 'Two' => 20, 'Three' => 30, 'Four' => 40, 'Five' => 50]);
+
+    // Pages of two: One and Two, then Three and Four. One goes after Three, the first record of the next page.
+    reorderChapters([$chapters['Two'], $chapters['Three'], $chapters['One']])->assertNoContent();
+
+    expect(chapterOrder())->toBe(['Two', 'Three', 'One', 'Four', 'Five']);
+
+    // Four goes before One, the last record of the previous page.
+    reorderChapters([$chapters['Four'], $chapters['One']])->assertNoContent();
+
+    expect(chapterOrder())->toBe(['Two', 'Three', 'Four', 'One', 'Five'])
+        ->and(positionsByTitle())->toBe(['One' => 40, 'Two' => 10, 'Three' => 20, 'Four' => 30, 'Five' => 50]);
+});
+
+it('takes a full page of the largest size plus the neighbouring record', function () {
+    $chapters = array_values(chapters(array_combine(array_map(fn (int $number): string => "Chapter {$number}", range(1, 101)), range(1, 101))));
+
+    reorderChapters([...array_slice($chapters, 1), $chapters[0]])->assertNoContent();
+
+    expect($chapters[0]->refresh()->position)->toBe(101);
+});
+
 it('numbers the records in their current order first, when some have no position or share one', function () {
     $chapters = chapters(['One' => 1, 'Two' => 1, 'Three' => null, 'Four' => null]);
 
@@ -138,7 +161,7 @@ it('refuses keys that are not records of the list, and writes nothing', function
     'only one' => [fn (array $chapters) => [$chapters['Two']->getKey()]],
     'not a list' => [fn (array $chapters) => ['a' => $chapters['Two']->getKey(), 'b' => $chapters['One']->getKey()]],
     'none' => [fn () => []],
-    'too many' => [fn () => range(1, 101)],
+    'more than a page and one record' => [fn () => range(1, 102)],
 ]);
 
 it('needs the update ability on every record that moves, and writes nothing without it', function () {

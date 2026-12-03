@@ -108,6 +108,8 @@ function rowActions(record: AdminRecord): ActionDefinition[] {
         ...(onPhone && record.abilities.view ? [item('__view', t('view'), 'eye', () => void router.push({ name: 'records.show', params: { resource: uriKey.value, id: record.id } }))] : []),
         ...(onPhone && record.abilities.update ? [item('__edit', t('edit'), 'pencil', () => void router.push({ name: 'records.edit', params: { resource: uriKey.value, id: record.id } }))] : []),
         ...(record.actions ?? []),
+        ...(reorder.canMoveToPage(record, -1) ? [item('__previous_page', t('reorder_previous_page'), 'arrow-up', () => void reorder.moveToPage(record, -1))] : []),
+        ...(reorder.canMoveToPage(record, 1) ? [item('__next_page', t('reorder_next_page'), 'arrow-down', () => void reorder.moveToPage(record, 1))] : []),
         ...(record.abilities.audit ? [item('__history', t('audit_heading'), 'history', () => void router.push({ name: 'records.history', params: { resource: uriKey.value, id: record.id } }))] : []),
         ...(record.abilities.duplicate ? [item('__duplicate', t('duplicate'), 'copy', () => duplicating.start(record))] : []),
         ...(onPhone && record.abilities.delete ? [item('__delete', t('delete'), 'trash', () => (recordToDelete.value = record), true)] : []),
@@ -159,11 +161,20 @@ const pages = computed(() => (records.value ? pageNumbers(records.value.meta.cur
 
 /** Rows can be dragged into order only as the list shows that order: not sorted, searched, filtered, or in the recycle bin. */
 const showsReorder = computed(() => resource.value?.reorder === true && !isRecycleBin.value);
-const canReorder = computed(() => showsReorder.value && !sortAttribute.value && !hasSearch.value && activeFilterKeys.value.length === 0 && (records.value?.data.length ?? 0) > 1);
+/** The list shows the manual order: no sort, search or filter. */
+const showsManualOrder = computed(() => showsReorder.value && !sortAttribute.value && !hasSearch.value && activeFilterKeys.value.length === 0);
+const canReorder = computed(() => showsManualOrder.value && (records.value?.data.length ?? 0) > 1);
 const reorder = useRowReorder(
     () => uriKey.value,
     computed(() => records.value?.data),
     (record) => canReorder.value && record.abilities.update,
+    {
+        canMove: (record) => showsManualOrder.value && record.abilities.update,
+        current: () => records.value?.meta.current_page ?? 1,
+        last: () => records.value?.meta.last_page ?? 1,
+        query: () => listQuery.value,
+        reload: () => loadRecords(),
+    },
 );
 /** The list's request from the URL: search, sort, page, page size and filters. An export repeats it. */
 const listQuery = computed(() => {

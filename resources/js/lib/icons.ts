@@ -1,7 +1,9 @@
 import {
     Activity,
+    ArrowDown,
     ArrowLeft,
     ArrowRight,
+    ArrowUp,
     BookOpen,
     Box,
     Calendar,
@@ -70,8 +72,10 @@ import { iconSet, loadIconSet } from '@/lib/iconSet';
  */
 const icons: Record<string, Component> = {
     activity: Activity,
+    'arrow-down': ArrowDown,
     'arrow-left': ArrowLeft,
     'arrow-right': ArrowRight,
+    'arrow-up': ArrowUp,
     'book-open': BookOpen,
     box: Box,
     calendar: Calendar,
