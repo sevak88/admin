@@ -61,10 +61,12 @@ import {
     Users,
     X,
 } from 'lucide-vue-next';
-import type { Component } from 'vue';
+import { defineComponent, h, ref, type Component } from 'vue';
+import { iconSet, loadIconSet } from '@/lib/iconSet';
 
 /**
- * Icons a resource or a screen part can name. Listing them keeps the rest of the icon set out of the bundle.
+ * Icons drawn from the bundle. Any other Lucide name is drawn from the full set in dist/admin-icons.js, which loads
+ * the first time such an icon is shown.
  */
 const icons: Record<string, Component> = {
     activity: Activity,
@@ -130,8 +132,71 @@ const icons: Record<string, Component> = {
     x: X,
 };
 
+const fromIconSet = new Map<string, Component>();
+
+/**
+ * An icon drawn from the full set. It takes the same space while the set loads, and shows layout-grid when the
+ * set has no such name or cannot load.
+ */
+function iconSetComponent(name: string): Component {
+    return defineComponent({
+        name: 'AdminSetIcon',
+        setup() {
+            const failed = ref(false);
+
+            if (!iconSet.value) {
+                loadIconSet().catch(() => {
+                    failed.value = true;
+                });
+            }
+
+            return () => {
+                const nodes = iconSet.value?.[name];
+
+                if (failed.value || (iconSet.value && !nodes)) {
+                    return h(LayoutGrid);
+                }
+
+                return h(
+                    'svg',
+                    {
+                        xmlns: 'http://www.w3.org/2000/svg',
+                        width: 24,
+                        height: 24,
+                        viewBox: '0 0 24 24',
+                        fill: 'none',
+                        stroke: 'currentColor',
+                        'stroke-width': 2,
+                        'stroke-linecap': 'round',
+                        'stroke-linejoin': 'round',
+                        class: `lucide lucide-${name}`,
+                    },
+                    (nodes ?? []).map(([tag, attributes]) => h(tag, attributes)),
+                );
+            };
+        },
+    });
+}
+
+/**
+ * Get the component for a Lucide icon name. The same name always gets the same component, so it can be used with
+ * `<component :is>` without re-rendering.
+ */
 export function resolveIcon(name: string): Component {
-    return icons[name] ?? LayoutGrid;
+    const bundled = icons[name];
+
+    if (bundled) {
+        return bundled;
+    }
+
+    let component = fromIconSet.get(name);
+
+    if (!component) {
+        component = iconSetComponent(name);
+        fromIconSet.set(name, component);
+    }
+
+    return component;
 }
 
 /** The name screen parts and plugins use, through window.Admin.icon. */

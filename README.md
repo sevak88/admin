@@ -181,7 +181,7 @@ To see the admin with realistic data, copy `examples/ember-roasters`, a small co
 
 ## Icons and themes
 
-Set a resource's sidebar icon with `icon()`, using a name from `resources/js/lib/icons.ts`, such as `file-text` or `users`.
+Set a resource's sidebar icon with `icon()`, using any [Lucide](https://lucide.dev/icons) icon name, such as `file-text` or `users`.
 
 The admin has light and dark themes. It follows the system setting until someone chooses, and the choice is remembered in that browser. Give it your logo and accent colour in `.env`:
 

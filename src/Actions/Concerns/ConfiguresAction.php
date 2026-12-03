@@ -4,8 +4,10 @@ namespace Sevak88\Admin\Actions\Concerns;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
+use InvalidArgumentException;
 use LogicException;
 use Sevak88\Admin\Actions\ActionResult;
+use Sevak88\Admin\Support\IconNames;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -31,11 +33,13 @@ trait ConfiguresAction
     abstract protected function defaultConfirmation(): string;
 
     /**
-     * Set the icon, from the names listed in resources/js/lib/icons.ts.
+     * Set the icon, by any Lucide icon name, such as `eye-off`.
+     *
+     * @throws InvalidArgumentException For a name that is not a Lucide icon.
      */
     public function icon(string $icon): static
     {
-        $this->icon = $icon;
+        $this->icon = IconNames::checked($icon);
 
         return $this;
     }

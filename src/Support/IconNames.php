@@ -3,6 +3,7 @@
 namespace Sevak88\Admin\Support;
 
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 use LogicException;
 
 /**
@@ -21,6 +22,20 @@ final class IconNames
     public static function all(): array
     {
         return self::$labels ??= self::read();
+    }
+
+    /**
+     * Return the name if it is a Lucide icon, so a misspelt name fails where it is set rather than showing a placeholder.
+     *
+     * @throws InvalidArgumentException For a name that is not in the set.
+     */
+    public static function checked(string $name): string
+    {
+        if (! array_key_exists($name, self::all())) {
+            throw new InvalidArgumentException("[{$name}] is not a Lucide icon name. See https://lucide.dev/icons for the names.");
+        }
+
+        return $name;
     }
 
     /**

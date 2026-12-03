@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.32.0
+
+### Changed
+
+- `icon()` on resources, actions, bulk actions and widgets takes any Lucide icon name, such as `eye-off`, instead of about 60. Names the admin does not bundle are drawn from the full icon set, which loads the first time one is shown.
+- `icon()` on actions, bulk actions, widgets and `Actions::link()` throws `InvalidArgumentException` for a name that is not a Lucide icon, instead of showing a grid. Check your icon names when upgrading.
+
+### Added
+
+- The demo's categories have Show in shop and Hide from shop bulk actions.
+
 ## 0.31.0
 
 ### Added

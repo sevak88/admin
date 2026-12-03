@@ -7,6 +7,7 @@ use InvalidArgumentException;
 use Sevak88\Admin\Admin;
 use Sevak88\Admin\RecordAction;
 use Sevak88\Admin\Resource as AdminResource;
+use Sevak88\Admin\Support\IconNames;
 
 /**
  * Buttons for common tasks, such as Create post or Open reports.
@@ -48,11 +49,11 @@ class Actions extends Widget
     /**
      * A button that opens a path starting with /, or an http or https URL.
      *
-     * @throws InvalidArgumentException For any other link.
+     * @throws InvalidArgumentException For any other link, or an icon that is not a Lucide icon name.
      */
     public function link(string $label, string $url, ?string $icon = null): static
     {
-        $this->items[] = ['type' => 'url', 'target' => self::checkedUrl($url), 'label' => $label, 'icon' => $icon];
+        $this->items[] = ['type' => 'url', 'target' => self::checkedUrl($url), 'label' => $label, 'icon' => $icon === null ? null : IconNames::checked($icon)];
 
         return $this;
     }

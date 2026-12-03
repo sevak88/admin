@@ -3,7 +3,10 @@
 namespace App\Admin;
 
 use App\Models\Category;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Sevak88\Admin\Actions\ActionResult;
+use Sevak88\Admin\Actions\BulkAction;
 use Sevak88\Admin\Fields\Boolean;
 use Sevak88\Admin\Fields\Color;
 use Sevak88\Admin\Fields\HasMany;
@@ -37,6 +40,27 @@ class CategoryResource extends Resource
     public function reorder(): ?Reorder
     {
         return Reorder::make('sort_order');
+    }
+
+    public function bulkActions(): array
+    {
+        return [
+            BulkAction::make('Show in shop', 'show')
+                ->icon('eye')
+                ->handle(function (Collection $categories): ActionResult {
+                    $categories->each->update(['is_visible' => true]);
+
+                    return ActionResult::message("Showing {$categories->count()} categories in the shop");
+                }),
+            BulkAction::make('Hide from shop', 'hide')
+                ->icon('eye-off')
+                ->confirm('Hide :count categories from the shop menu? Their products stay on sale.')
+                ->handle(function (Collection $categories): ActionResult {
+                    $categories->each->update(['is_visible' => false]);
+
+                    return ActionResult::message("Hid {$categories->count()} categories from the shop");
+                }),
+        ];
     }
 
     public function fields(): array

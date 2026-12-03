@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Testing\TestResponse;
 use Sevak88\Admin\Actions\Action;
+use Sevak88\Admin\Actions\BulkAction;
 use Sevak88\Admin\Facades\Admin;
 use Sevak88\Admin\Fields\Code;
 use Sevak88\Admin\Fields\Icon;
@@ -16,6 +17,8 @@ use Sevak88\Admin\Tests\Fixtures\Campaign;
 use Sevak88\Admin\Tests\Fixtures\CampaignResource;
 use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
 use Sevak88\Admin\Tests\Fixtures\User;
+use Sevak88\Admin\Widgets\Actions;
+use Sevak88\Admin\Widgets\Note;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;
@@ -171,6 +174,29 @@ it('lists the icons of the built file, and only those', function () {
         ->and(count(IconNames::all()))->toBeGreaterThan(1500)
         ->and(array_diff(array_map(fn (string $name): string => $name, $drawn[1]), array_keys(IconNames::all())))->toBe([]);
 });
+
+it('has every bundled icon name in the full set', function () {
+    preg_match('/const icons: Record<string, Component> = \{(.*?)\n\};/s', (string) file_get_contents(__DIR__.'/../../../resources/js/lib/icons.ts'), $block);
+    preg_match_all("/^\\s+'?([a-z0-9-]+)'?:/m", $block[1], $bundled);
+
+    expect($bundled[1])->toContain('trash', 'eye')
+        ->and(array_diff($bundled[1], array_keys(IconNames::all())))->toBe([]);
+});
+
+it('takes any icon name on actions and widgets', function () {
+    expect(Action::make('Hide')->icon('eye-off')->toDefinition()['icon'])->toBe('eye-off')
+        ->and(BulkAction::make('Hide')->icon('eye-off')->toDefinition()['icon'])->toBe('eye-off')
+        ->and(Note::make('Hello')->content('<p>Hi</p>')->icon('coffee')->definition()['icon'])->toBe('coffee');
+});
+
+it('refuses an icon name that is not a Lucide icon', function (Closure $configure) {
+    $configure();
+})->with([
+    'action' => [fn () => Action::make('Hide')->icon('eye-of')],
+    'bulk action' => [fn () => BulkAction::make('Hide')->icon('Eye')],
+    'widget' => [fn () => Note::make('Hello')->icon('<svg>')],
+    'widget link' => [fn () => Actions::make('Shortcuts')->link('Reports', '/reports', 'chart')],
+])->throws(InvalidArgumentException::class, 'is not a Lucide icon name');
 
 it('saves a known icon and refuses any other', function () {
     storeCampaign(['icon' => 'truck'])->assertCreated()->assertJsonPath('data.fields.icon', 'truck');

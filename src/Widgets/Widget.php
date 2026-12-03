@@ -10,6 +10,7 @@ use InvalidArgumentException;
 use Sevak88\Admin\Fields\Select;
 use Sevak88\Admin\Resource as AdminResource;
 use Sevak88\Admin\Roles\Roles;
+use Sevak88\Admin\Support\IconNames;
 
 /**
  * One element of the dashboard, such as a metric card.
@@ -136,11 +137,13 @@ abstract class Widget
     }
 
     /**
-     * Set the icon, by a name from resources/js/lib/icons.ts.
+     * Set the icon, by any Lucide icon name, such as `chart-bar`.
+     *
+     * @throws InvalidArgumentException For a name that is not a Lucide icon.
      */
     public function icon(string $iconName): static
     {
-        $this->iconName = $iconName;
+        $this->iconName = IconNames::checked($iconName);
 
         return $this;
     }
