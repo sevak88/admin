@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.34.0
+
+### Changed
+
+- Dragging a row below the last row, or above the first, and dropping it there moves the record to the next or previous page. A bar shows which page while dragging, and the row stays inside the table instead of disappearing.
+- Moving a record to the next or previous page opens that page, with the record's handle focused.
+
+### Removed
+
+- Page Up and Page Down on a drag handle no longer move the record to another page. Use the row's menu, or drop the row past the table's edge.
+
+### Fixed
+
+- The arrow keys did nothing after clicking a drag handle, because the click left the handle without focus.
+- The arrow keys did nothing after dragging a row, because the row lost focus when it moved.
+
 ## 0.33.0
 
 ### Added

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArchiveRestore, ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, ChevronUp, Eye, FunnelX, GripVertical, Pencil, Search, SlidersHorizontal, Trash2, X } from 'lucide-vue-next';
+import { ArchiveRestore, ArrowDown, ArrowLeft, ArrowUp, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, ChevronUp, Eye, FunnelX, GripVertical, Pencil, Search, SlidersHorizontal, Trash2, X } from 'lucide-vue-next';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import AppActions from '@/components/AppActions.vue';
@@ -173,7 +173,7 @@ const reorder = useRowReorder(
         current: () => records.value?.meta.current_page ?? 1,
         last: () => records.value?.meta.last_page ?? 1,
         query: () => listQuery.value,
-        reload: () => loadRecords(),
+        show: showPage,
     },
 );
 /** The list's request from the URL: search, sort, page, page size and filters. An export repeats it. */
@@ -304,7 +304,24 @@ function onBulkActionDone(_action: ActionDefinition, result: ActionResult): void
 }
 
 function goToPage(page: number): void {
-    router.push({ query: { ...route.query, page: page === 1 ? undefined : String(page) } });
+    void showPage(page);
+}
+
+/** Open a page and wait until its rows have loaded, for a record moved there. */
+async function showPage(page: number): Promise<void> {
+    await router.push({ query: { ...route.query, page: page === 1 ? undefined : String(page) } });
+    await nextTick();
+
+    if (isLoading.value) {
+        await new Promise<void>((resolve) => {
+            const stop = watch(isLoading, (loading) => {
+                if (!loading) {
+                    stop();
+                    resolve();
+                }
+            });
+        });
+    }
 }
 
 function onSearchInput(): void {
@@ -690,6 +707,14 @@ onBeforeUnmount(() => {
         <p v-if="loadError" role="alert" class="mt-4 rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">{{ loadError }}</p>
 
         <div v-else ref="tableBox" class="relative mt-4 overflow-x-auto rounded-lg bg-surface shadow-card" @scroll.passive="updateActionsShadow">
+            <div
+                v-if="reorder.dropPages.value?.previous"
+                class="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-9 items-center justify-center gap-1.5 border-2 border-dashed text-xs font-medium"
+                :class="reorder.pageTarget.value === -1 ? 'border-accent bg-accent text-accent-ink' : 'border-accent/60 bg-accent-soft text-accent'"
+                aria-hidden="true"
+            >
+                <ArrowUp class="size-3.5" />{{ t('reorder_drop_page', { page: String(reorder.dropPages.value.previous) }) }}
+            </div>
             <table class="w-full text-left text-sm" :aria-busy="isLoading">
                 <thead class="border-b border-line bg-raised text-[0.6875rem] font-semibold tracking-wider text-muted uppercase">
                     <tr>
@@ -887,7 +912,15 @@ onBeforeUnmount(() => {
             </div>
         </div>
 
-        <nav v-if="records && records.meta.total > 0" class="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted" :aria-label="t('pagination')">
+        <nav v-if="records && records.meta.total > 0" class="relative mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted" :aria-label="t('pagination')">
+            <div
+                v-if="reorder.dropPages.value?.next"
+                class="pointer-events-none absolute inset-x-0 -top-3 bottom-0 z-20 flex items-center justify-center gap-1.5 rounded-lg border-2 border-dashed text-xs font-medium"
+                :class="reorder.pageTarget.value === 1 ? 'border-accent bg-accent text-accent-ink' : 'border-accent/60 bg-accent-soft text-accent'"
+                aria-hidden="true"
+            >
+                <ArrowDown class="size-3.5" />{{ t('reorder_drop_page', { page: String(reorder.dropPages.value.next) }) }}
+            </div>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <p>{{ t('showing', { from: records.meta.from, to: records.meta.to, total: records.meta.total }) }}</p>
                 <div v-if="showsPerPage" class="flex items-center gap-2">

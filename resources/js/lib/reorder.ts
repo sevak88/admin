@@ -4,14 +4,15 @@ import { t } from '@/lib/i18n';
 import { showNotice } from '@/lib/state';
 import type { AdminRecord } from '@/types';
 
-/** What a move to another page needs from the list: its page numbers, its request, and a way to load it again. */
+/** What a move to another page needs from the list: its page numbers, its request, and a way to open another page. */
 export interface ReorderPaging {
     /** Whether the row may move to another page. A page with one row can still send it away. */
     canMove: (record: AdminRecord) => boolean;
     current: () => number;
     last: () => number;
     query: () => URLSearchParams;
-    reload: () => Promise<void>;
+    /** Open a page of the list, resolving once its rows have loaded. */
+    show: (page: number) => Promise<void>;
 }
 
 /**
@@ -23,7 +24,8 @@ export interface ReorderPaging {
  * A failed save puts the rows back.
  *
  * A row also moves to the start of the next page, or the end of the previous one. The page's keys are sent with the
- * nearest record of that page, placed on the far side of it, so the records swap positions just as for a drag.
+ * nearest record of that page, placed on the far side of it, so the records swap positions just as for a drag. That
+ * happens from the row's menu, or by dropping the row past the table's top or bottom edge.
  */
 export function useRowReorder(uriKey: () => string, rows: Readonly<Ref<AdminRecord[] | undefined>>, canMove: (record: AdminRecord) => boolean, paging?: ReorderPaging) {
     const draggingId = ref<string | number | null>(null);
@@ -32,6 +34,10 @@ export function useRowReorder(uriKey: () => string, rows: Readonly<Ref<AdminReco
     const dragOffset = ref(0);
     /** How far each passed row slides to make room, in pixels, by key. */
     const shifts = ref<Record<string, number>>({});
+    /** The pages a dragged row can be dropped on, beyond the table's top and bottom edges, while a drag lasts. */
+    const dropPages = ref<{ previous: number | null; next: number | null } | null>(null);
+    /** The page the pointer is over now: 1 below the last row, -1 above the first. */
+    const pageTarget = ref<1 | -1 | null>(null);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const ids = (): (string | number)[] => (rows.value ?? []).map((record) => record.id);
@@ -82,11 +88,19 @@ export function useRowReorder(uriKey: () => string, rows: Readonly<Ref<AdminReco
     /**
      * Follow the pointer from the handle. The row goes after every other row whose middle is above its own middle.
      *
-     * The rows are measured once, when the drag starts. The pointer is followed on the window, and the whole page
+     * The handle takes focus when pressed. The rows are measured once, when the drag starts. The pointer is followed on the window, and the whole page
      * shows the grabbing cursor, so it does not flicker as the pointer leaves the handle.
      */
     function startDrag(record: AdminRecord, event: PointerEvent): void {
-        if (isSaving.value || !canMove(record) || event.button !== 0) {
+        if (event.button !== 0) {
+            return;
+        }
+
+        // Cancelling the press below keeps text from being selected, but also keeps the button from taking focus,
+        // so it is focused here. Then the arrow keys work after a click or a drag.
+        (event.currentTarget as HTMLElement).focus({ preventScroll: true });
+
+        if (isSaving.value || !canMove(record)) {
             return;
         }
 
@@ -103,17 +117,27 @@ export function useRowReorder(uriKey: () => string, rows: Readonly<Ref<AdminReco
         const others = before.filter((id) => id !== record.id);
         const middles = before.map((_, index) => (boxes[index] ? boxes[index].top + boxes[index].height / 2 + window.scrollY : 0)).filter((_, index) => index !== draggedIndex);
         const draggedMiddle = draggedBox.top + draggedBox.height / 2 + window.scrollY;
+        const draggedTop = draggedBox.top + window.scrollY;
+        const firstTop = (boxes[0]?.top ?? draggedBox.top) + window.scrollY;
+        const lastBottom = (boxes[boxes.length - 1]?.bottom ?? draggedBox.bottom) + window.scrollY;
         const startPointer = event.clientY + window.scrollY;
+        const current = paging?.current() ?? 1;
         let order = before;
 
         event.preventDefault();
         draggingId.value = record.id;
         dragOffset.value = 0;
         shifts.value = {};
+        pageTarget.value = null;
+        dropPages.value = { previous: canMoveToPage(record, -1) ? current - 1 : null, next: canMoveToPage(record, 1) ? current + 1 : null };
         document.documentElement.classList.add('admin-reordering');
 
         const onMove = (moveEvent: PointerEvent): void => {
-            dragOffset.value = moveEvent.clientY + window.scrollY - startPointer;
+            const pointer = moveEvent.clientY + window.scrollY;
+
+            // The row stays within the table, which would cut it off. Past an edge, the pointer picks another page.
+            dragOffset.value = Math.min(Math.max(pointer - startPointer, firstTop - draggedTop), lastBottom - draggedTop - draggedBox.height);
+            pageTarget.value = pointer > lastBottom && dropPages.value?.next ? 1 : pointer < firstTop && dropPages.value?.previous ? -1 : null;
 
             const place = middles.filter((middle) => middle < draggedMiddle + dragOffset.value).length;
             const next = [...others.slice(0, place), record.id, ...others.slice(place)];
@@ -132,11 +156,27 @@ export function useRowReorder(uriKey: () => string, rows: Readonly<Ref<AdminReco
             window.removeEventListener('pointercancel', onEnd);
             document.documentElement.classList.remove('admin-reordering');
 
+            const target = pageTarget.value;
+
+            pageTarget.value = null;
+            dropPages.value = null;
+
+            if (target !== null) {
+                draggingId.value = null;
+                dragOffset.value = 0;
+                shifts.value = {};
+                void moveToPage(record, target);
+
+                return;
+            }
+
             // The order and the cleared transforms apply in one render, so the rows land without moving again.
             arrange(order);
             draggingId.value = null;
             dragOffset.value = 0;
             shifts.value = {};
+            // Moving the row in the page drops its focus, so the arrow keys work again only once it is back.
+            void nextTick(() => document.querySelector<HTMLElement>(`[data-reorder-handle="${CSS.escape(String(record.id))}"]`)?.focus({ preventScroll: true }));
             void save(record, before);
         };
 
@@ -175,8 +215,8 @@ export function useRowReorder(uriKey: () => string, rows: Readonly<Ref<AdminReco
     }
 
     /**
-     * Move a row to the start of the next page, or the end of the previous one, then load this page again, which now
-     * starts or ends with the record it passed. Focus goes to the handle now in the row's place.
+     * Move a row to the start of the next page, or the end of the previous one, then open that page with the focus on
+     * the row's handle, so it can be moved on from there.
      */
     async function moveToPage(record: AdminRecord, by: 1 | -1): Promise<void> {
         if (!paging || isSaving.value || !canMoveToPage(record, by)) {
@@ -184,7 +224,6 @@ export function useRowReorder(uriKey: () => string, rows: Readonly<Ref<AdminReco
         }
 
         const target = paging.current() + by;
-        const index = ids().indexOf(record.id);
         const query = new URLSearchParams(paging.query());
 
         query.set('page', String(target));
@@ -202,12 +241,9 @@ export function useRowReorder(uriKey: () => string, rows: Readonly<Ref<AdminReco
 
             await api.reorderRecords(uriKey(), by === 1 ? [...others, neighbour.id, record.id] : [record.id, neighbour.id, ...others]);
             showNotice(t('reorder_moved_page', { title: record.title, page: String(target) }));
-            await paging.reload();
+            await paging.show(target);
             await nextTick();
-
-            const handles = document.querySelectorAll<HTMLElement>('[data-reorder-handle]');
-
-            handles[Math.min(index, handles.length - 1)]?.focus();
+            document.querySelector<HTMLElement>(`[data-reorder-handle="${CSS.escape(String(record.id))}"]`)?.focus();
         } catch (error) {
             showNotice((error as ApiError).message, 'error');
         } finally {
@@ -216,13 +252,6 @@ export function useRowReorder(uriKey: () => string, rows: Readonly<Ref<AdminReco
     }
 
     async function onHandleKey(record: AdminRecord, event: KeyboardEvent): Promise<void> {
-        if (event.key === 'PageDown' || event.key === 'PageUp') {
-            event.preventDefault();
-            await moveToPage(record, event.key === 'PageDown' ? 1 : -1);
-
-            return;
-        }
-
         const by = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
 
         if (by === 0) {
@@ -246,5 +275,5 @@ export function useRowReorder(uriKey: () => string, rows: Readonly<Ref<AdminReco
         await save(record, before);
     }
 
-    return { draggingId, isSaving, startDrag, onHandleKey, rowStyle, canMoveToPage, moveToPage };
+    return { draggingId, isSaving, dropPages, pageTarget, startDrag, onHandleKey, rowStyle, canMoveToPage, moveToPage };
 }
