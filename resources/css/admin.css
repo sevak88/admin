@@ -411,3 +411,12 @@
         outline: none;
     }
 }
+
+/* While a list row is dragged into order, the whole page keeps the grabbing cursor and no text is selected. */
+@layer components {
+    .admin-reordering,
+    .admin-reordering * {
+        cursor: grabbing !important;
+        user-select: none;
+    }
+}

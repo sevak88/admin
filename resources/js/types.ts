@@ -288,6 +288,8 @@ export interface ResourceDefinition {
     abilities: { view_any: boolean; create: boolean };
     /** Whether deleted records can be shown, restored and deleted permanently, because the model uses SoftDeletes. */
     soft_deletes?: boolean;
+    /** Rows can be dragged into order, from Resource::reorder(). */
+    reorder?: boolean;
     fields: FieldDefinition[];
     columns: FieldDefinition[];
     tabs: ResourceTab[];
@@ -329,7 +331,7 @@ export interface AuditChange {
 /** One entry of a record's history, from Resource::audit(). */
 export interface AuditEntry {
     id: number;
-    event: 'created' | 'updated' | 'deleted' | 'action';
+    event: 'created' | 'updated' | 'deleted' | 'restored' | 'force_deleted' | 'action' | 'reordered';
     /** The action's key, for the action event. */
     action: string | null;
     /** The admin's name when the entry was written, or null. */

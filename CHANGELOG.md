@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.31.0
+
+### Added
+
+- Records can be put in order by dragging them on the list, with `Resource::reorder()` returning `Reorder::make('position')`. The list then shows that order by default, as do relationship options and global search, and new records go last. Handles work with a mouse, touch or the arrow keys, while the list is not sorted, searched or filtered. Moves need the update ability and are kept in the history.
+- `AuditEvent::Reordered`, recorded by default for resources with `audit()`.
+
 ## 0.30.0
 
 ### Added

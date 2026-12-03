@@ -22,6 +22,7 @@ use Sevak88\Admin\Fields\FieldContext;
 use Sevak88\Admin\Fields\LayoutElement;
 use Sevak88\Admin\Fields\Tab;
 use Sevak88\Admin\Filters\Filter;
+use Sevak88\Admin\Ordering\Reorder;
 use Sevak88\Admin\Roles\Roles;
 use Sevak88\Admin\Search\GlobalSearch;
 use Sevak88\Admin\Support\FieldConditions;
@@ -436,6 +437,32 @@ abstract class Resource
         }
 
         return $this->permits('viewAny') ? $export : null;
+    }
+
+    /**
+     * Let admins put records in order by dragging them on the list, and keep that order.
+     *
+     * None by default. Return Reorder::make('position') to order records by a
+     * whole number column. Lists, relationship options and global search then
+     * show records in that order unless sorted otherwise, and new records go last.
+     */
+    public function reorder(): ?Reorder
+    {
+        return null;
+    }
+
+    /**
+     * Get the ordering the given admin may change by dragging, or null. It needs the viewAny ability, like the list.
+     */
+    public function reorderFor(?Authenticatable $user): ?Reorder
+    {
+        $reorder = $this->reorder();
+
+        if ($reorder === null || ! $reorder->isAvailableTo($user)) {
+            return null;
+        }
+
+        return $this->permits('viewAny') ? $reorder : null;
     }
 
     /**
@@ -898,6 +925,8 @@ abstract class Resource
     /**
      * Order a query, using the primary key to keep pagination stable.
      *
+     * Without an attribute, records are in their reorder() order, or newest first.
+     *
      * @param  Builder<Model>  $query
      * @return Builder<Model>
      */
@@ -906,7 +935,7 @@ abstract class Resource
         $keyName = $query->getModel()->getKeyName();
 
         if ($attribute === null) {
-            return $query->orderByDesc($keyName);
+            return $this->reorder()?->apply($query) ?? $query->orderByDesc($keyName);
         }
 
         $sortDirection = $direction === 'desc' ? 'desc' : 'asc';

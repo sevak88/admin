@@ -16,4 +16,6 @@ enum AuditEvent: string
     case ForceDeleted = 'force_deleted';
     /** A custom or bulk action ran on the record. */
     case Action = 'action';
+    /** The record was moved to another place in the list's order. */
+    case Reordered = 'reordered';
 }

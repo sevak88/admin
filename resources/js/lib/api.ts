@@ -572,6 +572,13 @@ export const api = {
         return request<{ data: { deleted: number; kept: number }; message: string }>(`/resources/${encodeURIComponent(uriKey)}/trash`, { method: 'DELETE' });
     },
 
+    /**
+     * Save the order of a list page's rows: their keys, in their new order.
+     */
+    reorderRecords(uriKey: string, ids: (string | number)[]): Promise<void> {
+        return request<void>(`/resources/${encodeURIComponent(uriKey)}/reorder`, { method: 'POST', body: JSON.stringify({ ids }) });
+    },
+
     forceDeleteRecord(uriKey: string, id: string | number): Promise<void> {
         return request<void>(`${recordPath(uriKey, id)}/force`, { method: 'DELETE' });
     },

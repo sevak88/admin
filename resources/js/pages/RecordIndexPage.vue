@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArchiveRestore, ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, ChevronUp, Eye, FunnelX, Pencil, Search, SlidersHorizontal, Trash2, X } from 'lucide-vue-next';
+import { ArchiveRestore, ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, ChevronUp, Eye, FunnelX, GripVertical, Pencil, Search, SlidersHorizontal, Trash2, X } from 'lucide-vue-next';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import AppActions from '@/components/AppActions.vue';
@@ -18,6 +18,7 @@ import { appendFilters, readFilters, toFilterValue, withFilter, withoutFilters }
 import { t } from '@/lib/i18n';
 import { pageNumbers, rememberedPerPage, rememberPerPage } from '@/lib/pagination';
 import { resolvePart } from '@/lib/parts';
+import { useRowReorder } from '@/lib/reorder';
 import { showNotice, useResource } from '@/lib/state';
 import NotFoundPage from '@/pages/NotFoundPage.vue';
 import IndexHeaderPart from '@/parts/IndexHeaderPart.vue';
@@ -155,6 +156,15 @@ const allSelected = computed(() => pageIds.value.length > 0 && selectedIds.value
 /** Only actions every selected row allows are offered, because the server refuses the whole selection otherwise. */
 const allowedBulkActions = computed(() => bulkActions.value.filter((action) => selectedRecords.value.every((record) => record.abilities[action.ability])));
 const pages = computed(() => (records.value ? pageNumbers(records.value.meta.current_page, records.value.meta.last_page) : []));
+
+/** Rows can be dragged into order only as the list shows that order: not sorted, searched, filtered, or in the recycle bin. */
+const showsReorder = computed(() => resource.value?.reorder === true && !isRecycleBin.value);
+const canReorder = computed(() => showsReorder.value && !sortAttribute.value && !hasSearch.value && activeFilterKeys.value.length === 0 && (records.value?.data.length ?? 0) > 1);
+const reorder = useRowReorder(
+    () => uriKey.value,
+    computed(() => records.value?.data),
+    (record) => canReorder.value && record.abilities.update,
+);
 /** The list's request from the URL: search, sort, page, page size and filters. An export repeats it. */
 const listQuery = computed(() => {
     const query = new URLSearchParams();
@@ -672,6 +682,7 @@ onBeforeUnmount(() => {
             <table class="w-full text-left text-sm" :aria-busy="isLoading">
                 <thead class="border-b border-line bg-raised text-[0.6875rem] font-semibold tracking-wider text-muted uppercase">
                     <tr>
+                        <th v-if="showsReorder" scope="col" class="w-8 py-2.5 pr-0 pl-3"><span class="sr-only">{{ t('reorder_column') }}</span></th>
                         <th v-if="selectsRows" scope="col" class="w-10 py-2.5 pr-1 pl-4">
                             <AppCheckbox
                                 class="align-middle"
@@ -696,6 +707,7 @@ onBeforeUnmount(() => {
                 </thead>
                 <tbody v-if="showsSkeleton" class="divide-y divide-line-soft" aria-hidden="true" data-list-skeleton>
                     <tr v-for="row in skeletonRowCount" :key="row">
+                        <td v-if="showsReorder" class="py-3.5 pr-0 pl-3"><div class="size-4 animate-pulse rounded bg-line motion-reduce:animate-none" /></td>
                         <td v-if="selectsRows" class="py-3.5 pr-1 pl-4"><div class="size-4 animate-pulse rounded bg-line motion-reduce:animate-none" /></td>
                         <td v-for="(field, columnIndex) in columns" :key="field.attribute" class="px-4 py-3.5">
                             <div class="h-3.5 animate-pulse rounded bg-line motion-reduce:animate-none" :class="skeletonWidths[(row + columnIndex) % skeletonWidths.length]" />
@@ -708,7 +720,28 @@ onBeforeUnmount(() => {
                     </tr>
                 </tbody>
                 <tbody v-else-if="records?.data.length" class="divide-y divide-line-soft">
-                    <tr v-for="record in records.data" :key="record.id" class="group hover:bg-raised" :class="{ 'bg-accent-soft/40': selectedIds.includes(record.id) }">
+                    <tr
+                        v-for="record in records.data"
+                        :key="record.id"
+                        class="group hover:bg-raised"
+                        :class="{ 'bg-accent-soft/40': selectedIds.includes(record.id), 'bg-surface shadow-overlay': reorder.draggingId.value === record.id }"
+                        :style="reorder.rowStyle(record)"
+                    >
+                        <td v-if="showsReorder" class="py-2.5 pr-0 pl-3">
+                            <button
+                                type="button"
+                                class="flex touch-none rounded p-1 text-muted aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
+                                :class="canReorder && record.abilities.update ? 'cursor-grab hover:bg-line hover:text-ink active:cursor-grabbing' : ''"
+                                :data-reorder-handle="record.id"
+                                :aria-disabled="!canReorder || !record.abilities.update || reorder.isSaving.value"
+                                :aria-label="t('reorder_handle', { title: record.title })"
+                                :title="canReorder ? t('reorder_hint') : t('reorder_unavailable')"
+                                @pointerdown="reorder.startDrag(record, $event)"
+                                @keydown="reorder.onHandleKey(record, $event)"
+                            >
+                                <GripVertical class="size-4" aria-hidden="true" />
+                            </button>
+                        </td>
                         <td v-if="selectsRows" class="py-2.5 pr-1 pl-4">
                             <AppCheckbox
                                 class="align-middle"

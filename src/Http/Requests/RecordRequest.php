@@ -77,6 +77,8 @@ abstract class RecordRequest extends FormRequest
     {
         $this->fillRecord($record);
 
+        $this->adminResource()->reorder()?->placeNewRecord($this->adminResource()->query(), $record);
+
         $record->save();
 
         foreach ([...$this->writableFields(), ...$this->clearedFields()] as $field) {

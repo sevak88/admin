@@ -11,6 +11,7 @@ use Sevak88\Admin\Fields\Number;
 use Sevak88\Admin\Fields\Slug;
 use Sevak88\Admin\Fields\Text;
 use Sevak88\Admin\Fields\Textarea;
+use Sevak88\Admin\Ordering\Reorder;
 use Sevak88\Admin\Resource;
 
 class CategoryResource extends Resource
@@ -30,6 +31,14 @@ class CategoryResource extends Resource
         return (string) $record->getAttribute('name');
     }
 
+    /**
+     * Categories are dragged into the order of the shop menu.
+     */
+    public function reorder(): ?Reorder
+    {
+        return Reorder::make('sort_order');
+    }
+
     public function fields(): array
     {
         return [
@@ -39,7 +48,7 @@ class CategoryResource extends Resource
                 ->help('Shown at the top of the category page in the shop.'),
             Color::make('Color')->help('Used for the category badge and its products.'),
             Number::make('Position', 'sort_order')->min(0)->step(10)->sortable()
-                ->help('Lower numbers come first in the shop menu.'),
+                ->help('Lower numbers come first in the shop menu. Drag categories on the list to change it.'),
             Boolean::make('Visible in shop', 'is_visible')->default(true)->inlineEditable(),
             HasMany::make('Products')->resource(ProductResource::class)->perPage(5),
         ];

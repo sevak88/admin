@@ -23,6 +23,7 @@ use Sevak88\Admin\Http\Controllers\MarkdownPreviewController;
 use Sevak88\Admin\Http\Controllers\MediaController;
 use Sevak88\Admin\Http\Controllers\RecordController;
 use Sevak88\Admin\Http\Controllers\RelatedRecordController;
+use Sevak88\Admin\Http\Controllers\ReorderController;
 use Sevak88\Admin\Http\Controllers\ResourceController;
 use Sevak88\Admin\Http\Controllers\TrashController;
 
@@ -93,6 +94,10 @@ Route::get('resources/{adminResource}/actions/{action}/fields/{attribute}/option
 Route::post('resources/{adminResource}/bulk-actions/{action}', [ActionController::class, 'bulk'])->name('bulk-actions.run');
 Route::post('resources/{adminResource}/bulk-actions/{action}/form', [ActionController::class, 'bulkForm'])->name('bulk-actions.form');
 Route::get('resources/{adminResource}/bulk-actions/{action}/fields/{attribute}/options', [ActionController::class, 'bulkOptions'])->name('bulk-actions.options');
+
+Route::post('resources/{adminResource}/reorder', ReorderController::class)
+    ->middleware('throttle:120,1')
+    ->name('reorder');
 
 Route::delete('resources/{adminResource}/trash', [TrashController::class, 'empty'])
     ->middleware('throttle:6,1')

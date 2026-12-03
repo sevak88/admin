@@ -56,6 +56,7 @@ class ResourceDefinitionResource extends JsonResource
             'export' => $adminResource->exportFor($request->user())?->toDefinition(),
             'duplicate' => $adminResource->duplicateFor($request->user())?->toDefinition(),
             'soft_deletes' => $adminResource->showsTrashedRecords(),
+            'reorder' => $adminResource->reorderFor($request->user()) !== null,
             'global_search' => $adminResource->globalSearchFor($request->user()) !== null,
             'filters' => array_map(
                 fn (Filter $filter): array => $filter->toDefinition(),

@@ -26,7 +26,7 @@ class Audit
     protected array $exceptAttributes = [];
 
     /** @var list<AuditEvent> */
-    protected array $events = [AuditEvent::Created, AuditEvent::Updated, AuditEvent::Deleted, AuditEvent::Restored, AuditEvent::ForceDeleted, AuditEvent::Action];
+    protected array $events = [AuditEvent::Created, AuditEvent::Updated, AuditEvent::Deleted, AuditEvent::Restored, AuditEvent::ForceDeleted, AuditEvent::Action, AuditEvent::Reordered];
 
     protected bool $storesIpAddress = true;
 
