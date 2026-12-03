@@ -111,7 +111,7 @@ trait AsksForInput
      * @internal
      *
      * @param  Model|Collection<int, Model>|null  $subject
-     * @return array<string, mixed>|null
+     * @return array{fields: list<array<string, mixed>>, layout: list<array<string, mixed>>, values: array<string, mixed>, labels: array<string, string|array<array-key, string>>}|null
      */
     public function formDefinition(Model|Collection|null $subject): ?array
     {

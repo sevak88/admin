@@ -205,6 +205,20 @@ class ProductResource extends Resource
 
                     return ActionResult::message("Changed {$products->count()} prices");
                 }),
+            BulkAction::make('Move to category', 'move')
+                ->icon('folder')
+                ->fields([
+                    BelongsTo::make('Category')->resource(CategoryResource::class)->rules(['required']),
+                    BelongsToMany::make('Add tags', 'tags')->resource(TagResource::class),
+                ])
+                ->handle(function (Collection $products, array $data): ActionResult {
+                    $products->each(function (Product $product) use ($data): void {
+                        $product->category()->associate($data['category'])->save();
+                        $product->tags()->syncWithoutDetaching($data['tags']);
+                    });
+
+                    return ActionResult::message("Moved {$products->count()} products to {$data['category']->name}");
+                }),
             BulkAction::make('Archive')
                 ->icon('box')
                 ->confirm('Archive :count products? They stop showing in the shop.')

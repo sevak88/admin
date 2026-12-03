@@ -16,7 +16,7 @@ class PublishCommand extends Command
     /** Declarations a published field uses in place of the package's internal modules. */
     private const STANDALONE_HEADER = <<<'TS'
 
-    const { AppCheckbox, AppDatePicker, AppFileManager, AppPasswordInput, AppSelect, fieldOptionPage, generateSlug, inputClasses, t, uploadFile, useRoute } = window.Admin;
+    const { AppCheckbox, AppDatePicker, AppFileManager, AppPasswordInput, AppSelect, fieldOptionPage, generateSlug, inputClasses, relationOptionPage, t, uploadFile, useRoute } = window.Admin;
 
     interface FieldDefinition {
         attribute: string;
@@ -324,6 +324,7 @@ class PublishCommand extends Command
         $source = (string) preg_replace(self::INTERNAL_IMPORT_PATTERN, '', $source);
         $source = str_replace('<script setup lang="ts">', '<script setup lang="ts">'.self::STANDALONE_HEADER, $source);
         $source = str_replace('api.fieldOptionPage(', 'fieldOptionPage(', $source);
+        $source = str_replace('api.relationOptionPage(', 'relationOptionPage(', $source);
         $source = str_replace('api.uploadFile(', 'uploadFile(', $source);
         $source = str_replace('api.generateSlug(', 'generateSlug(', $source);
 

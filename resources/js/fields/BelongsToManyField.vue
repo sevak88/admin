@@ -72,7 +72,7 @@ async function loadPage(searchTerm: string, page: number): Promise<void> {
     isLoading.value = true;
 
     try {
-        const result = await api.fieldOptionPage(String(route.params.resource), props.field.attribute, searchTerm, page, dependsParams.value);
+        const result = await api.relationOptionPage(props.field, String(route.params.resource), searchTerm, page, dependsParams.value);
 
         if (requestNumber !== latestRequest) {
             return;

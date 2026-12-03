@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.30.0
+
+### Added
+
+- Action forms can ask for related records with `BelongsTo` and `BelongsToMany`, such as the category to move products to. The handler gets the chosen model, or an Eloquent collection, loaded through the related resource's `query()` and `scopeOptions()`. `fillUsing()` takes models or keys. Their options load through new routes that repeat every check of running the action.
+- `window.Admin.relationOptionPage()`, which loads a relationship field's options from `meta.options_path` when an action form sets it. Fields published before this release still search the resource's own options route, so republish `BelongsToField` and `BelongsToManyField` to use them in action forms.
+
 ## 0.29.0
 
 ### Added

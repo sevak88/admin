@@ -66,6 +66,7 @@ window.Admin = {
     inputClasses,
     LocaleSwitcher,
     part: registerPart,
+    relationOptionPage: api.relationOptionPage,
     RouterLink,
     slot: registerSlot,
     t,

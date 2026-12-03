@@ -17,11 +17,14 @@ use Sevak88\Admin\Actions\ActionResult;
 use Sevak88\Admin\Actions\BulkAction;
 use Sevak88\Admin\Audit\AuditEvent;
 use Sevak88\Admin\Audit\AuditRecorder;
+use Sevak88\Admin\Http\Controllers\Concerns\ListsRelatedOptions;
 use Sevak88\Admin\Resource;
 use Symfony\Component\HttpFoundation\Response;
 
 class ActionController
 {
+    use ListsRelatedOptions;
+
     /**
      * Run a record action. Every check that hides its button is made again here.
      *
@@ -115,6 +118,38 @@ class ActionController
     }
 
     /**
+     * Search the records a relationship field of a record action's form can choose from.
+     *
+     * Every check of running the action is made first, then the related resource's viewAny.
+     */
+    public function recordOptions(Request $request, Resource $adminResource, Model&UrlRoutable $adminRecord, string $action, string $attribute): JsonResponse
+    {
+        return $this->respondWithOptions($request, $this->authorizedRecordAction($request, $adminResource, $adminRecord, $action), $attribute);
+    }
+
+    /**
+     * Search the records a relationship field of a standalone action's form can choose from.
+     */
+    public function standaloneOptions(Request $request, Resource $adminResource, string $action, string $attribute): JsonResponse
+    {
+        $standaloneAction = $this->find($adminResource, $request, $action, standalone: true);
+
+        $adminResource->authorizeAbility('viewAny');
+
+        return $this->respondWithOptions($request, $standaloneAction, $attribute);
+    }
+
+    /**
+     * Search the records a relationship field of a bulk action's form can choose from. The selected keys are sent as `ids`.
+     */
+    public function bulkOptions(Request $request, Resource $adminResource, string $action, string $attribute): JsonResponse
+    {
+        [$bulkAction] = $this->authorizedBulkAction($request, $adminResource, $action);
+
+        return $this->respondWithOptions($request, $bulkAction, $attribute);
+    }
+
+    /**
      * @throws AuthorizationException When the record is not one the action is offered for, or the policy refuses.
      */
     private function authorizedRecordAction(Request $request, Resource $adminResource, Model $adminRecord, string $action): Action
@@ -187,7 +222,30 @@ class ActionController
 
         abort_if($definition === null, 404);
 
-        return new JsonResponse(['data' => [...$definition, 'values' => (object) $definition['values']]]);
+        // Objects, so numeric keys are never read as a list.
+        $labels = array_map(fn (string|array $label): string|object => is_array($label) ? (object) $label : $label, $definition['labels']);
+
+        return new JsonResponse(['data' => [...$definition, 'values' => (object) $definition['values'], 'labels' => (object) $labels]]);
+    }
+
+    /**
+     * List one page of the records a BelongsTo or BelongsToMany field of the action's form offers.
+     *
+     * @throws AuthorizationException When the related resource's viewAny is refused.
+     */
+    private function respondWithOptions(Request $request, Action|BulkAction $action, string $attribute): JsonResponse
+    {
+        $field = $action->form()?->recordChoice($attribute);
+
+        abort_if($field === null, 404);
+
+        /** @var array{search?: string|null} $validated */
+        $validated = $request->validate($this->optionPageRules());
+        $related = $field->relatedResource();
+
+        $related->authorizeAbility('viewAny');
+
+        return $this->optionPage($related, $field->optionsQuery(), $validated['search'] ?? null);
     }
 
     /**

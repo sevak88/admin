@@ -273,9 +273,24 @@ export const api = {
      * One page of a relationship field's options. `params` adds query values, such as `type` for a MorphTo field.
      */
     async fieldOptionPage(uriKey: string, attribute: string, search: string, page: number, params: Record<string, string> = {}): Promise<FieldOptionPage> {
+        return api.optionPage(`/resources/${encodeURIComponent(uriKey)}/fields/${encodeURIComponent(attribute)}/options`, search, page, params);
+    },
+
+    /**
+     * One page of a relationship field's options, from `meta.options_path` when the field has one, as in an action's form.
+     */
+    async relationOptionPage(field: FieldDefinition, uriKey: string, search: string, page: number, params: Record<string, string> = {}): Promise<FieldOptionPage> {
+        const path = field.meta.options_path;
+
+        return typeof path === 'string' ? api.optionPage(path, search, page, params) : api.fieldOptionPage(uriKey, field.attribute, search, page, params);
+    },
+
+    /**
+     * One page of options from a path below the API, which may carry its own query, such as a bulk action's selected `ids`.
+     */
+    async optionPage(path: string, search: string, page: number, params: Record<string, string> = {}): Promise<FieldOptionPage> {
         const query = new URLSearchParams({ ...params, page: String(page), ...(search ? { search } : {}) });
-        const path = `/resources/${encodeURIComponent(uriKey)}/fields/${encodeURIComponent(attribute)}/options?${query}`;
-        const response = await request<{ data: FieldOption[]; meta: { has_more: boolean } }>(path);
+        const response = await request<{ data: FieldOption[]; meta: { has_more: boolean } }>(`${path}${path.includes('?') ? '&' : '?'}${query}`);
 
         return { options: response.data, hasMore: response.meta.has_more };
     },
@@ -483,6 +498,21 @@ export const api = {
         }
 
         return (await request<{ data: ActionForm }>(`${id === null ? resourceBase : recordPath(uriKey, id)}/actions/${encodeURIComponent(key)}/form`)).data;
+    },
+
+    /**
+     * Where a relationship field of an action's form loads its options, with the same record or selected records as the form.
+     */
+    actionOptionsPath(uriKey: string, id: string | number | null, ids: (string | number)[] | null, key: string, attribute: string): string {
+        const fieldPath = `/fields/${encodeURIComponent(attribute)}/options`;
+
+        if (ids !== null) {
+            const query = new URLSearchParams(ids.map((selected) => ['ids[]', String(selected)]));
+
+            return `/resources/${encodeURIComponent(uriKey)}/bulk-actions/${encodeURIComponent(key)}${fieldPath}?${query}`;
+        }
+
+        return `${id === null ? `/resources/${encodeURIComponent(uriKey)}` : recordPath(uriKey, id)}/actions/${encodeURIComponent(key)}${fieldPath}`;
     },
 
     /**

@@ -294,7 +294,7 @@ it('removes every internal import from every published field', function () {
 
     expect(File::get(resource_path('admin/fields/DateField.vue')))->toContain('<AppDatePicker')
         ->and(File::get(resource_path('admin/fields/SelectField.vue')))->toContain('<AppSelect')
-        ->and(File::get(resource_path('admin/fields/BelongsToField.vue')))->toContain('fieldOptionPage(');
+        ->and(File::get(resource_path('admin/fields/BelongsToField.vue')))->toContain(' relationOptionPage(props.field');
 });
 
 it('lists the screen parts with their descriptions', function () {

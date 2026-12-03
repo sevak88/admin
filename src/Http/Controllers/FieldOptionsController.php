@@ -2,7 +2,6 @@
 
 namespace Sevak88\Admin\Http\Controllers;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -10,17 +9,17 @@ use Sevak88\Admin\Fields\ChoosesRelatedRecords;
 use Sevak88\Admin\Fields\ChoosesScopedRecords;
 use Sevak88\Admin\Fields\Field;
 use Sevak88\Admin\Fields\MorphTo;
+use Sevak88\Admin\Http\Controllers\Concerns\ListsRelatedOptions;
 use Sevak88\Admin\Resource;
 use Sevak88\Admin\Support\FieldDependencies;
 
 class FieldOptionsController
 {
-    private const PER_PAGE = 25;
+    use ListsRelatedOptions;
 
     /**
      * Search the records a relationship field can choose from, one page at a time.
      *
-     * Pages have no total, so scrolling never runs a count on a large table.
      * A MorphTo field needs `type`, the URI key of one of its type resources.
      */
     public function __invoke(Request $request, Resource $adminResource, string $attribute): JsonResponse
@@ -32,8 +31,7 @@ class FieldOptionsController
         $adminResource->authorizeAbility('viewAny');
 
         $validated = $request->validate([
-            'search' => ['nullable', 'string', 'max:255'],
-            'page' => ['nullable', 'integer', 'min:1'],
+            ...$this->optionPageRules(),
             'type' => $field instanceof MorphTo ? ['required', 'string', Rule::in(array_keys($field->typeResources()))] : ['prohibited'],
             'depends' => $field->dependencies() !== [] ? ['nullable', 'string', 'max:10000', 'json'] : ['prohibited'],
         ]);
@@ -54,18 +52,6 @@ class FieldOptionsController
 
         $query = $field instanceof ChoosesScopedRecords ? $field->optionsQuery() : $related->query();
 
-        if (filled($validated['search'] ?? null)) {
-            $related->applySearch($query, $validated['search']);
-        }
-
-        $records = $related->applySort($query, null, 'desc')->simplePaginate(self::PER_PAGE);
-
-        return response()->json([
-            'data' => array_map(
-                fn (Model $record): array => ['id' => $record->getKey(), 'title' => $related->title($record)],
-                $records->items(),
-            ),
-            'meta' => ['has_more' => $records->hasMorePages()],
-        ]);
+        return $this->optionPage($related, $query, $validated['search'] ?? null);
     }
 }

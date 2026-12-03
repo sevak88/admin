@@ -5,9 +5,11 @@ use Illuminate\Testing\TestResponse;
 use Sevak88\Admin\Actions\Action;
 use Sevak88\Admin\Actions\BulkAction;
 use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\BelongsTo;
+use Sevak88\Admin\Fields\BelongsToMany;
 use Sevak88\Admin\Fields\File;
+use Sevak88\Admin\Fields\MorphTo;
 use Sevak88\Admin\Fields\Note;
+use Sevak88\Admin\Fields\Number;
 use Sevak88\Admin\Fields\Password;
 use Sevak88\Admin\Fields\RichText;
 use Sevak88\Admin\Fields\Section;
@@ -15,6 +17,7 @@ use Sevak88\Admin\Fields\Tab;
 use Sevak88\Admin\Fields\Tags;
 use Sevak88\Admin\Fields\Text;
 use Sevak88\Admin\Models\AdminAuditLog;
+use Sevak88\Admin\Tests\Fixtures\CategoryResource;
 use Sevak88\Admin\Tests\Fixtures\FormActionPostResource;
 use Sevak88\Admin\Tests\Fixtures\Post;
 use Sevak88\Admin\Tests\Fixtures\User;
@@ -245,7 +248,8 @@ it('refuses fields an action cannot ask for', function (array $items) {
 })->with([
     'nothing' => [fn () => []],
     'a tab' => [fn () => [Tab::make('More', [Text::make('Title')])]],
-    'a relationship' => [fn () => [BelongsTo::make('Category')]],
+    'a polymorphic relationship' => [fn () => [MorphTo::make('Commentable')->types([CategoryResource::class])]],
+    'pivot fields' => [fn () => [BelongsToMany::make('Categories')->resource(CategoryResource::class)->pivotFields([Number::make('Quantity')])]],
     'an upload' => [fn () => [File::make('Invoice')]],
     'a password' => [fn () => [Password::make('Password')]],
     'translatable' => [fn () => [Text::make('Title')->translatable()]],

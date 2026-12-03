@@ -422,6 +422,8 @@ export interface ActionForm {
     fields: FieldDefinition[];
     layout: ResourceLayoutNode[];
     values: Record<string, unknown>;
+    /** Titles of the records relationship fields start with, as in a record's `labels`. */
+    labels: Record<string, string | Record<string, string>>;
 }
 
 /**
@@ -513,6 +515,7 @@ declare global {
             inputClasses: string;
             LocaleSwitcher: import('vue').Component;
             part: (name: string, component: import('vue').Component) => void;
+            relationOptionPage: (field: FieldDefinition, uriKey: string, search: string, page: number, params?: Record<string, string>) => Promise<FieldOptionPage>;
             RouterLink: typeof import('vue-router').RouterLink;
             slot: (name: string, component: import('vue').Component) => void;
             uploadFile: (uriKey: string, attribute: string, file: File, recordId?: string | number | null) => Promise<FileUpload>;

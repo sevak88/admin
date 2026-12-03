@@ -82,8 +82,14 @@ async function load(): Promise<void> {
     try {
         const loaded = await api.actionForm(props.uriKey, props.recordId, props.recordIds, props.action.key);
 
+        // Relationship fields search through the action's own route, which repeats the checks of running it.
+        const withOptionsPaths = loaded.fields.map((field) => ({
+            ...field,
+            meta: { ...field.meta, options_path: api.actionOptionsPath(props.uriKey, props.recordId, props.recordIds, props.action.key, field.attribute) },
+        }));
+
         values.value = { ...loaded.values };
-        form.value = loaded;
+        form.value = { ...loaded, fields: withOptionsPaths };
         await focusFirst();
     } catch (error) {
         loadError.value = (error as ApiError).message;
@@ -161,6 +167,7 @@ onMounted(() => {
                                         :field="field"
                                         mode="form"
                                         :model-value="values[field.attribute]"
+                                        :display-value="form?.labels[field.attribute]"
                                         :form-values="values"
                                         :record-id="null"
                                         :input-id="inputId(field.attribute)"
