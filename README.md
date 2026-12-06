@@ -183,12 +183,15 @@ To see the admin with realistic data, copy `examples/ember-roasters`, a small co
 
 Set a resource's sidebar icon with `icon()`, using any [Lucide](https://lucide.dev/icons) icon name, such as `file-text` or `users`.
 
-The admin has light and dark themes. It follows the system setting until someone chooses, and the choice is remembered in that browser. Give it your logo and accent colour in `.env`:
+The admin has light and dark themes. It follows the system setting until someone chooses, and the choice is remembered in that browser. Give it your logo, tab icon and accent colour in `.env`:
 
 ```env
 ADMIN_LOGO=images/logo.svg
+ADMIN_FAVICON=images/favicon.svg
 ADMIN_BRAND_COLOR=#c2410c
 ```
+
+Without `ADMIN_FAVICON`, the tab and the installed app use the package's own icon.
 
 For anything more, override the `--admin-*` CSS variables.
 

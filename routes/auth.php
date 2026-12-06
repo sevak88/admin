@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Sevak88\Admin\Http\Controllers\EmailVerificationController;
 use Sevak88\Admin\Http\Controllers\LocaleController;
 use Sevak88\Admin\Http\Controllers\LoginController;
+use Sevak88\Admin\Http\Controllers\ManifestController;
 use Sevak88\Admin\Http\Controllers\PasswordResetController;
 use Sevak88\Admin\Http\Controllers\RegisterController;
 use Sevak88\Admin\Http\Controllers\TwoFactorChallengeController;
@@ -11,6 +12,8 @@ use Sevak88\Admin\Http\Middleware\AuthenticateAdmin;
 use Sevak88\Admin\Http\Middleware\AuthenticateAdminSession;
 
 Route::post('locale', LocaleController::class)->name('locale.update');
+
+Route::get('manifest.webmanifest', ManifestController::class)->name('manifest');
 
 Route::get('login', [LoginController::class, 'create'])->name('login');
 Route::post('login', [LoginController::class, 'store'])->name('login.store');

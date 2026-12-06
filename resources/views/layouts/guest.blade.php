@@ -16,6 +16,7 @@
         <script>window.AdminConfig = {{ Js::from(\Sevak88\Admin\Support\FrontendConfig::make()) }};</script>
         <script type="module" src="{{ asset('vendor/admin/admin.js') }}?v={{ $assetVersion }}"></script>
     @endif
+    @include('admin::partials.icons')
     @include('admin::partials.head')
 </head>
 <body>

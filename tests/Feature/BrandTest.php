@@ -29,6 +29,14 @@ it('uses the one logo that is set for both backgrounds', function (string $key) 
         ->and(Brand::darkLogoUrl())->toBe(asset('images/logo.svg'));
 })->with(['logo', 'logo_dark']);
 
+it('has no favicon of the host by default, and turns one into a URL', function () {
+    expect(Brand::faviconUrl())->toBeNull();
+
+    config()->set('admin.brand.favicon', ' images/favicon.svg ');
+
+    expect(Brand::faviconUrl())->toBe(asset('images/favicon.svg'));
+});
+
 it('treats an empty value as no logo', function () {
     config()->set('admin.brand.logo', '  ');
     config()->set('admin.brand.logo_dark', 'images/logo-dark.svg');

@@ -5,7 +5,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
     plugins: [vue(), tailwindcss()],
-    publicDir: false,
+    // The favicons and app icons, copied as they are next to admin.js.
+    publicDir: 'resources/icons',
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./resources/js', import.meta.url)),

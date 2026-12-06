@@ -21,6 +21,7 @@
             <script type="module" src="{{ $pluginScript }}"></script>
         @endforeach
     @endif
+    @include('admin::partials.icons')
     @include('admin::partials.head')
 </head>
 <body>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.35.0
+
+### Added
+
+- The admin has a tab icon, an Apple touch icon and app icons drawn from the package logo, and a web app manifest at `{path}/manifest.webmanifest`, so browsers can install it. Run `php artisan vendor:publish --tag=admin-assets --force` after updating to publish the icons.
+- `ADMIN_FAVICON` (`admin.brand.favicon`) replaces those icons with your own.
+
 ## 0.34.0
 
 ### Changed

@@ -161,6 +161,14 @@ class Brand
     /**
      * Keep a full URL as it is, and turn a path into a URL inside the public folder.
      */
+    /**
+     * The host's own tab and app icon, which replaces the package's icons.
+     */
+    public static function faviconUrl(): ?string
+    {
+        return self::url(config('admin.brand.favicon'));
+    }
+
     private static function url(mixed $value): ?string
     {
         if (! is_string($value) || trim($value) === '') {

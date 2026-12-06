@@ -92,6 +92,7 @@ return [
         'logo_dark' => env('ADMIN_LOGO_DARK'),
         'color' => env('ADMIN_BRAND_COLOR'),
         'color_dark' => env('ADMIN_BRAND_COLOR_DARK'),
+        'favicon' => env('ADMIN_FAVICON'),
     ],
 
     /*
