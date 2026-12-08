@@ -52,7 +52,7 @@ describe('when registration is enabled', function () {
     });
 
     it('serves the registration page under the admin prefix', function () {
-        expect(route('admin.register', absolute: false))->toBe('/admin-app/register');
+        expect(route('admin.register', absolute: false))->toBe('/admin/register');
 
         get(route('admin.register'))->assertOk()->assertSee('Create your account');
     });

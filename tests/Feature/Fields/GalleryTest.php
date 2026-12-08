@@ -65,7 +65,7 @@ it('saves several uploads in order with alt text, and moves them out of the temp
     expect($photos)->toHaveCount(2)
         ->and($photos[0]['path'])->toStartWith('photos/hills-')->toEndWith('.png')
         ->and($photos[0]['alt'])->toBe('Green hills')
-        ->and($photos[0]['url'])->toContain('/admin-app/api/files')
+        ->and($photos[0]['url'])->toContain('/admin/api/files')
         ->and($photos[1]['path'])->toStartWith('photos/beach-day-')
         ->and($photos[1]['alt'])->toBeNull()
         ->and($stored)->toBe([['path' => $photos[0]['path'], 'alt' => 'Green hills'], ['path' => $photos[1]['path'], 'alt' => null]])

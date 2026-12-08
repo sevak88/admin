@@ -19,7 +19,7 @@ test('it registers the service provider', function () {
 });
 
 test('it merges the default configuration', function () {
-    expect(config('admin.path'))->toBe('admin-app')
+    expect(config('admin.path'))->toBe('admin')
         ->and(config('admin.domain'))->toBeNull()
         ->and(config('admin.middleware'))->toBe(['web']);
 });

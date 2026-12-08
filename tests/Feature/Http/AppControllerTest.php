@@ -46,8 +46,8 @@ it('passes the frontend its paths and CSRF token', function () {
 
     get(route('admin.app'))
         ->assertViewHas('config.appName', 'Backoffice')
-        ->assertViewHas('config.basePath', '/admin-app')
-        ->assertViewHas('config.apiBase', '/admin-app/api')
+        ->assertViewHas('config.basePath', '/admin')
+        ->assertViewHas('config.apiBase', '/admin/api')
         ->assertViewHas('config.csrfToken', csrf_token());
 });
 
@@ -105,13 +105,13 @@ it('passes the frontend the content locales', function () {
 it('serves the application for deep links', function () {
     actingAs(User::named('viewer'), 'admin');
 
-    get('/admin-app/resources/posts/records/1/edit')->assertOk()->assertSee('id="admin"', false);
+    get('/admin/resources/posts/records/1/edit')->assertOk()->assertSee('id="admin"', false);
 });
 
 it('returns 404 instead of the application for unknown API paths', function () {
     actingAs(User::named('viewer'), 'admin');
 
-    getJson('/admin-app/api/unknown')->assertNotFound();
+    getJson('/admin/api/unknown')->assertNotFound();
 });
 
 it('prefixes every admin route with the configured path', function () {
@@ -120,7 +120,7 @@ it('prefixes every admin route with the configured path', function () {
 
     expect($adminRoutes)->not->toBeEmpty();
 
-    $adminRoutes->each(fn ($route) => expect($route->uri())->toStartWith('admin-app'));
+    $adminRoutes->each(fn ($route) => expect($route->uri())->toMatch('~^admin(/|$)~'));
 });
 
 it('escapes the user name in the page', function () {

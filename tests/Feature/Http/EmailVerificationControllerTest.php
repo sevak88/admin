@@ -139,7 +139,7 @@ it('sends a signed link under the admin prefix', function () {
     Notification::assertSentTo($adminUser, function (VerifyAdminEmail $notification) use ($adminUser): bool {
         $link = $notification->toMail($adminUser)->actionUrl;
 
-        expect(parse_url($link, PHP_URL_PATH))->toStartWith('/admin-app/email/verify/');
+        expect(parse_url($link, PHP_URL_PATH))->toStartWith('/admin/email/verify/');
 
         get($link)->assertRedirect(route('admin.app'));
 

@@ -25,7 +25,7 @@ it('returns 403 for users the gate refuses', function () {
 it('redirects guests to the admin login page', function () {
     configureHostApplication();
 
-    get('/admin-app/resources/posts')->assertRedirect('/admin-app/login');
+    get('/admin/resources/posts')->assertRedirect('/admin/login');
 });
 
 it('does not accept users logged in to the host application', function () {

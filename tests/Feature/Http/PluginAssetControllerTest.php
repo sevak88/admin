@@ -86,7 +86,7 @@ it('returns 404 for an asset registered as a URL', function () {
 it('never serves a file from a path in the request', function (string $path) {
     actingAs(User::named('viewer'), 'admin');
 
-    $response = get("/admin-app/plugins/scripts/{$path}");
+    $response = get("/admin/plugins/scripts/{$path}");
 
     expect($response->getContent())->not->toContain('APP_KEY');
     $response->assertDontSee('<?php', false);
@@ -98,7 +98,7 @@ it('never serves a file from a path in the request', function (string $path) {
 it('refuses other asset types', function () {
     actingAs(User::named('viewer'), 'admin');
 
-    expect(get('/admin-app/plugins/config/field')->getContent())->not->toContain('window.loaded');
+    expect(get('/admin/plugins/config/field')->getContent())->not->toContain('window.loaded');
 });
 
 it('requires a login', function () {

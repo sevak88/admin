@@ -28,7 +28,7 @@ composer require sevak88/admin
 php artisan admin:install
 ```
 
-The install command publishes the package's files, runs the migrations and helps you create the first admin. Open `/admin-app` and log in.
+The install command publishes the package's files, runs the migrations and helps you create the first admin. Open `/admin` and log in.
 
 ## Adding a model
 

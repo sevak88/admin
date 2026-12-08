@@ -25,7 +25,7 @@ function resetTokenFor(AdminUser $adminUser): string
 }
 
 it('serves the forgot password page under the admin prefix', function () {
-    expect(route('admin.password.request', absolute: false))->toBe('/admin-app/forgot-password');
+    expect(route('admin.password.request', absolute: false))->toBe('/admin/forgot-password');
 
     get(route('admin.password.request'))->assertOk()->assertSee('Reset your password');
 });
@@ -51,7 +51,7 @@ it('emails a link to the admin reset page', function () {
     Notification::assertSentTo($adminUser, ResetAdminPassword::class, function (ResetAdminPassword $notification) use ($adminUser): bool {
         $mail = $notification->toMail($adminUser);
 
-        return str_starts_with((string) $mail->actionUrl, url('/admin-app/reset-password/'.$notification->token))
+        return str_starts_with((string) $mail->actionUrl, url('/admin/reset-password/'.$notification->token))
             && str_contains((string) $mail->actionUrl, 'email=admin%40example.test')
             && $mail->subject === __('admin::mail.reset_subject');
     });

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.36.0
+
+### Upgrading
+
+- The admin's default address is now `/admin` instead of `/admin-app`. Apps that set `ADMIN_PATH`, or publish `config/admin.php` with a `path` of their own, are not affected. To keep the old address, set `ADMIN_PATH=admin-app` in `.env`. Otherwise, update bookmarks and links, and check that the app has no route of its own under `/admin`.
+
 ## 0.35.0
 
 ### Added

@@ -14,7 +14,7 @@ use function Pest\Laravel\post;
 use function Pest\Laravel\withSession;
 
 it('serves the login page under the admin prefix', function () {
-    expect(route('admin.login', absolute: false))->toBe('/admin-app/login');
+    expect(route('admin.login', absolute: false))->toBe('/admin/login');
 
     get(route('admin.login'))->assertOk()->assertSee('Log in to');
 });
@@ -89,7 +89,7 @@ it('logs in with the admin guard only', function () {
 
 it('returns to the admin page the guest first requested', function () {
     createAdminUser();
-    $requestedUrl = url('/admin-app/resources/posts');
+    $requestedUrl = url('/admin/resources/posts');
 
     withSession(['url.intended' => $requestedUrl])
         ->post(route('admin.login.store'), ['email' => 'admin@example.test', 'password' => 'correct-password'])

@@ -35,9 +35,9 @@ it('lists only English by default', function () {
 });
 
 it('remembers a chosen locale and returns to the same page', function () {
-    from('/admin-app/login')
+    from('/admin/login')
         ->post(route('admin.locale.update'), ['locale' => 'fr'])
-        ->assertRedirect('/admin-app/login')
+        ->assertRedirect('/admin/login')
         ->assertSessionHas(SetAdminLocale::SESSION_KEY, 'fr');
 });
 
