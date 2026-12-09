@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\File;
+use Sevak88\Admin\Console\AiCommand;
 use Sevak88\Admin\Models\AdminUser;
 
 use function Pest\Laravel\artisan;
@@ -22,7 +23,7 @@ afterEach(function () {
 });
 
 it('publishes the config and assets', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
 
     expect(config_path('admin.php'))->toBeFile()
         ->and(public_path('vendor/admin/admin.js'))->toBeFile()
@@ -30,37 +31,37 @@ it('publishes the config and assets', function () {
 });
 
 it('publishes the migrations with their original names', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
 
     expect(database_path('migrations/2026_11_02_000000_create_admin_users_table.php'))->toBeFile()
         ->and(database_path('migrations/2026_11_02_000001_add_email_verified_at_to_admin_users_table.php'))->toBeFile();
 });
 
 it('keeps customised migrations and adds no duplicates when run again', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
 
     $migrationPath = database_path('migrations/2026_11_02_000000_create_admin_users_table.php');
     File::append($migrationPath, '// customised');
 
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
 
     expect(File::get($migrationPath))->toContain('// customised')
         ->and(File::glob(database_path('migrations/*admin_users*')))->toHaveCount(3);
 });
 
 it('restores a migration added by a package update when run again', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
 
     $newerMigration = database_path('migrations/2026_11_02_000001_add_email_verified_at_to_admin_users_table.php');
     File::delete($newerMigration);
 
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
 
     expect($newerMigration)->toBeFile();
 });
 
 it('publishes the language files and keeps translated text when run again', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
 
     $languageFile = lang_path('vendor/admin/en/ui.php');
 
@@ -68,13 +69,13 @@ it('publishes the language files and keeps translated text when run again', func
 
     File::append($languageFile, '// translated');
 
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
 
     expect(File::get($languageFile))->toContain('// translated');
 });
 
 it('creates and registers the service provider', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
 
     expect(File::get(app_path('Providers/AdminServiceProvider.php')))
         ->toContain('namespace App\Providers;')
@@ -84,12 +85,12 @@ it('creates and registers the service provider', function () {
 });
 
 it('keeps existing files and registers the provider once when run again', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
 
     File::put(config_path('admin.php'), '<?php return ["path" => "custom"];');
     File::put(app_path('Providers/AdminServiceProvider.php'), '<?php // customised');
 
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
 
     expect(File::get(config_path('admin.php')))->toContain('custom')
         ->and(File::get(app_path('Providers/AdminServiceProvider.php')))->toContain('customised')
@@ -97,23 +98,23 @@ it('keeps existing files and registers the provider once when run again', functi
 });
 
 it('overwrites published files with the force option', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
 
     File::put(config_path('admin.php'), '<?php return ["path" => "custom"];');
     File::put(app_path('Providers/AdminServiceProvider.php'), '<?php // customised');
 
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true, '--force' => true]);
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true, '--force' => true]);
 
     expect(File::get(config_path('admin.php')))->not->toContain('custom')
         ->and(File::get(app_path('Providers/AdminServiceProvider.php')))->not->toContain('customised');
 });
 
 it('refreshes stale assets when run again', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
 
     File::put(public_path('vendor/admin/admin.js'), 'stale');
 
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true]);
 
     expect(File::get(public_path('vendor/admin/admin.js')))->not->toBe('stale');
 });
@@ -126,8 +127,8 @@ it('adds asset publishing to the composer post-update scripts once', function ()
         'scripts' => ['post-update-cmd' => ['@php artisan vendor:publish --tag=laravel-assets --ansi --force']],
     ]));
 
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
 
     $composerJson = File::get(base_path('composer.json'));
     $composer = json_decode($composerJson, true);
@@ -145,7 +146,7 @@ it('adds the post-update scripts when composer.json has none', function () {
     unset($composer['scripts']);
     File::put(base_path('composer.json'), json_encode($composer));
 
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true])->assertSuccessful();
 
     expect(json_decode(File::get(base_path('composer.json')), true)['scripts']['post-update-cmd'])
         ->toBe(['@php artisan vendor:publish --tag=admin-assets --ansi --force']);
@@ -155,7 +156,7 @@ it('leaves an unreadable composer.json alone and explains what to add', function
     app()->getNamespace();
     File::put(base_path('composer.json'), '{ not json');
 
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true])
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true])
         ->expectsOutputToContain('Could not read composer.json')
         ->assertSuccessful();
 
@@ -163,19 +164,19 @@ it('leaves an unreadable composer.json alone and explains what to add', function
 });
 
 it('runs migrations after confirmation', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true])
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true])
         ->expectsConfirmation('Run the database migrations now?', 'yes')
         ->assertSuccessful();
 });
 
 it('skips migrations when declined', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true])
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true])
         ->expectsConfirmation('Run the database migrations now?', 'no')
         ->assertSuccessful();
 });
 
 it('offers to create the first admin user', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-migrations' => true])
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-migrations' => true])
         ->expectsConfirmation('Create the first admin user now?', 'yes')
         ->expectsQuestion('Name', 'Sam')
         ->expectsQuestion('Email', 'sam@example.test')
@@ -188,7 +189,7 @@ it('offers to create the first admin user', function () {
 it('does not offer another user when one exists', function () {
     createAdminUser();
 
-    artisan('admin:install', ['--without-roles' => true, '--without-migrations' => true])
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-migrations' => true])
         ->doesntExpectOutputToContain('Create a login with')
         ->assertSuccessful();
 
@@ -196,7 +197,7 @@ it('does not offer another user when one exists', function () {
 });
 
 it('explains how to create a login when declined', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-migrations' => true])
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-migrations' => true])
         ->expectsConfirmation('Create the first admin user now?', 'no')
         ->expectsOutputToContain('php artisan admin:make-user')
         ->assertSuccessful();
@@ -205,13 +206,13 @@ it('explains how to create a login when declined', function () {
 });
 
 it('shows where the admin is installed', function () {
-    artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true])
+    artisan('admin:install', ['--without-ai' => true, '--without-roles' => true, '--without-user' => true, '--without-migrations' => true])
         ->expectsOutputToContain('The admin is installed at')
         ->assertSuccessful();
 });
 
 it('offers roles on a new install, so the first account becomes a super admin', function () {
-    artisan('admin:install', ['--without-migrations' => true])
+    artisan('admin:install', ['--without-ai' => true, '--without-migrations' => true])
         ->expectsConfirmation('Use roles and permissions, so each admin only gets the access you choose?', 'yes')
         ->expectsConfirmation('Create the first admin user now?', 'yes')
         ->expectsQuestion('Name', 'Sam')
@@ -226,9 +227,53 @@ it('offers roles on a new install, so the first account becomes a super admin', 
 it('does not offer roles once an admin exists', function () {
     createAdminUser();
 
-    artisan('admin:install', ['--without-migrations' => true])
+    artisan('admin:install', ['--without-ai' => true, '--without-migrations' => true])
         ->doesntExpectOutputToContain('Use roles and permissions')
         ->assertSuccessful();
 
     expect(config('admin.roles.enabled'))->toBeFalse();
+});
+
+describe('AI agent files', function () {
+    beforeEach(fn () => removeAgentFiles());
+    afterEach(fn () => removeAgentFiles());
+
+    it('offers them, and writes them for the agents chosen', function () {
+        artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true])
+            ->expectsConfirmation('Add guidelines for AI coding agents, such as Claude Code, Codex or Cursor?', 'yes')
+            ->expectsChoice('Which AI agents does this project use?', ['claude'], array_map(fn (array $agent): string => $agent['label'], AiCommand::AGENTS))
+            ->assertSuccessful();
+
+        expect(base_path('CLAUDE.md'))->toBeFile()
+            ->and(base_path('.claude/skills/sevak88-admin/SKILL.md'))->toBeFile();
+    });
+
+    it('writes nothing when declined', function () {
+        artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true])
+            ->expectsConfirmation('Add guidelines for AI coding agents, such as Claude Code, Codex or Cursor?', 'no')
+            ->expectsOutputToContain('php artisan admin:ai')
+            ->assertSuccessful();
+
+        expect(base_path('AGENTS.md'))->not->toBeFile()
+            ->and(base_path('CLAUDE.md'))->not->toBeFile();
+    });
+
+    it('refreshes the files of agents set up before, without asking', function () {
+        artisan('admin:ai', ['--agent' => ['cursor', 'gemini']])->assertSuccessful();
+        File::put(base_path('.cursor/skills/sevak88-admin/SKILL.md'), 'old');
+
+        artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true, '--no-interaction' => true])
+            ->assertSuccessful();
+
+        expect(File::get(base_path('.cursor/skills/sevak88-admin/SKILL.md')))->toBe(File::get(AiCommand::sourcePath('skills/sevak88-admin/SKILL.md')))
+            ->and(base_path('.agents'))->not->toBeDirectory()
+            ->and(base_path('.claude'))->not->toBeDirectory();
+    });
+
+    it('neither asks nor writes without interaction on a project not set up', function () {
+        artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true, '--no-interaction' => true])
+            ->assertSuccessful();
+
+        expect(base_path('AGENTS.md'))->not->toBeFile();
+    });
 });

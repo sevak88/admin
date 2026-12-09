@@ -18,7 +18,8 @@ class InstallCommand extends Command
                             {--force : Overwrite the published config and the admin service provider}
                             {--without-migrations : Do not run migrations}
                             {--without-user : Do not offer to create the first admin user}
-                            {--without-roles : Do not offer to turn on roles and permissions}';
+                            {--without-roles : Do not offer to turn on roles and permissions}
+                            {--without-ai : Do not offer or refresh the guidelines for AI coding agents}';
 
     /** @var string */
     protected $description = 'Install the admin into this application';
@@ -42,6 +43,10 @@ class InstallCommand extends Command
 
         if (! $this->option('without-user')) {
             $this->createFirstUser();
+        }
+
+        if (! $this->option('without-ai')) {
+            $this->setUpAiAgents($files);
         }
 
         $this->showNextSteps();
@@ -218,12 +223,41 @@ class InstallCommand extends Command
         $this->call('admin:make-user');
     }
 
+    /**
+     * Refreshes the AI agent files admin:ai wrote before, so they match this version, or offers them once.
+     *
+     * Laravel Boost installs the same files with boost:update, so nothing is offered next to it.
+     */
+    private function setUpAiAgents(Filesystem $files): void
+    {
+        if (class_exists('Laravel\Boost\BoostServiceProvider')) {
+            return;
+        }
+
+        $installed = AiCommand::installedAgents($files);
+
+        if ($installed !== []) {
+            $this->call('admin:ai', ['--agent' => $installed]);
+
+            return;
+        }
+
+        if (! $this->input->isInteractive() || ! $this->confirm('Add guidelines for AI coding agents, such as Claude Code, Codex or Cursor?', AiCommand::detectedAgents($files) !== [])) {
+            return;
+        }
+
+        $this->call('admin:ai');
+    }
+
     private function showNextSteps(): void
     {
         $this->components->info('The admin is installed at '.route('admin.app'));
         $this->components->bulletList([
             'Add a model to the admin with: php artisan admin:resource Post',
             'Register plugins in app/Providers/AdminServiceProvider.php',
+            class_exists('Laravel\Boost\BoostServiceProvider')
+                ? 'Give AI agents the admin\'s guidelines and skill with: php artisan boost:update'
+                : 'Give AI agents the admin\'s guidelines and skill with: php artisan admin:ai',
         ]);
     }
 }

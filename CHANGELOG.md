@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.37.0
+
+### Added
+
+- Guidelines and a skill for AI coding agents, in `resources/boost`. Projects using Laravel Boost get them with `php artisan boost:update`.
+- `php artisan admin:ai` writes them for other agents: a marked section in `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`, and the `sevak88-admin` skill in the agent's skills folder, for Claude Code, Codex, Copilot, Cursor, Gemini CLI, Junie, Kiro and other `AGENTS.md` agents. Running it again replaces only that section and that folder.
+- `admin:install` offers it on projects without Boost, and refreshes the files on later runs. `--without-ai` skips both.
+- `php artisan admin:inspect` describes the registered resources, or one in full, with their fields, rules, columns, filters, actions, features and policy, and the dashboard and config. `--json` prints every detail.
+- `php artisan admin:doctor` checks the admin's set-up and explains each problem: unpublished or outdated assets, pending migrations, no admin or a gate that refuses them, roles with no super admin, missing policies and policy methods, resources that fail to build, sorted or searched columns the table lacks, missing relationships, outdated published copies, an outdated custom build and outdated AI agent files. It exits with an error code on errors, or on warnings too with `--strict`, so it can run in CI.
+
 ## 0.36.0
 
 ### Upgrading

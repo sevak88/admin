@@ -7,6 +7,9 @@ use Illuminate\Routing\Route as RouteDefinition;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Sevak88\Admin\Console\AiCommand;
+use Sevak88\Admin\Console\DoctorCommand;
+use Sevak88\Admin\Console\InspectCommand;
 use Sevak88\Admin\Console\InstallCommand;
 use Sevak88\Admin\Console\MakeFieldCommand;
 use Sevak88\Admin\Console\MakeResourceCommand;
@@ -106,7 +109,7 @@ class AdminServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
         if ($this->app->runningInConsole()) {
-            $this->commands([InstallCommand::class, MakeFieldCommand::class, MakeResourceCommand::class, MakeUserCommand::class, PublishCommand::class, ResetTwoFactorCommand::class, RolesCommand::class]);
+            $this->commands([AiCommand::class, DoctorCommand::class, InspectCommand::class, InstallCommand::class, MakeFieldCommand::class, MakeResourceCommand::class, MakeUserCommand::class, PublishCommand::class, ResetTwoFactorCommand::class, RolesCommand::class]);
 
             $this->publishes([
                 __DIR__.'/../config/admin.php' => config_path('admin.php'),

@@ -210,6 +210,23 @@ A language selector appears when more than one locale is listed. It only changes
 
 These are the admin's interface languages. The languages your records are written in are a separate setting, `content_locales`. See Fields above.
 
+## AI coding agents
+
+The package ships guidelines and a skill that teach AI coding agents how to build with it. With [Laravel Boost](https://github.com/laravel/boost), they are added by `php artisan boost:update`. For other setups, run:
+
+```bash
+php artisan admin:ai
+```
+
+It asks which agents the project uses, such as Claude Code, Codex, Copilot or Cursor, then adds a section to `AGENTS.md` or `CLAUDE.md` and copies the `sevak88-admin` skill into the agent's skills folder. Run it again after updating the package. It only replaces what it wrote. See [AI coding agents](https://admin.webtop.us/docs/ai-agents.html).
+
+Two commands let agents, and you, check the admin as the app really has it:
+
+```bash
+php artisan admin:inspect posts   # one resource's fields, rules, filters and actions; --json for everything
+php artisan admin:doctor          # finds set-up problems and explains each one; exits 1 on errors
+```
+
 ## Updating
 
 ```bash
@@ -217,7 +234,7 @@ composer update sevak88/admin
 php artisan admin:install
 ```
 
-The install command is safe to run again. It refreshes the compiled assets, adds new migrations and keeps your edited files.
+The install command is safe to run again. It refreshes the compiled assets and the AI agent files, adds new migrations and keeps your edited files.
 
 ## Documentation
 

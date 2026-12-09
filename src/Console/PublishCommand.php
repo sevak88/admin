@@ -193,6 +193,21 @@ class PublishCommand extends Command
     }
 
     /**
+     * The published items whose package version changed since they were published, for admin:doctor.
+     *
+     * @return list<string>
+     */
+    public function outdatedItems(Filesystem $files): array
+    {
+        $manifest = $this->manifest($files);
+
+        return array_keys(array_filter(
+            $this->items($files),
+            fn (array $details): bool => $this->status($files, $details, $manifest) === 'outdated',
+        ));
+    }
+
+    /**
      * Whether an item is published, and how its copy compares with the package.
      *
      * @param  array{type: string, source: string, target: string, description: string}  $details

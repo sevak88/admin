@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Gate;
 use Sevak88\Admin\Facades\Admin;
 use Sevak88\Admin\Models\AdminRole;
@@ -74,4 +75,18 @@ function giveRole(AdminUser $adminUser, array $permissions = [], bool $isSuper =
     $adminUser->unsetRelation('adminRoles');
 
     return $role;
+}
+
+/**
+ * Remove everything the command can write, because the Testbench skeleton is shared.
+ */
+function removeAgentFiles(): void
+{
+    foreach (['AGENTS.md', 'CLAUDE.md', 'GEMINI.md'] as $file) {
+        File::delete(base_path($file));
+    }
+
+    foreach (['.agents', '.claude', '.github', '.cursor', '.gemini', '.junie', '.kiro', '.codex'] as $folder) {
+        File::deleteDirectory(base_path($folder));
+    }
 }
