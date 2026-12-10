@@ -1,5 +1,7 @@
 # Resources
 
+Full guides: [Generate a resource](https://admin.webtop.us/docs/crud/generate.html), [Shape the resource](https://admin.webtop.us/docs/crud/refine.html), [Lists, pages and forms](https://admin.webtop.us/docs/crud/screens.html), [Who can do what](https://admin.webtop.us/docs/crud/access.html).
+
 A resource is a class in `app/Admin` that extends `Sevak88\Admin\Resource` and describes one model. Classes there are registered automatically. Subfolders are not scanned, and abstract classes are skipped. Register others in a service provider's `boot()`:
 
 ```php

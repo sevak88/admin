@@ -1,5 +1,7 @@
 # Dashboard
 
+Full guides: [The dashboard](https://admin.webtop.us/docs/dashboard/), [Metrics and progress](https://admin.webtop.us/docs/dashboard/metrics.html), [Charts](https://admin.webtop.us/docs/dashboard/charts.html), [Record lists and tables](https://admin.webtop.us/docs/dashboard/lists.html), [Notes and shortcuts](https://admin.webtop.us/docs/dashboard/notes-and-shortcuts.html), [Your own widgets](https://admin.webtop.us/docs/extend/widgets-and-filters.html).
+
 Admins land on the dashboard after logging in. List its widgets in `app/Admin/Dashboard.php`, which is found automatically:
 
 ```php
@@ -41,7 +43,7 @@ Widgets over a resource read through its `query()`, so scoping applies, and show
 | `width('1/4')` | `1/4`, `1/3`, `1/2`, `2/3`, `3/4` or `full` |
 | `help('text')`, `icon('name')` | Text at the bottom, a Lucide icon |
 | `canSee(fn (AdminUser $user): bool)` | Only some admins see it |
-| `permission('reports.view')` | With roles on, needs this permission instead of `viewAny` on the resource |
+| `permission('reports.view')` | With roles on, needs this permission instead of `viewAny` on the resource. The widget still reads through the resource's `query()`, but skips the policy's `viewAny`, so a limit written only in that policy must also be in `query()` |
 | `cacheFor(300)` | Caches the data per admin, in seconds |
 | `refreshEvery(60)` | Reloads while the tab is visible, at least 10 seconds |
 
@@ -49,16 +51,18 @@ Widgets over a resource read through its `query()`, so scoping applies, and show
 
 | Widget | Shows | Main methods |
 | --- | --- | --- |
-| `Metric` | One number with the change from the previous period | `count($resource)`, `sum($resource, 'column')`, `average()`, `min()`, `max()`, `value(fn (Period $period, DateRange $range))`, `ranges(...)`, `currency()`, `percent()`, `decimals()`, `lowerIsBetter()`, `color()`, `link($resource or '/url')`, `dateColumn('paid_at')` |
-| `Trend` | A line, area or bar chart over time | As `Metric`, plus `line()`, `area()`, `bars()`, `unit(TrendUnit::Week)`, `withoutTotal()`. `value()` callbacks get `(Period, TrendUnit, DateRange)` and return totals keyed by step |
+| `Metric` | One number with the change from the previous period | `count($resource)`, `sum($resource, 'column')`, `average()`, `min()`, `max()`, `value(fn (Period $period, DateRange $range))`, `ranges(...)`, `defaultRange()`, `withoutComparison()`, `currency()`, `percent()`, `decimals()`, `lowerIsBetter()`, `color()`, `link($resource or '/url')`, `dateColumn('paid_at')` |
+| `Trend` | A line, area or bar chart over time | As `Metric`, except `link()` and `withoutComparison()`, plus `line()`, `area()`, `bars()`, `unit(TrendUnit::Week)`, `withoutTotal()`. `value()` callbacks get `(Period, TrendUnit, DateRange)` and return totals keyed by step |
 | `Breakdown` | A donut or bar chart by group | An aggregate plus `groupBy('column')`, `labels([...] or fn (array $keys): array)`, `enum()`, `colors([...])`, `limit(5)`, `donut()`, `bars()` |
-| `RecordList` | The latest records of a resource | `resource()`, `limit()` up to 25, `where(fn (Builder $q))`, `orderBy('column')`, `columns(['attribute', ...])`, `withoutListLink()` |
+| `RecordList` | The latest records of a resource | `resource()`, `limit()` up to 25, `where(fn (Builder $q))`, `latest('paid_at')`, `orderBy('column', 'asc')`, `columns(['attribute', ...])`, `withoutListLink()` |
 | `Progress` | A value against a target | An aggregate or `value()`, plus `target(50000 or fn)` |
 | `Table` | Rows from your own code | `columns(['key' => 'Heading'])`, `rows(fn (Period $period, DateRange $range): iterable)`, `numeric('col', ...)`, up to 100 rows |
 | `Note` | Sanitized HTML | `content('<p>...</p>' or fn (?AdminUser $user): string)`, `color()` |
 | `Actions` | Shortcut buttons | `create($resource)`, `list($resource)`, `link('Label', '/url', 'icon')` |
 
-- `DateRange` cases: `Today`, `Last7Days`, `Last30Days`, `Last90Days`, `Last365Days`, `MonthToDate`, `QuarterToDate`, `YearToDate`, `AllTime`. The first in `ranges()` is the default.
+- `DateRange` cases: `Today`, `Last7Days`, `Last30Days`, `Last90Days`, `Last365Days`, `MonthToDate`, `QuarterToDate`, `YearToDate`, `AllTime`. The first in `ranges()` is the default, unless `defaultRange(DateRange::Last7Days)` names another of them. `Metric`, `Trend`, `Breakdown`, `Progress` and `Table` take ranges.
+- Without ranges a metric shows all time. With them it compares each range with the previous period, unless `withoutComparison()`.
+- `RecordList` shows the newest records by primary key unless `latest()` or `orderBy()` says otherwise.
 - Aggregates filter by `created_at` unless `dateColumn()` says otherwise.
 - `Trend` groups by date in SQLite, MySQL, MariaDB and PostgreSQL. On other databases, use `value()`.
 - Colours: `gray`, `blue`, `green`, `red`, `amber`, `purple`.

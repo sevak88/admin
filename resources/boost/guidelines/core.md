@@ -81,8 +81,10 @@ Fields show on the list, the detail page and the form unless hidden with `hideFr
 | `admin:publish {item}` | Copy one view, language file, field, screen part or widget to customise. `--list` shows them all |
 | `admin:make-user` | Create an admin login. `--super` gives the super role |
 | `admin:roles` | Give every current admin the super role before turning roles on |
+| `admin:reset-two-factor {email}` | Turn off two-factor login for one admin who lost their codes |
 | `admin:inspect {resource?}` | Describe the resources, or one in full. `--json` for every detail |
 | `admin:doctor` | Find set-up problems and explain each one. Exits with an error code, so it suits CI. `--strict` fails on warnings too |
+| `admin:ai` | Write these guidelines and the skill for agents Laravel Boost does not set up. Not needed with Boost |
 
 ## Before writing more
 

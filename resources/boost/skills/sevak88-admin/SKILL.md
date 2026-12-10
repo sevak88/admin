@@ -1,6 +1,6 @@
 ---
 name: sevak88-admin
-description: Builds and changes admin screens made with the sevak88/admin Laravel package. Use when creating or editing resource classes in app/Admin, fields, relationships, form layout, conditional or dependent fields, list filters, custom or bulk actions, exports, duplicating, reordering, the audit log, soft deletes, dashboard widgets, admin roles and permissions, or when customising the admin's views, fields, screen parts, languages and branding.
+description: Builds and changes admin screens made with the sevak88/admin Laravel package. Use when creating or editing resource classes in app/Admin, fields, custom field types, relationships, form layout, conditional or dependent fields, list filters, custom or bulk actions, exports, duplicating, reordering, the audit log, soft deletes, dashboard widgets, admin roles and permissions, or when customising the admin's views, fields, screen parts, languages and branding.
 ---
 
 # Building with sevak88/admin
@@ -30,8 +30,9 @@ Before changing an existing resource, run `php artisan admin:inspect {resource}`
 | Buttons that run code, bulk actions, action forms, inline editing, exports, duplicating, reordering, history, recycle bin, global search | [references/actions.md](references/actions.md) |
 | List filters | [references/filters.md](references/filters.md) |
 | Dashboard widgets: metrics, charts, record lists, progress, tables, notes, shortcuts | [references/dashboard.md](references/dashboard.md) |
-| Admin logins, the `viewAdmin` gate, roles and permissions, admin users, two-factor login, log files | [references/access.md](references/access.md) |
-| Config, publishing views and components, custom field types, screen parts and slots, languages, branding | [references/customising.md](references/customising.md) |
+| Admin logins, the `viewAdmin` gate, roles and permissions, permission names, seeding roles in code, admin users, two-factor login, log files | [references/access.md](references/access.md) |
+| Config, commands, publishing views and components, custom field types and their Vue components, the `window.Admin` API, screen parts and slots, languages, branding | [references/customising.md](references/customising.md) |
+| What the package does not do, and the workaround for each | [references/limits.md](references/limits.md) |
 
 ## Rules that prevent most mistakes
 
@@ -39,7 +40,7 @@ Before changing an existing resource, run `php artisan admin:inspect {resource}`
 - **The attribute is the snake-cased label**, `Text::make('Meta Title')` reads `meta_title`. For relationships the attribute is the relationship method's name: `BelongsTo::make('Category')` calls `category()`.
 - **Scope in `query()`, not in fields.** Records outside a resource's `query()` are a 404 everywhere, and relationship fields, filters and widgets read related records through the related resource's `query()` too. Never replace that with an `exists` rule.
 - **Use the admin user.** Policies, gates and callbacks receive `AdminUser`, or the configured `admin.user_model`, never `App\Models\User`. On admin routes the admin guard is the default, so `request()->user()` is the admin. Outside them, such as in queued jobs, it is not, so pass the admin along. In a widget, read `$this->viewer`.
-- **Do not guess.** Each field type accepts only its own options, and icon names must be Lucide names. When a method is not in these references, check the class in `vendor/sevak88/admin/src` before using it.
+- **Do not guess.** Each field type accepts only its own options, and icon names must be Lucide names. When a method is not in these references, check the class in `vendor/sevak88/admin/src` before using it. Before promising a feature, check [references/limits.md](references/limits.md).
 - **Never edit `vendor/sevak88/admin` or `public/vendor/admin`.** Publish what you need to change, see [references/customising.md](references/customising.md).
 - **Interface text** goes in `lang/vendor/admin/{locale}`. Field and resource labels are your own text, so translate them with `__()` in the resource when the app is multilingual.
 

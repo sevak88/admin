@@ -1,5 +1,7 @@
 # Customising
 
+Full guides: [Configuration](https://admin.webtop.us/docs/reference/configuration.html), [Commands](https://admin.webtop.us/docs/reference/commands.html), [Publishing](https://admin.webtop.us/docs/extend/publishing.html), [Your own field types](https://admin.webtop.us/docs/extend/custom-fields.html), [Screen parts and slots](https://admin.webtop.us/docs/extend/parts-and-slots.html), [Languages](https://admin.webtop.us/docs/panel/languages.html), [Branding](https://admin.webtop.us/docs/panel/branding.html).
+
 Change behaviour in this order, and stop at the first that works: the resource class, `config/admin.php` or `.env`, a published view or language file, a slot, a published screen part or field. Never edit `vendor/sevak88/admin` or `public/vendor/admin`.
 
 ## Config
@@ -11,10 +13,14 @@ Change behaviour in this order, and stop at the first that works: the resource c
 | `path` | `ADMIN_PATH` | `admin` | URL prefix |
 | `domain` | `ADMIN_DOMAIN` | `null` | Serve from its own domain |
 | `middleware` | | `['web']` | Runs before the admin's own checks |
+| `guard` | | `admin` | The admin's auth guard, registered by the package. A guard of that name in `config/auth.php` is used as it stands |
+| `user_model` | | `AdminUser` | The model that logs in. Changing it needs your own gates, see [access.md](access.md#using-your-own-user-model) |
 | `locales` | | `['en' => 'English']` | Interface languages. A selector appears with more than one |
 | `content_locales` | | `['en' => 'English']` | Languages of translatable fields. The first is the main one |
 | `resources.path`, `resources.namespace` | | `app/Admin`, `App\Admin` | Where resources are found. `null` path turns discovery off |
 | `pagination.per_page` | | `25` | Default page size |
+| `pagination.per_page_options` | | `[10, 25, 50, 100]` | Page sizes offered, unless a resource's `perPageOptions()` says otherwise |
+| `uploads.temporary_directory` | | `admin-tmp` | Where uploads wait, on the field's own disk, until the form is saved. Uploads never saved stay there, and nothing removes them: schedule a job deleting files older than a day |
 | `rich_text.editor` | `ADMIN_RICH_TEXT_EDITOR` | `tiptap` | `tiptap`, `quill` or `suneditor` |
 | `export.max_rows` | | `10000` | Export limit |
 | `audit.keep_days` | | `null` | History retention, with `model:prune` |
@@ -35,6 +41,9 @@ Access settings are in [access.md](access.md).
 | `admin:make-user` | Create an admin. `--super` for the super role |
 | `admin:roles` | Give current admins the super role before turning roles on |
 | `admin:reset-two-factor {email}` | Turn off two-factor login for one admin |
+| `admin:inspect {resource?}` | Describe the resources, or one in full: fields, rules, columns, filters, actions, features and policy. `--json` for every detail |
+| `admin:doctor` | Check the set-up and explain each problem. Exits 1 on errors, `--strict` also on warnings, so it can run in CI |
+| `admin:ai` | Write the agent guidelines and this skill for agents Laravel Boost does not set up. `--agent=claude` and so on picks agents |
 
 No command overwrites your files without `--force`.
 
@@ -69,19 +78,61 @@ npx vite build --config resources/admin/vite.config.js
 
 This writes `app/Admin/Fields/StarRating.php` and `resources/admin/fields/StarRatingField.vue`. Use it as `StarRating::make('Score')`. Until the build runs, the field shows as a text input.
 
-The PHP class extends `Sevak88\Admin\Fields\Field`:
+### The PHP class
 
-| Method | Purpose |
-| --- | --- |
-| `component()` | Required. The registered component name, `star-rating` |
-| `typeRules()` | Rules every value must pass |
-| `meta()` | Settings the component reads as `field.meta` |
-| `resolve(Model)`, `fill(Model, $value)` | Read and write the value, when it is not one column as is |
-| `supportsTranslations()`, `supportsRepeating()`, `supportsInlineEditing()` | Return false when the field cannot work translatable, in a repeater, or in a list cell |
+It extends `Sevak88\Admin\Fields\Field`. Override only what the field needs, and keep each method's visibility and signature:
 
-The Vue component gets `field`, `mode` (`index`, `detail` or `form`), `modelValue`, and in form mode `inputId`, `describedBy` and `invalid`, which must go on the input. It emits `update:modelValue`. Import Vue as usual: the build maps it to the admin's copy. Use `window.Admin.inputClasses` so it matches the core inputs.
+| Method | Purpose | Default |
+| --- | --- | --- |
+| `public component(): string` | Required. The registered component name, `star-rating` | |
+| `public meta(): array` | Settings the component reads as `field.meta`. Pass text through `__()` here, because components cannot read your language files | `[]` |
+| `protected typeRules(): array` | Rules every value must pass, whatever the resource adds | `[]` |
+| `public resolve(Model $record): mixed` | The value sent to the browser | The attribute |
+| `public fill(Model $record, mixed $value): void` | Writes the value with `setAttribute()`. Override to transform it or write several attributes | The attribute |
+| `public writtenAttributes(): array` | Every attribute `fill()` writes, when it writes more than its own, so no other field may write them | The attribute |
+| `public resolveLabel(Model $record): string\|array\|null` | Text shown instead of the value, such as an option's label | `null` |
+| `public exportValue(Model $record): string\|int\|float\|bool\|null` | The cell an export writes | The `resolveLabel()` text, or the value, with lists as JSON |
+| `public isExportable(): bool` | Return false for secrets or fields with no value of their own | `true` |
+| `public auditValue(Model $record): mixed` | The value the history compares and stores | `resolve()` |
+| `public masksAuditValue(): bool` | Return true to record only that it changed, never the values | `false` |
+| `public isAuditable(): bool` | Return false when the field has no value of its own | `true` |
+| `public duplicateValue(Model $record): mixed` | The value a duplicate's create form starts with | `resolve()` |
+| `public isDuplicable(): bool` | Return false when the value belongs to one record, such as a stored file | `true` |
+| `public afterSave(Model $record): void` | Runs after a create or update is saved. `$record->getPrevious()` holds the old values | Nothing |
+| `public afterDelete(Model $record): void` | Runs after a record is deleted, such as to remove files | Nothing |
+| `protected supportsTranslations(): bool` | Return false when `resolve()` or `fill()` transforms values, so `translatable()` throws | `true` |
+| `protected supportsRepeating(): bool` | Return false when it needs a saved record or its own route, so repeaters, `pivotFields()` and action forms refuse it | `true` |
+| `public supportsInlineEditing(): bool` | Return false when its editor does not fit a list cell | `true` |
+| `public relationship(): ?string` | A relationship to eager load on lists | `null` |
 
-Changing a core field instead: `admin:publish fields/text`. `RichText`, `Repeater`, `HasMany`, `HasOne`, `Tags`, `KeyValue`, `Markdown`, `Icon`, `DateRange`, `Media`, `Hidden` and the pivot form of `BelongsToMany` cannot be published.
+- In `afterDelete()`, return early while `Sevak88\Admin\Support\Trash::isRestorable($record)` is true. The record was only soft deleted, and restoring it must bring its files and rows back.
+- `meta()` with `'hidden_input' => true` draws no label or input, and still sends the value.
+- A field that stores a list can read the column with the protected `storedList($value)`, which accepts an array cast, a collection cast or JSON text.
+- Conditions and `dependsOn()` work on your field with no code of its own. When `dependsOn()` runs, the form replaces the field's definition, `meta` included, so a component that caches anything built from `meta` should watch `field`.
+
+### The Vue component
+
+It handles all three modes. Props:
+
+| Prop | When | Meaning |
+| --- | --- | --- |
+| `field` | Always | The definition: `label`, `attribute`, `readonly` and your `meta` |
+| `mode` | Always | `index`, `detail` or `form` |
+| `modelValue` | Always | The current value |
+| `displayValue` | Optional | Text from `resolveLabel()`, or a map of key to text for fields holding several keys |
+| `inputId` | Form | Must be the input's `id`, so the label works |
+| `describedBy` | Form | Must be the input's `aria-describedby` |
+| `invalid` | Form | True when the field has an error |
+| `formValues` | Form, optional | Every value on the form. Read it, never change it |
+| `locale` | Form, optional | The content language being edited, for a translatable field |
+| `errors` | Form, optional | Errors below the field's own input, keyed by the rest of the path, such as `0.question` |
+| `recordId` | Form, optional | The route key of the record being edited, or `null` when creating. Pass it to `uploadFile()` and `generateSlug()` |
+
+Emit `update:modelValue` with the new value, and only the field's own value. Disable the input while `field.readonly` is true: the server ignores read-only values anyway. Import Vue as usual: the build maps it to the admin's copy. Use `window.Admin.inputClasses` so it matches the core inputs.
+
+### Changing a core field
+
+`admin:publish fields/text` copies a core field to edit. `RichText`, `Repeater`, `HasMany`, `HasOne`, `Tags`, `KeyValue`, `Markdown`, `Icon`, `DateRange`, `Media`, `Hidden` and the pivot form of `BelongsToMany` cannot be published.
 
 ## Screen parts and slots
 
@@ -104,7 +155,44 @@ window.Admin.slot('sidebar.after-nav', ReportsLink);
 | `detail.actions`, `detail.after-fields` | Record page | `resource`, `record` |
 | `form.header`, `form.footer` | Create and edit forms | `resource`, `recordId` |
 
-`window.Admin` also offers `Vue`, `t()`, `icon()`, `AppButton`, `AppSelect`, `AppCheckbox`, `AppDatePicker`, `AppChart`, `AppFieldValue`, `useRoute()`, `RouterLink`, `field()`, `filter()`, `widget()`, `part()`, `editor()` and `formatNumber()`. Anything else in the admin's JavaScript is internal.
+## The `window.Admin` API
+
+Everything a field, part, widget, filter or slot component may use is on `window.Admin`. Its names are never renamed or removed. `AdminConfig`, the admin's API module and every other component are internal, so never import from the package's JavaScript.
+
+| Member | Purpose |
+| --- | --- |
+| `Vue` | The admin's copy of Vue. Plugins must use it, because two copies break reactivity |
+| `t(key, replacements)` | Text from the admin's `ui.php`. Your own text comes through `meta()` |
+| `icon(name)` | The component for any Lucide icon name |
+| `inputClasses` | The core inputs' classes, so yours match |
+| `formatNumber(value, options)` | A number in the admin's language, with `format` (`number`, `currency` or `percent`), `currency`, `decimals`, `prefix` and `suffix` |
+| `useRoute()`, `RouterLink` | The current admin route, such as `params.resource`, and links to admin pages |
+| `field(name, component)` | Registers a field component. A core name replaces that field |
+| `filter(name, component)` | Registers a list filter control. A core name, such as `select`, replaces it |
+| `widget(name, component)` | Registers a dashboard widget component. A core name, such as `metric`, replaces it |
+| `editor(name, editor)` | Registers a rich text editor that `RichText::editor(name)` can choose |
+| `part(name, component)` | Replaces a screen part |
+| `slot(name, component)`, `AppSlot` | Adds a component to a slot point, and renders one: `<AppSlot name="sidebar.after-nav" />` |
+| `fieldOptionPage(uriKey, attribute, search, page, params?)` | One page of a relationship field's options, as `{ options, hasMore }`. `params` takes `type` for `MorphTo`, or `depends` for a field with `dependsOn()` |
+| `relationOptionPage(field, uriKey, search, page, params?)` | As `fieldOptionPage()`, but follows `field.meta.options_path` when an action's form sets it. A relationship field must use this one, or it fails in action forms |
+| `fieldOptions(uriKey, attribute, search)` | The first page of options |
+| `filterOptionPage(uriKey, filter, search, page)` | One page of a relationship filter's options, as `{ options, hasMore }` |
+| `uploadFile(uriKey, attribute, file, recordId)` | Uploads a file for a file field, giving `{ token, name, size }`. Rejects with `errors.file` holding validation messages |
+| `generateSlug(uriKey, attribute, text, recordId)` | A slug for a `Slug` field, free of other records when the field is unique |
+| `AppButton` | The admin's button: `to`, `variant` (`primary`, `secondary` or `danger`), `type`, `disabled`, `borderless` |
+| `AppSelect` | The admin's dropdown: `modelValue`, `options` as `{ value, label }`, `multiple`, `remote`, `loading`, `hasMore`, `clearable`, `inputId`, `describedBy`, `invalid` |
+| `AppCheckbox` | The admin's checkbox: `modelValue`, `indeterminate`, `disabled` |
+| `AppDatePicker` | The date picker: `modelValue` as `Y-m-d`, or `Y-m-dTH:i` with `withTime`, and `inputId`, `describedBy`, `invalid`. Emits `null` when cleared |
+| `AppPasswordInput` | The password input with show and generate buttons. `generatorLength` shows the generator |
+| `AppFileManager` | The file library dialog for a `FileManager` field: `open`, `uriKey`, `attribute`. Emits `pick` with `{ path, name, url }`, and `close` |
+| `AppPopoverLayer` | Where a dropdown panel opens, so it stays on screen on phones |
+| `AppActions` | A resource's action buttons: `:actions="record.actions" :uri-key :record-id`, and `layout="menu"`. Emits `done` |
+| `AppFieldValue` | A field's value drawn as the list draws it: `:field :value` |
+| `AppChart` | A Chart.js chart, loaded on first use |
+| `AppWidgetGrid` | Lays out dashboard widgets and loads their data |
+| `AppExport` | The list's Export button, as the `index-header` part uses it |
+| `AppGlobalSearch` | The topbar's search box and Ctrl+K dialog, as the `topbar` part uses it |
+| `LocaleSwitcher` | The interface language dropdown |
 
 ## Plugins in their own package
 

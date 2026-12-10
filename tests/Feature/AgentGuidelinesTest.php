@@ -86,6 +86,43 @@ it('links only to pages and headings that exist', function () {
     }
 });
 
+it('describes every config key', function () {
+    $skill = implode("\n", array_filter(agentFiles(), fn (string $path): bool => str_starts_with($path, 'skills/'), ARRAY_FILTER_USE_KEY));
+
+    $keys = [];
+    $collect = function (array $settings, string $prefix) use (&$collect, &$keys): void {
+        foreach ($settings as $key => $value) {
+            $path = $prefix.$key;
+
+            if (is_array($value) && $value !== [] && ! array_is_list($value) && ! in_array($path, ['locales', 'content_locales'], true)) {
+                $collect($value, "{$path}.");
+            } else {
+                $keys[] = $path;
+            }
+        }
+    };
+    $collect(require dirname(__DIR__, 2).'/config/admin.php', '');
+
+    expect($keys)->not->toBeEmpty();
+
+    foreach ($keys as $key) {
+        expect(str_contains($skill, "`{$key}`"))->toBeTrue("The skill does not describe the config key {$key}");
+    }
+});
+
+it('lists every window.Admin member', function () {
+    $customising = agentFiles()['skills/'.AiCommand::SKILL.'/references/customising.md'];
+
+    preg_match('/^window\.Admin = \{\n(.*?)^\};/ms', File::get(dirname(__DIR__, 2).'/resources/js/app.ts'), $block);
+    preg_match_all('/^\s+(\w+)\s*[,:]/m', $block[1] ?? '', $members);
+
+    expect($members[1])->not->toBeEmpty();
+
+    foreach ($members[1] as $member) {
+        expect(preg_match('/`'.$member.'(`|\()/', $customising))->toBe(1, "customising.md does not list window.Admin.{$member}");
+    }
+});
+
 it('covers every field, filter and widget class', function () {
     $skill = implode("\n", array_filter(agentFiles(), fn (string $path): bool => str_starts_with($path, 'skills/'), ARRAY_FILTER_USE_KEY));
 

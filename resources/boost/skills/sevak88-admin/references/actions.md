@@ -1,5 +1,7 @@
 # Actions and record features
 
+Full guides: [Actions](https://admin.webtop.us/docs/records/actions.html), [Bulk actions](https://admin.webtop.us/docs/records/bulk-actions.html), [Exports](https://admin.webtop.us/docs/records/exports.html), [Duplicating](https://admin.webtop.us/docs/records/duplicating.html), [Reordering](https://admin.webtop.us/docs/records/reordering.html), [History](https://admin.webtop.us/docs/records/history.html), [Soft deletes](https://admin.webtop.us/docs/crud/soft-deletes.html).
+
 Each feature here is off until the resource turns it on. Every one repeats the resource's access checks on the server.
 
 ## Custom actions
@@ -117,7 +119,7 @@ Select::make('Status')->options([...])->inlineEditable(),
 
 - Only on list columns. With `columns()`, mark the column there; the matching field in `fields()` must exist, be writable and support inline editing.
 - Runs that one field's rules and needs `update`. Rules comparing fields, such as `after:start_date`, only see the edited value, so leave those fields out.
-- Not for `RichText`, `Markdown`, `Code`, `Repeater`, uploads, `Password`, `Secret`, `Hidden`, `KeyValue`, `Computed`, `BelongsToMany`, `HasMany` or `HasOne`. It throws for them.
+- Not for `RichText`, `Markdown`, `Code`, `Repeater`, uploads, `FileManager`, `Password`, `Secret`, `Hidden`, `KeyValue`, `Computed`, `BelongsToMany`, or the `HasMany` and `HasOne` families. It throws for them.
 - A field that a condition or `dependsOn()` reads cannot be inline editable.
 
 ## Exports

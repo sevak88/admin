@@ -1,5 +1,7 @@
 # Fields
 
+Full guides: [How fields work](https://admin.webtop.us/docs/fields/), [Text](https://admin.webtop.us/docs/fields/text.html), [Numbers and prices](https://admin.webtop.us/docs/fields/numbers.html), [Choices](https://admin.webtop.us/docs/fields/choices.html), [Dates and times](https://admin.webtop.us/docs/fields/dates.html), [Files and images](https://admin.webtop.us/docs/fields/files.html), [File library and media](https://admin.webtop.us/docs/fields/file-library.html), [Rich text, Markdown and code](https://admin.webtop.us/docs/fields/rich-text.html), [Repeater](https://admin.webtop.us/docs/fields/repeater.html).
+
 Every field is created with `Type::make('Label', 'attribute')`. The attribute defaults to the label in snake case. All field classes are in `Sevak88\Admin\Fields`.
 
 ## Methods every field has
@@ -128,7 +130,7 @@ Repeater::make('FAQ', 'faq')
 ```
 
 - The column must be JSON, or text holding JSON. An `array` cast is recommended.
-- Sub-fields cannot be relationships, uploads, `Slug`, `Password`, `Secret`, `KeyValue`, `Computed` or another `Repeater`, and cannot have conditions, `dependsOn()`, `translatable()` or `readonly()`. The whole repeater can be `translatable()`.
+- Sub-fields cannot be relationships, `MorphTo` included, uploads, `FileManager`, `DateRange`, `Slug`, `Password`, `Secret`, `KeyValue`, `Computed` or another `Repeater`, and cannot have conditions, `dependsOn()`, `translatable()` or `readonly()`. The whole repeater can be `translatable()`.
 
 ## Other notes
 
@@ -137,7 +139,7 @@ Repeater::make('FAQ', 'faq')
 - `Computed` is never on a form and never written, sorted or searched. Eager load what its closure reads with `with()`, or in `query()`.
 - `DateRange` writes two columns, so no other field may write the second one.
 - `DateTime` and `Time` do no timezone conversion.
-- Translatable fields cannot be `BelongsTo`, `Boolean`, `Select`, dates, `Email`, `Phone`, `Tags`, `KeyValue`, `Markdown`, `Icon`, `Slider`, `Rating` or `Month`, and `translatable()` throws for them.
+- Only `Text`, `Textarea`, `RichText`, `Code` without `json()`, `Slug`, `Url`, `Number`, `Color` and `Repeater` can be translatable. `translatable()` throws for every other type, including `Select` and the lists built on it (`Country`, `Locale`, `Timezone`, `Year`, `Icon`), `Markdown`, `Email`, `Phone`, `Price`, `Slider`, `Rating`, `Boolean`, dates, uploads, relationships, `Tags`, `KeyValue`, `Password`, `Secret`, `Hidden` and `Computed`.
 
 ## A field type of your own
 

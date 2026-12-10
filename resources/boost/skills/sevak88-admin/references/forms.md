@@ -1,5 +1,7 @@
 # Forms
 
+Full guides: [Form layout and list columns](https://admin.webtop.us/docs/fields/layout.html), [Fields that react](https://admin.webtop.us/docs/fields/conditional.html), [Translatable fields](https://admin.webtop.us/docs/fields/translatable.html).
+
 Layout, conditions and dependencies never change what is saved: validation and saving always read one flat list of the resource's fields.
 
 ## Tabs

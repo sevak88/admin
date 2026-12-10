@@ -1,5 +1,7 @@
 # Relationships
 
+Full guides: [Relationships](https://admin.webtop.us/docs/fields/relationships.html).
+
 For every relationship field, the attribute is the name of the relationship method on the model, and `resource()` names the related resource, which must be registered. Related records are always read through the related resource's `query()`, so its scoping limits what can be chosen and shown.
 
 | Field | Model method returns | Where it shows | Writes |

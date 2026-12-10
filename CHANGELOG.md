@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.37.1
+
+### Changed
+
+- The AI agent skill now covers custom field types in full: every PHP hook, such as `exportValue()`, `auditValue()` and `afterDelete()`, and every prop of the Vue component. It lists the whole public `window.Admin` API, including `relationOptionPage()`, `uploadFile()` and `generateSlug()`, which it used to call internal. It also describes every config key, adds a page of known limits, and links each topic to its page on the documentation site.
+- The skill's roles section lists every permission name and when it is offered, shows how to seed roles in code, and describes the rules against escalation and losing the last super admin.
+- `AppExport` and `AppGlobalSearch` are documented as part of `window.Admin`, which published `index-header` and `topbar` parts already relied on.
+
+### Fixed
+
+- The AI agent skill listed only some of the field types that refuse `translatable()`. It now names the nine that accept it. It also said `Trend` takes `link()`, which it does not, and left `DateRange` and `MorphTo` out of the fields a repeater refuses. It said a super role grants everything, without saying that policies still apply to super admins.
+
+- `admin:doctor` no longer suggests `admin:resource --force` for a model without a policy, which would overwrite the resource. It says which policy file and methods to add.
+
 ## 0.37.0
 
 ### Added

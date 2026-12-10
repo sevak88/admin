@@ -326,7 +326,7 @@ class Doctor
         if ($policy === null) {
             return Roles::isEnabled() ? [] : [Finding::error(
                 "{$model} has no policy, so every admin is refused this resource.",
-                'Run php artisan admin:resource '.class_basename($model).' --force to generate one, or register yours with Gate::policy(). Methods type-hint Sevak88\Admin\Models\AdminUser.',
+                'Add app/Policies/'.class_basename($model).'Policy.php with viewAny, view, create, update and delete methods that type-hint Sevak88\Admin\Models\AdminUser, or register yours with Gate::policy(). Do not re-run admin:resource --force for this: it overwrites the resource.',
                 $resource::class,
             )];
         }

@@ -1,5 +1,7 @@
 # Access
 
+Full guides: [Who can do what](https://admin.webtop.us/docs/crud/access.html), [Roles and permissions](https://admin.webtop.us/docs/access/roles.html), [Admin users and Log in as](https://admin.webtop.us/docs/access/admin-users.html), [Two-factor login](https://admin.webtop.us/docs/access/two-factor.html), [The account page](https://admin.webtop.us/docs/access/account.html), [Login pages](https://admin.webtop.us/docs/access/login-pages.html), [Log files](https://admin.webtop.us/docs/panel/logs.html).
+
 ## Who gets in
 
 1. **A login on the `admin` guard**, from the `admin_users` table and the `Sevak88\Admin\Models\AdminUser` model. App users on the `web` guard cannot log in to the admin, and logging out of one never logs out the other.
@@ -41,12 +43,28 @@ php artisan admin:roles          # gives every current admin the super role
 ADMIN_ROLES=true
 ```
 
-- Each resource gets permissions named `{uriKey}.{ability}`: `view` (covering `viewAny` and `view`), `create`, `update`, `delete`, and `restore` and `forceDelete` with soft deletes.
-- An admin's permissions are the union of their roles. A super role grants everything, including resources added later.
-- Roles add to policies: a model with a policy needs both the permission and the policy. A model with no policy is allowed by the permission alone.
-- Roles are managed on a Roles screen, and given to admins on the Admin users screen, which roles turn on.
-- `admin:make-user --super` gives the super role. The first account on a new install gets it too.
-- An admin with no role can log in but sees nothing.
+Turn them on only after `admin:roles`: while roles are on, an admin with no role can log in but sees an empty sidebar and dashboard. New installs ask in `admin:install`. Registration gives no role.
+
+### How they combine with policies
+
+- `Resource::permits()` is the one check. It needs the role's permission first, then the model's policy when there is one, so record rules such as "only your own posts" still apply. A model with no policy is allowed by the permission alone, so apps using roles need no policy per model.
+- An admin's permissions are the union of their roles.
+- A super role grants every permission, including those of resources added later. Policies still apply to super admins: a policy returning false refuses them too.
+- Custom and bulk actions need the permission of the ability they name, `update` by default.
+
+### Permission names
+
+| Permission | Grants | Offered when |
+| --- | --- | --- |
+| `{uriKey}.view` | The list and detail page, covering `viewAny` and `view` | Always |
+| `{uriKey}.create`, `{uriKey}.update`, `{uriKey}.delete` | The matching ability | Unless the ability is in the resource's `deniedActions()` |
+| `{uriKey}.restore`, `{uriKey}.forceDelete` | The recycle bin | The resource has soft deletes |
+| `admin-users.*`, `admin-roles.*` | The Admin users and Roles screens, as resources | Always, with roles |
+| `files.manage` (`Roles::MANAGE_FILES`) | Creating folders, and moving, copying and deleting library files in `FileManager` | Always |
+| `dashboard.view` (`Roles::VIEW_DASHBOARD`) | The dashboard. Admins without it open their first resource | `roles.dashboard_permission` is on |
+| `logs.view`, `logs.delete` (`Roles::VIEW_LOGS`, `Roles::DELETE_LOGS`) | The log files screen | `logs.enabled` is on |
+
+The `{uriKey}` is the resource's `uriKey()`, such as `posts`. Choosing roles for an admin on the Admin users screen also needs `admin-roles.view`.
 
 ### Permissions of your own
 
@@ -55,31 +73,83 @@ use Sevak88\Admin\Facades\Admin;
 use Sevak88\Admin\Roles\Roles;
 
 // In a service provider's boot()
-Admin::permission('reports.export', 'Export reports');
+Admin::permission('reports.export', fn (): string => __('Export reports'));
 
 // Anywhere
 if (Roles::permits($adminUser, 'reports.export')) { ... }   // always true while roles are off
 ```
 
-Names are two lowercase words joined by a dot, and must not clash with a resource's permissions. Use them in `canRun()` on actions and exports, and in `permission()` on widgets. With `ADMIN_DASHBOARD_PERMISSION=true`, the dashboard needs `dashboard.view`.
+- Names are two lowercase slugs joined by a dot. A built-in name or another format throws `InvalidArgumentException`, and a name a resource already grants, such as `posts.view`, throws `LogicException` when the Roles screen is built.
+- The label can be a string, or a closure so it follows the admin's language.
+- They are listed in the Roles screen's global group, not in a resource's row.
+- Use them in `canRun()` on actions and exports, `canSee()` on filters and widgets, and `permission()` on widgets.
+- `Roles::permits()` is for these global names only. For a resource ability, use the resource, below.
 
 ### Checking access in code
 
 Use the resource, so roles, policies and `deniedActions()` all apply: `$resource->allows(RecordAction::Update, $record)`. Never call `Gate::allows('update', $record)` for admin access, which skips roles.
 
+On the user model, `isSuperAdmin()`, `hasAdminPermission($name)` and `adminPermissions()` read the roles directly, with no policy and ignoring whether roles are on.
+
+### Roles in code
+
+Roles are `Sevak88\Admin\Models\AdminRole` rows with `name`, `is_super` and `permissions`, a list of permission names. To seed them:
+
+```php
+use Sevak88\Admin\Models\AdminRole;
+use Sevak88\Admin\Roles\Roles;
+
+$editor = AdminRole::query()->create([
+    'name' => 'Editor',
+    'is_super' => false,
+    'permissions' => ['posts.view', 'posts.create', 'posts.update', 'reports.export'],
+]);   // names are not checked here: a misspelt one grants nothing
+
+$admin->adminRoles()->attach($editor);
+Roles::giveSuperRole($owner);   // the first super role, made if there is none
+```
+
+Roles load once per user instance, so call `$admin->unsetRelation('adminRoles')` before checking again in the same request. `admin:make-user --super` gives the super role from the command line, and the first account on a new install gets it too.
+
+### What the screens refuse
+
+The Roles and Admin users screens add rules against escalation. The last-super-admin rule binds super admins too:
+
+- An admin who is not super can only grant permissions they hold, and only give, remove or edit roles whose permissions they all hold. Only super admins touch super roles or make a role super.
+- An admin can only edit or delete admins whose every role they could give, so nobody resets a stronger admin's password.
+- At least one admin keeps a super role: the last super role in use cannot be deleted or made ordinary, and the last super admin cannot lose it, be deleted, or delete their own account.
+- Admins delete themselves only from the account page.
+
+These rules live in the screens. Code that writes `AdminRole` rows or the `adminRoles()` pivot directly skips them, so check `Roles::canGrantRole($user, $role)` first when an admin's request decides what is written.
+
 ## Admin users
 
 `ADMIN_USERS=true` adds an Admin users screen without roles. Roles turn it on by themselves. Without roles, a policy for the admin user model decides, or the `manageAdminUsers` gate, which accepts every admin by default.
 
-## Other features
+## Access settings
+
+All in `config/admin.php`. The other settings are in [customising.md](customising.md#config).
 
 | Setting | Env | Default | Notes |
 | --- | --- | --- | --- |
-| `two_factor.enabled` | `ADMIN_TWO_FACTOR` | `false` | Admins turn on a second login step from their account page. `two_factor.method` is `authenticator` or `email`. `php artisan admin:reset-two-factor {email}` helps a locked out admin |
+| `registration.enabled` | `ADMIN_REGISTRATION` | `false` | Anyone can create an account on the admin's `register` page. Restrict the gate and policies first |
+| `registration.email_verification` | `ADMIN_EMAIL_VERIFICATION` | `true` | Unverified admins cannot open the admin until they follow the emailed link. Applies to existing accounts too, and needs working mail |
+| `password_reset.enabled` | `ADMIN_PASSWORD_RESET` | `true` | Forgot password pages. Needs working mail |
+| `password_reset.expire` | | `60` | Minutes a reset link works |
+| `account.enabled` | `ADMIN_ACCOUNT` | `true` | The account page where admins change their name, email and password, and log out other browsers |
+| `account.deletion` | `ADMIN_ACCOUNT_DELETION` | `true` | Admins may delete their own account there, unless it is the only one |
+| `two_factor.enabled` | `ADMIN_TWO_FACTOR` | `false` | Admins turn on a second login step from their account page, with 8 recovery codes. Not required for everyone. `php artisan admin:reset-two-factor {email}` helps a locked out admin |
+| `two_factor.method` | `ADMIN_TWO_FACTOR_METHOD` | `authenticator` | `authenticator` for an app, or `email`. Admins keep the method they set up when this changes |
+| `two_factor.email_code_expire` | | `10` | Minutes an emailed code works |
+| `users.enabled` | `ADMIN_USERS` | `false` | The Admin users screen. Roles turn it on by themselves |
+| `users.resource` | | `AdminUserResource` | The screen's class. Replace it with your own class extending it. An `actions()` override must merge `parent::actions()`, or Log in as disappears |
+| `roles.enabled` | `ADMIN_ROLES` | `false` | Roles and permissions, see above. Run `admin:roles` first |
+| `roles.resource` | | `AdminRoleResource` | The Roles screen's class. Replace it with your own class extending it |
+| `roles.dashboard_permission` | `ADMIN_DASHBOARD_PERMISSION` | `false` | The dashboard needs `dashboard.view`. Admins without it open their first resource |
 | `impersonation.enabled` | `ADMIN_IMPERSONATION` | `false` | Super admins log in as another admin from the Admin users screen. Needs roles |
-| `logs.enabled` | `ADMIN_LOGS` | `false` | A screen reading `storage/logs/*.log`, with the `viewAdminLogs` and `deleteAdminLogs` gates |
-| `password_reset.enabled` | `ADMIN_PASSWORD_RESET` | `true` | Forgot password pages |
-| `account.enabled` | `ADMIN_ACCOUNT` | `true` | The account page where admins change their name, email and password |
+| `logs.enabled` | `ADMIN_LOGS` | `false` | A screen reading the `*.log` files of one folder, with the `viewAdminLogs` and `deleteAdminLogs` gates, and `logs.view` and `logs.delete` with roles. Off by default, because logs can hold secrets |
+| `logs.directory` | | `storage_path('logs')` | The folder read. Subfolders are not listed |
+| `logs.per_page` | | `50` | Entries loaded at a time |
 
 `FileManager` fields use the `manageAdminFiles` gate for creating folders and moving, copying and deleting library files.
 

@@ -1,5 +1,7 @@
 # List filters
 
+Full guides: [Filters](https://admin.webtop.us/docs/records/filters.html), [Your own widgets and filters](https://admin.webtop.us/docs/extend/widgets-and-filters.html).
+
 `filters()` adds a Filters panel to the list. Values are kept in the URL, so a filtered list can be linked, and exports use them too.
 
 ```php
