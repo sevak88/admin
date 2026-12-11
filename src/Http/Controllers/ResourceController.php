@@ -10,7 +10,7 @@ use Sevak88\Admin\Resource;
 class ResourceController
 {
     /**
-     * List the resources the current user may browse.
+     * List the resources the current user may browse, in sidebar order.
      */
     public function index(Admin $admin): AnonymousResourceCollection
     {
@@ -19,7 +19,7 @@ class ResourceController
             fn (Resource $resource): bool => $resource->permits('viewAny'),
         ));
 
-        return ResourceDefinitionResource::collection($resources);
+        return ResourceDefinitionResource::collection($admin->inNavigationOrder($resources));
     }
 
     /**

@@ -43,6 +43,11 @@ class CustomerResource extends Resource
         return 'users';
     }
 
+    public function group(): ?string
+    {
+        return 'sales';
+    }
+
     public function title(Model $record): string
     {
         return (string) $record->getAttribute('name');

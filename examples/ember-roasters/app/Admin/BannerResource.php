@@ -24,6 +24,11 @@ class BannerResource extends Resource
         return 'image';
     }
 
+    public function group(): ?string
+    {
+        return 'marketing';
+    }
+
     public function title(Model $record): string
     {
         return (string) $record->getAttribute('title');

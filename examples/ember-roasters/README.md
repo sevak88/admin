@@ -7,6 +7,7 @@ The folders mirror a Laravel app, and every class is in the `App` namespace, so 
 | Path | What it holds |
 | --- | --- |
 | `app/Admin` | `BannerResource`, `CategoryResource`, `TagResource`, `ProductResource`, `CustomerResource`, `OrderResource` and the `Dashboard` |
+| `app/Providers/AdminServiceProvider.php` | The sidebar groups: Sales, Catalog and Marketing |
 | `app/Models`, `app/Enums`, `app/Policies` | The models, the `ProductStatus`, `Roast` and `OrderStatus` enums, and policies that allow every admin |
 | `database/migrations` | The `categories`, `tags`, `product_tag`, `products`, `customers`, `orders`, `bundle_items` and `banners` tables, and the columns behind specifications, interests and the customer's source |
 | `database/seeders` | `ShopSeeder` and the product photos in `images/`, 600 px WebP |
@@ -27,6 +28,8 @@ php artisan migrate
 php artisan db:seed --class=ShopSeeder
 npx vite build --config resources/admin/vite.config.js
 ```
+
+`admin:install` already created `app/Providers/AdminServiceProvider.php`, which `cp -n` keeps, so copy the `Admin::navigationGroups()` call from the example's provider into yours. Without it, the sidebar still groups the resources, with folder icons and Marketing open.
 
 The last line builds the star rating field and the shop link. It needs `vite`, `@vitejs/plugin-vue` and `vue` installed as dev dependencies. Without it, the staff rating shows as a text input and the shop link is missing, and everything else works.
 

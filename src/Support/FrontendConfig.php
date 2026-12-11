@@ -2,6 +2,8 @@
 
 namespace Sevak88\Admin\Support;
 
+use Sevak88\Admin\Navigation\NavigationGroup;
+
 class FrontendConfig
 {
     /**
@@ -13,10 +15,13 @@ class FrontendConfig
      * depends on the user's roles, and the log files screen, which is null when
      * it is off or the user may not open it.
      *
+     * navigationGroups are the sidebar's groups in order. Groups with no resource the user may open are left out by the sidebar.
+     *
      * impersonation is set while a super admin is logged in as this admin, with the super admin's name and this admin's email, which tells apart admins with one name.
      *
      * @param  array{delete: bool}|null  $logs
      * @param  array{impersonatorName: string|null, userEmail: string|null}|null  $impersonation
+     * @param  array<int, NavigationGroup>  $navigationGroups
      * @return array{
      *     appName: mixed,
      *     logoUrl: ?string,
@@ -24,6 +29,7 @@ class FrontendConfig
      *     accountEnabled: bool,
      *     dashboard: bool,
      *     logs: array{delete: bool}|null,
+     *     navigationGroups: array<int, array{key: string, label: string, icon: string, collapsed: bool}>,
      *     impersonation: array{impersonatorName: string|null, userEmail: string|null}|null,
      *     basePath: string,
      *     apiBase: string,
@@ -43,7 +49,7 @@ class FrontendConfig
      *     iconsUrl: ?string,
      * }
      */
-    public static function make(?string $userName = null, bool $showsDashboard = true, ?array $logs = null, ?array $impersonation = null): array
+    public static function make(?string $userName = null, bool $showsDashboard = true, ?array $logs = null, ?array $impersonation = null, array $navigationGroups = []): array
     {
         $basePath = '/'.trim((string) config('admin.path'), '/');
 
@@ -54,6 +60,7 @@ class FrontendConfig
             'accountEnabled' => (bool) config('admin.account.enabled'),
             'dashboard' => $showsDashboard,
             'logs' => $logs,
+            'navigationGroups' => array_map(fn (NavigationGroup $group): array => $group->toDefinition(), $navigationGroups),
             'impersonation' => $impersonation,
             'basePath' => $basePath,
             'apiBase' => rtrim($basePath, '/').'/api',

@@ -5,6 +5,7 @@ return [
     'close_menu' => 'Close menu',
     'collapse_sidebar' => 'Collapse sidebar',
     'expand_sidebar' => 'Expand sidebar',
+    'navigation_group_items' => ':group menu',
     'language' => 'Language',
     'apply_language' => 'Change language',
     'log_out' => 'Log out',

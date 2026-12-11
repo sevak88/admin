@@ -29,6 +29,11 @@ class CategoryResource extends Resource
         return 'folder';
     }
 
+    public function group(): ?string
+    {
+        return 'catalog';
+    }
+
     public function title(Model $record): string
     {
         return (string) $record->getAttribute('name');

@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Contracts\Container\Container;
 use InvalidArgumentException;
 use ReflectionClass;
+use Sevak88\Admin\Navigation\NavigationGroup;
 use Sevak88\Admin\Resource as AdminResource;
 use Sevak88\Admin\Roles\Roles;
 
@@ -16,6 +17,9 @@ class Admin
 
     /** @var array<string, string|(Closure(): string)> */
     private array $permissions = [];
+
+    /** @var array<string, NavigationGroup> */
+    private array $navigationGroups = [];
 
     /** @var array<string, string> */
     private array $scripts = [];
@@ -112,6 +116,82 @@ class Admin
     public function declaresPermission(string $name): bool
     {
         return isset($this->permissions[$name]);
+    }
+
+    /**
+     * Declare sidebar groups, in the order the sidebar shows them. Resources join one by returning its key from group().
+     *
+     * Declaring a key again replaces that group in its first place.
+     *
+     * @param  array<int, NavigationGroup>  $groups
+     */
+    public function navigationGroups(array $groups): static
+    {
+        foreach ($groups as $group) {
+            $this->navigationGroups[$group->key] = $group;
+        }
+
+        return $this;
+    }
+
+    /**
+     * Get the groups for these keys in sidebar order: the declared groups in the order they were declared,
+     * then keys nobody declared in the order given.
+     *
+     * @param  array<int, string>  $keys
+     * @return array<int, NavigationGroup>
+     */
+    public function navigationGroupsFor(array $keys): array
+    {
+        $keys = array_values(array_unique($keys));
+        $groups = array_values(array_filter($this->navigationGroups, fn (NavigationGroup $group): bool => in_array($group->key, $keys, true)));
+
+        foreach ($keys as $key) {
+            if (! isset($this->navigationGroups[$key])) {
+                $groups[] = NavigationGroup::make($key);
+            }
+        }
+
+        return $groups;
+    }
+
+    /**
+     * Get the groups the registered resources are listed in, in sidebar order.
+     *
+     * @return array<int, NavigationGroup>
+     */
+    public function sidebarNavigationGroups(): array
+    {
+        $keys = array_map(fn (AdminResource $resource): ?string => $resource->group(), $this->registeredResources());
+
+        return $this->navigationGroupsFor(array_values(array_filter($keys, is_string(...))));
+    }
+
+    /**
+     * Put resources in sidebar order: those outside any group first, then each group in the order of navigationGroupsFor(),
+     * and within each, by navigationOrder(), keeping registration order between equal values.
+     *
+     * @param  array<int, AdminResource>  $resources
+     * @return array<int, AdminResource>
+     */
+    public function inNavigationOrder(array $resources): array
+    {
+        $groups = $this->navigationGroupsFor(array_values(array_filter(
+            array_map(fn (AdminResource $resource): ?string => $resource->group(), $resources),
+            is_string(...),
+        )));
+        $groupPositions = array_flip(array_map(fn (NavigationGroup $group): string => $group->key, $groups));
+        $positions = array_keys($resources);
+
+        usort($positions, function (int $first, int $second) use ($resources, $groupPositions): int {
+            $firstGroup = $resources[$first]->group();
+            $secondGroup = $resources[$second]->group();
+
+            return [$firstGroup === null ? -1 : $groupPositions[$firstGroup], $resources[$first]->navigationOrder(), $first]
+                <=> [$secondGroup === null ? -1 : $groupPositions[$secondGroup], $resources[$second]->navigationOrder(), $second];
+        });
+
+        return array_map(fn (int $position): AdminResource => $resources[$position], $positions);
     }
 
     /**

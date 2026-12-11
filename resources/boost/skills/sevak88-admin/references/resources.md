@@ -21,6 +21,8 @@ Admin::resources([\App\Billing\Admin\InvoiceResource::class]);
 | `singularLabel(): string` | No | Singular label | `Article` |
 | `static uriKey(): string` | No | URL key, unique across resources | `articles` |
 | `icon(): string` | No | Sidebar icon, any Lucide name such as `file-text` | `layout-grid` |
+| `group(): ?string` | No | Key of the sidebar group the resource is listed in, see Sidebar groups below | `null`, outside every group |
+| `navigationOrder(): int` | No | Place in the sidebar within its group, lower first | `0`, registration order |
 | `columns(): ?array` | No | List columns, when they differ from `fields()` | `null` |
 | `query(): Builder` | No | Base query for every read and write | All records |
 | `searchableAttributes(): array` | No | Columns the list search uses, replacing `searchable()` | The `searchable()` fields |
@@ -122,6 +124,37 @@ public function query(): Builder
 ```
 
 Related records follow the related resource's `query()`, so a `BelongsTo` can only choose records that resource shows.
+
+## Sidebar groups
+
+Group resources in the sidebar under headings that open and close. Each resource returns a group key, and the groups are named, drawn and ordered once, in `boot()` of `app/Providers/AdminServiceProvider.php`:
+
+```php
+use Sevak88\Admin\Facades\Admin;
+use Sevak88\Admin\Navigation\NavigationGroup;
+
+Admin::navigationGroups([
+    NavigationGroup::make('shop')->label(fn () => __('Shop'))->icon('store'),
+    NavigationGroup::make('content')->label(fn () => __('Content'))->icon('file-text')->collapsed(),
+]);
+```
+
+```php
+// In ProductResource
+public function group(): ?string
+{
+    return 'shop';
+}
+```
+
+- The key is a lowercase slug, such as `shop` or `order-history`. Resources return the key, never the label.
+- Pass the label as a closure, as above, so it follows the admin's language. A plain string also works. Without a label, the key is used, so `order-history` reads Order History.
+- `icon()` takes any Lucide name and throws for an unknown one. The default is `folder`.
+- `collapsed()` starts the group closed. Admins open and close groups, and each browser remembers them. The group holding the current page always opens.
+- A key that is not declared still makes a group, after the declared ones. Declared groups with no resource the admin may list are hidden.
+- The sidebar shows the dashboard, then resources outside every group, then the groups in declared order, then Logs. `navigationOrder()` sorts within each, lower first.
+- The built-in Admin users and Roles screens are outside every group. To group them, set `admin.users.resource` or `admin.roles.resource` to your own class extending the built-in one and override `group()`.
+- In the collapsed sidebar, a group is its icon, and clicking it opens a menu of its resources.
 
 ## Search
 

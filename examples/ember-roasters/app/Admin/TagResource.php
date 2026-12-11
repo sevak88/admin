@@ -21,6 +21,11 @@ class TagResource extends Resource
         return 'tag';
     }
 
+    public function group(): ?string
+    {
+        return 'catalog';
+    }
+
     public function title(Model $record): string
     {
         return (string) $record->getAttribute('name');

@@ -19,6 +19,7 @@ class AppController
      * The page says whether the user may open the dashboard, so the sidebar can leave it out
      * and the home page can open the first resource instead. The same goes for the log files screen.
      * While a super admin is logged in as this admin, the page names them, for the way back.
+     * The sidebar's groups come with the page, with names in the admin's language.
      */
     public function __invoke(Request $request, ViewFactory $views, Admin $admin): View
     {
@@ -41,6 +42,7 @@ class AppController
                     'impersonatorName' => $impersonator['name'],
                     'userEmail' => is_string($userEmail) ? $userEmail : null,
                 ],
+                $user === null ? [] : $admin->sidebarNavigationGroups(),
             ),
         ]);
     }

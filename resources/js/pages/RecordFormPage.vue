@@ -4,6 +4,7 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import ContentLocaleSwitcher from '@/components/ContentLocaleSwitcher.vue';
 import FormLayout from '@/components/FormLayout.vue';
+import FormSkeleton from '@/components/FormSkeleton.vue';
 import { resolveField } from '@/fields/registry';
 import { type AfterSave, rememberAfterSave, rememberedAfterSave } from '@/lib/afterSave';
 import { api, ApiError } from '@/lib/api';
@@ -634,7 +635,10 @@ watch(formTabs, restoreTab);
                 </ul>
             </div>
         </div>
-        <p v-if="isLoading" class="mt-4 text-sm text-muted">{{ t('loading_named', { name: resource.singular_label.toLowerCase() }) }}</p>
+        <template v-if="isLoading">
+            <p role="status" class="sr-only">{{ t('loading_named', { name: resource.singular_label.toLowerCase() }) }}</p>
+            <FormSkeleton :fields="fieldsInTab(formTabs.length > 0 ? activeTab : GENERAL_TAB)" :tab-count="formTabs.length" />
+        </template>
 
         <p v-else-if="!recordId && !canShowForm" role="alert" class="mt-4 text-sm text-danger">{{ t('error_forbidden') }}</p>
 

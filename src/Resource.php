@@ -626,6 +626,26 @@ abstract class Resource
     }
 
     /**
+     * Get the key of the sidebar group this resource is listed in, or null to list it outside every group.
+     *
+     * Declare the group's name, icon and place with Admin::navigationGroups(). A key nobody declared still
+     * makes a group, named after the key, after the declared ones.
+     */
+    public function group(): ?string
+    {
+        return null;
+    }
+
+    /**
+     * Get this resource's place in the sidebar, among the resources of its group or those outside every group.
+     * Lower numbers come first, and equal ones keep the order resources were registered in.
+     */
+    public function navigationOrder(): int
+    {
+        return 0;
+    }
+
+    /**
      * Get the text that identifies a record to people.
      */
     public function title(Model $record): string

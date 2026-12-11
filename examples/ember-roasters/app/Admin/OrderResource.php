@@ -48,6 +48,19 @@ class OrderResource extends Resource
         return 'shopping-cart';
     }
 
+    public function group(): ?string
+    {
+        return 'sales';
+    }
+
+    /**
+     * First in its group, above the less used screens.
+     */
+    public function navigationOrder(): int
+    {
+        return -10;
+    }
+
     public function title(Model $record): string
     {
         return (string) $record->getAttribute('number');

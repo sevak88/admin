@@ -23,7 +23,7 @@ Before changing an existing resource, run `php artisan admin:inspect {resource}`
 
 | Task | Read |
 | --- | --- |
-| Resource class: labels, title, icon, list columns, scoping with `query()`, search, page sizes, denying actions | [references/resources.md](references/resources.md) |
+| Resource class: labels, title, icon, sidebar groups, list columns, scoping with `query()`, search, page sizes, denying actions | [references/resources.md](references/resources.md) |
 | Choosing a field type and its options, validation, visibility | [references/fields.md](references/fields.md) |
 | `BelongsTo`, `BelongsToMany` with pivot values, `HasMany`, `HasOne`, polymorphic and through relationships | [references/relationships.md](references/relationships.md) |
 | Tabs, sections and columns, fields shown by condition, choices that follow another field, translatable fields | [references/forms.md](references/forms.md) |

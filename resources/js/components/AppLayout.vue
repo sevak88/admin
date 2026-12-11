@@ -65,20 +65,39 @@ const currentPageLabel = computed(() => {
     return route.name === 'records.show' ? currentRecordTitle.value : null;
 });
 
-const sidebarItems = computed(() => [
-    // The double underscore keeps the key apart from resource URI keys, such as a resource named dashboard.
-    ...(window.AdminConfig.dashboard
-        ? [{ key: '__dashboard', label: t('dashboard'), icon: 'layout-dashboard', to: { name: 'home' }, active: route.name === 'home' }]
-        : []),
-    ...resources.value.map((item) => ({
-        key: item.uri_key,
-        label: item.label,
-        icon: item.icon,
-        to: { name: 'records.index', params: { resource: item.uri_key } },
-        active: route.params.resource === item.uri_key,
-    })),
-    ...(window.AdminConfig.logs ? [{ key: '__logs', label: t('logs'), icon: 'scroll-text', to: { name: 'logs' }, active: route.name === 'logs' }] : []),
-]);
+const navigationGroups = window.AdminConfig.navigationGroups ?? [];
+const groupPositions = new Map(navigationGroups.map((group, position) => [group.key, position]));
+
+/**
+ * The sidebar's links, with each one's group. The dashboard and items outside every group come first, then each group
+ * in its declared order, then Logs, so a sidebar published before groups existed still lists every link, grouped together.
+ */
+const sidebarItems = computed(() => {
+    const groupOf = (key: string | null | undefined) => navigationGroups.find((group) => group.key === key) ?? null;
+    const items = [
+        // The double underscore keeps the key apart from resource URI keys, such as a resource named dashboard.
+        ...(window.AdminConfig.dashboard
+            ? [{ key: '__dashboard', label: t('dashboard'), icon: 'layout-dashboard', to: { name: 'home' }, active: route.name === 'home', group: null }]
+            : []),
+        ...resources.value.map((item) => ({
+            key: item.uri_key,
+            label: item.label,
+            icon: item.icon,
+            to: { name: 'records.index', params: { resource: item.uri_key } },
+            active: route.params.resource === item.uri_key,
+            group: groupOf(item.group),
+        })),
+        ...(window.AdminConfig.logs
+            ? [{ key: '__logs', label: t('logs'), icon: 'scroll-text', to: { name: 'logs' }, active: route.name === 'logs', group: null }]
+            : []),
+    ];
+    // Logs stays last, below every group.
+    const rank = (item: (typeof items)[number]) =>
+        item.key === '__logs' ? Number.POSITIVE_INFINITY : item.group === null ? -1 : (groupPositions.get(item.group.key) ?? -1);
+
+    // Array.prototype.sort is stable, so items keep their order within a group.
+    return items.sort((first, second) => rank(first) - rank(second));
+});
 
 const breadcrumbs = computed(() => {
     if (route.name === 'home') {

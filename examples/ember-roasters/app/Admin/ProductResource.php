@@ -53,6 +53,19 @@ class ProductResource extends Resource
         return 'package';
     }
 
+    public function group(): ?string
+    {
+        return 'catalog';
+    }
+
+    /**
+     * First in its group, above the less used screens.
+     */
+    public function navigationOrder(): int
+    {
+        return -10;
+    }
+
     public function title(Model $record): string
     {
         return (string) $record->getAttribute('name');

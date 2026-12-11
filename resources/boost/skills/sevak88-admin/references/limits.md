@@ -62,3 +62,4 @@ What the package does not do. Check here before promising a feature, and build t
 - Published fields and parts need Node on that host, and only use Tailwind classes already in the admin's CSS.
 - `admin:resource` generates upload columns as `Text`, and skips password and `_id` columns.
 - Discovery does not scan subfolders of `app/Admin`: register those resources with `Admin::resources()`.
+- Sidebar groups cannot be nested, and hold resources only: Logs and links to your own pages cannot join one. Add other links with the `sidebar.after-nav` slot point.

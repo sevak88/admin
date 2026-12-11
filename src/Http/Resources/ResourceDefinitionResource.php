@@ -32,6 +32,7 @@ class ResourceDefinitionResource extends JsonResource
             'label' => $adminResource->label(),
             'singular_label' => $adminResource->singularLabel(),
             'icon' => $adminResource->icon(),
+            'group' => $adminResource->group(),
             'per_page' => $adminResource->perPage(),
             'per_page_options' => $adminResource->pageSizes(),
             'searchable' => $adminResource->searchableAttributes() !== [],

@@ -299,7 +299,7 @@ it('removes every internal import from every published field', function () {
 
 it('lists the screen parts with their descriptions', function () {
     artisan('admin:publish', ['--list' => true])
-        ->expectsOutputToContain('The sidebar, with the app name, the resource menu, and the user and Log out at the bottom')
+        ->expectsOutputToContain('The sidebar, with the app name, the resource menu with its groups, and the user and Log out at the bottom')
         ->expectsOutputToContain('parts/form-footer')
         ->assertSuccessful();
 });

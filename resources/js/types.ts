@@ -169,6 +169,8 @@ export interface AdminConfig {
     dashboard: boolean;
     /** The log files screen, or null when admin.logs is off or the user may not open it. */
     logs: { delete: boolean } | null;
+    /** The sidebar's groups, in order. The sidebar leaves out those holding nothing the user may open. */
+    navigationGroups?: NavigationGroup[];
     /** Set while a super admin is logged in as this admin, with the super admin's name for the way back, and this admin's email. */
     impersonation: { impersonatorName: string | null; userEmail: string | null } | null;
     basePath: string;
@@ -190,6 +192,15 @@ export interface AdminConfig {
     chartsUrl: string | null;
     /** Versioned URL of admin-icons.js, loaded only when an icon field shows. */
     iconsUrl: string | null;
+}
+
+/** A sidebar group, from Admin::navigationGroups(), that resources join with Resource::group(). */
+export interface NavigationGroup {
+    key: string;
+    label: string;
+    icon: string;
+    /** Closed until an admin opens it, unless it holds the current page. */
+    collapsed: boolean;
 }
 
 /** A file on the log files screen. */
@@ -281,6 +292,8 @@ export interface ResourceDefinition {
     label: string;
     singular_label: string;
     icon: string;
+    /** The key of the sidebar group the resource is listed in, or null outside every group. */
+    group?: string | null;
     per_page: number;
     /** Page sizes people can choose, in order, including `per_page`. */
     per_page_options: number[];

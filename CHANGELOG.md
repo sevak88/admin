@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.38.0
+
+### Added
+
+- Sidebar groups. A resource joins a group by returning its key from `group()`, and `Admin::navigationGroups()` with `NavigationGroup::make('sales')->label(fn () => __('Sales'))->icon('shopping-bag')` names, draws and orders the groups. `collapsed()` starts a group closed. Admins open and close groups, each browser remembers them, and the group holding the current page always opens. In the sidebar collapsed to icons, a group is its icon, and clicking it opens a menu of its screens beside the sidebar.
+- `navigationOrder()` on resources sorts the sidebar within a group, or among the screens outside every group.
+- Create and edit forms show a skeleton shaped like the form, with its tabs, fields and footer, while the record loads, instead of a line of text.
+
+### Changed
+
+- `GET resources` lists resources in sidebar order: outside every group first, then each group. Without groups, the order is unchanged. Each resource definition has a `group` key, and `window.AdminConfig` has `navigationGroups`.
+- A published `sidebar` part keeps working: it gets the same flat `items`, now sorted by group, each with an optional `group`. Publish it again to draw the groups.
+
 ## 0.37.1
 
 ### Changed
