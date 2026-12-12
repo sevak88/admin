@@ -17,6 +17,8 @@
             @endif
         </x-admin::auth.input>
 
+        <x-admin::auth.turnstile page="login" />
+
         <x-admin::auth.button>{{ __('admin::auth.log_in') }}</x-admin::auth.button>
     </x-admin::auth.card>
 

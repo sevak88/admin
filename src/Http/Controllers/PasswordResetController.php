@@ -20,6 +20,7 @@ use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\Validation\ValidationException;
 use Sevak88\Admin\AdminServiceProvider;
 use Sevak88\Admin\Notifications\ResetAdminPassword;
+use Sevak88\Admin\Support\Turnstile;
 
 class PasswordResetController
 {
@@ -46,6 +47,8 @@ class PasswordResetController
     public function store(Request $request): RedirectResponse
     {
         $this->ensurePasswordResetIsEnabled();
+
+        Turnstile::verify($request, 'forgot-password');
 
         $credentials = $request->validate(['email' => ['required', 'string', 'email']]);
 
@@ -79,6 +82,8 @@ class PasswordResetController
     public function update(Request $request): RedirectResponse
     {
         $this->ensurePasswordResetIsEnabled();
+
+        Turnstile::verify($request, 'reset-password');
 
         $credentials = $request->validate([
             'token' => ['required', 'string'],

@@ -9,6 +9,7 @@ use Sevak88\Admin\Tests\Fixtures\Post;
 use Sevak88\Admin\Tests\Fixtures\PostPolicy;
 use Sevak88\Admin\Tests\Fixtures\PostResource;
 use Sevak88\Admin\Tests\Fixtures\RepeatedFilterResource;
+use Sevak88\Admin\Tests\Fixtures\ViewedPostResource;
 
 use function Pest\Laravel\artisan;
 
@@ -193,3 +194,92 @@ class MissingDeletePolicy
         return true;
     }
 }
+
+describe('views', function () {
+    beforeEach(function () {
+        configureHostApplication();
+        Admin::resources([ViewedPostResource::class]);
+    });
+
+    afterEach(function () {
+        ViewedPostResource::$views = [];
+        File::deleteDirectory(resource_path('admin'));
+    });
+
+    it('fails on a Blade view that does not exist and warns about a missing component', function () {
+        ViewedPostResource::$views = ['show' => 'nowhere.show', 'edit' => 'posts/Edit.vue'];
+
+        $check = runDoctor()['checks']['resource:viewed-posts'];
+
+        expect(array_column($check['findings'], 'severity'))->toBe(['error', 'warning'])
+            ->and(findingMessages($check))->toContain('[nowhere.show]')->toContain('[posts/Edit.vue]');
+    });
+
+    it('warns when the entry file does not register views', function () {
+        ViewedPostResource::$views = ['edit' => 'posts/Edit.vue'];
+        artisan('admin:view', ['path' => 'posts/Edit.vue'])->assertSuccessful();
+
+        expect(runDoctor()['checks']['resource:viewed-posts']['passed'])->toBeTrue();
+
+        File::put(resource_path('admin/index.js'), '// older');
+
+        expect(findingMessages(runDoctor()['checks']['resource:viewed-posts']))->toContain('does not register the views folder');
+    });
+
+    it('reports a key that is not a screen', function () {
+        ViewedPostResource::$views = ['view' => 'posts.screen'];
+
+        expect(findingMessages(runDoctor()['checks']['resource:viewed-posts']))->toContain('has no screen [view]');
+    });
+});
+
+describe('turnstile', function () {
+    beforeEach(function () {
+        configureHostApplication();
+        config()->set('admin.turnstile.site_key', 'site-key');
+        config()->set('admin.turnstile.secret_key', 'secret-key');
+    });
+
+    afterEach(fn () => File::deleteDirectory(resource_path('views/vendor')));
+
+    it('passes with both keys, or neither', function () {
+        expect(runDoctor()['checks']['turnstile']['passed'])->toBeTrue();
+
+        config()->set(['admin.turnstile.site_key' => null, 'admin.turnstile.secret_key' => null]);
+
+        expect(runDoctor()['checks']['turnstile']['passed'])->toBeTrue();
+    });
+
+    it('fails with one key, and names the other', function () {
+        config()->set('admin.turnstile.secret_key', null);
+
+        expect(findingMessages(runDoctor()['checks']['turnstile']))->toContain('ADMIN_TURNSTILE_SECRET_KEY is empty');
+    });
+
+    it('fails on an unknown page', function () {
+        config()->set('admin.turnstile.pages', ['login', 'signin']);
+
+        expect(findingMessages(runDoctor()['checks']['turnstile']))->toContain('not pages: signin');
+    });
+
+    it('fails on test keys in production only', function () {
+        config()->set('admin.turnstile.secret_key', '1x0000000000000000000000000000000AA');
+
+        expect(runDoctor()['checks']['turnstile']['passed'])->toBeTrue();
+
+        app()->detectEnvironment(fn (): string => 'production');
+
+        expect(findingMessages(runDoctor()['checks']['turnstile']))->toContain('test keys');
+    });
+
+    it('fails on a published page from before the check, which would lock everyone out', function () {
+        File::ensureDirectoryExists(resource_path('views/vendor/admin'));
+        File::put(resource_path('views/vendor/admin/login.blade.php'), '<form></form>');
+
+        expect(findingMessages(runDoctor()['checks']['turnstile']))->toContain('nobody can send its form');
+
+        File::put(resource_path('views/vendor/admin/login.blade.php'), '<x-admin::auth.turnstile page="login" />');
+
+        expect(runDoctor()['checks']['turnstile']['passed'])->toBeTrue();
+    });
+});

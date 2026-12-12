@@ -36,6 +36,10 @@ return [
     'verify_resent' => 'We sent a new verification link.',
     'verify_required' => 'Verify your email address to continue.',
 
+    'turnstile_failed' => 'We could not confirm that you are human. Complete the check and try again.',
+    'turnstile_unavailable' => 'The security check is not working right now. Try again in a few minutes.',
+    'turnstile_needs_javascript' => 'Turn on JavaScript to complete the security check on this form.',
+
     'two_factor_heading' => 'Two-factor authentication',
     'two_factor_authenticator_notice' => 'Enter the 6-digit code from your authenticator app.',
     'two_factor_email_notice' => 'We emailed a 6-digit code to :email. Enter it to finish logging in.',

@@ -256,6 +256,26 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Cloudflare Turnstile
+    |--------------------------------------------------------------------------
+    |
+    | Checks that a person, not a bot, sends the auth forms. It is on while
+    | both keys are set. Create them in the Cloudflare dashboard, for the
+    | domain the admin runs on. While Cloudflare cannot be reached, these
+    | forms are refused, so remove a key to turn the check off.
+    |
+    | The pages are login, register, forgot-password and reset-password.
+    |
+    */
+
+    'turnstile' => [
+        'site_key' => env('ADMIN_TURNSTILE_SITE_KEY'),
+        'secret_key' => env('ADMIN_TURNSTILE_SECRET_KEY'),
+        'pages' => ['login', 'register', 'forgot-password', 'reset-password'],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Account
     |--------------------------------------------------------------------------
     |

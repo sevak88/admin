@@ -23,6 +23,7 @@ Admin::resources([\App\Billing\Admin\InvoiceResource::class]);
 | `icon(): string` | No | Sidebar icon, any Lucide name such as `file-text` | `layout-grid` |
 | `group(): ?string` | No | Key of the sidebar group the resource is listed in, see Sidebar groups below | `null`, outside every group |
 | `navigationOrder(): int` | No | Place in the sidebar within its group, lower first | `0`, registration order |
+| `views(): array` | No | Your own Vue or Blade file for a whole screen, see [customising.md](customising.md#screens-of-your-own) | `[]` |
 | `columns(): ?array` | No | List columns, when they differ from `fields()` | `null` |
 | `query(): Builder` | No | Base query for every read and write | All records |
 | `searchableAttributes(): array` | No | Columns the list search uses, replacing `searchable()` | The `searchable()` fields |
@@ -34,7 +35,7 @@ Admin::resources([\App\Billing\Admin\InvoiceResource::class]);
 | `export()`, `duplicate()`, `audit()`, `reorder()`, `globalSearch()` | No | Optional features, see [actions.md](actions.md) | `null` |
 | `softDeletes(): bool` | No | Recycle bin for models using `SoftDeletes` | `true` when the model uses it |
 
-Never override `flatFields()`, `tabs()`, `layout()`, `pageSizes()` or `showsTrashedRecords()`. Package code reads them.
+Never override `flatFields()`, `screenViews()`, `tabs()`, `layout()`, `pageSizes()` or `showsTrashedRecords()`. Package code reads them.
 
 ## Example
 

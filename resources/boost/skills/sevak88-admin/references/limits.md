@@ -51,6 +51,7 @@ What the package does not do. Check here before promising a feature, and build t
 
 - Permissions cover resource abilities, the file library, the dashboard and permissions you declare: no per-field or per-record permissions beyond policies.
 - No invitations: whoever creates an admin sets the password.
+- Turnstile is the only bot check: no hCaptcha or reCAPTCHA, and it shows always, not only after failed logins.
 - Two-factor login cannot be required for every admin, has no remembered browsers, and offers no passkeys or SMS.
 - The theme is kept per browser and the language per session, not per admin.
 - No spatie/laravel-permission adapter.
@@ -58,7 +59,7 @@ What the package does not do. Check here before promising a feature, and build t
 ## Interface and customising
 
 - Only English ships. Other languages need their own files, and right-to-left layouts do not flip.
-- Whole list, form and detail pages cannot be published, only their parts. Slot components run in registration order.
+- Whole list, form and detail pages cannot be published, only their parts. To replace one, write your own with `views()`, see [customising.md](customising.md#screens-of-your-own). It covers a resource's screens only, with no new pages or routes. Slot components run in registration order.
 - Published fields and parts need Node on that host, and only use Tailwind classes already in the admin's CSS.
 - `admin:resource` generates upload columns as `Text`, and skips password and `_id` columns.
 - Discovery does not scan subfolders of `app/Admin`: register those resources with `Admin::resources()`.

@@ -1,0 +1,20 @@
+<!-- A screen of the admin. Name this file in a resource's views() and build resources/admin. -->
+<script setup>
+/**
+ * Declare only the props you use. record is null on the index and create screens.
+ * Emit reload to load the record again after changing it.
+ */
+defineProps({
+    resource: { type: Object, required: true },
+    record: { type: Object, default: null },
+});
+</script>
+
+<template>
+    <div>
+        <h1 class="text-2xl font-semibold tracking-tight">{{ record?.title ?? resource.label }}</h1>
+
+        <!-- The admin's own screen. Remove the slot to replace it completely. -->
+        <slot />
+    </div>
+</template>

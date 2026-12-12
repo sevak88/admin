@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
+use Sevak88\Admin\Support\Turnstile;
 
 class RegisterController
 {
@@ -29,6 +30,9 @@ class RegisterController
     public function store(Request $request): RedirectResponse
     {
         $this->ensureRegistrationIsEnabled();
+
+        // Before validation, whose unique rule tells which emails have an account.
+        Turnstile::verify($request, 'register');
 
         /** @var class-string<Model> $userModel */
         $userModel = config('admin.user_model');

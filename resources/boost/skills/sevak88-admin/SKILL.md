@@ -1,6 +1,6 @@
 ---
 name: sevak88-admin
-description: Builds and changes admin screens made with the sevak88/admin Laravel package. Use when creating or editing resource classes in app/Admin, fields, custom field types, relationships, form layout, conditional or dependent fields, list filters, custom or bulk actions, exports, duplicating, reordering, the audit log, soft deletes, dashboard widgets, admin roles and permissions, or when customising the admin's views, fields, screen parts, languages and branding.
+description: Builds and changes admin screens made with the sevak88/admin Laravel package. Use when creating or editing resource classes in app/Admin, fields, custom field types, relationships, form layout, conditional or dependent fields, list filters, custom or bulk actions, exports, duplicating, reordering, the audit log, soft deletes, dashboard widgets, admin roles and permissions, login pages and Cloudflare Turnstile, replacing a resource's list, create, show or edit page with a custom Vue or Blade view, or when customising the admin's views, fields, screen parts, languages and branding.
 ---
 
 # Building with sevak88/admin
@@ -30,12 +30,13 @@ Before changing an existing resource, run `php artisan admin:inspect {resource}`
 | Buttons that run code, bulk actions, action forms, inline editing, exports, duplicating, reordering, history, recycle bin, global search | [references/actions.md](references/actions.md) |
 | List filters | [references/filters.md](references/filters.md) |
 | Dashboard widgets: metrics, charts, record lists, progress, tables, notes, shortcuts | [references/dashboard.md](references/dashboard.md) |
-| Admin logins, the `viewAdmin` gate, roles and permissions, permission names, seeding roles in code, admin users, two-factor login, log files | [references/access.md](references/access.md) |
-| Config, commands, publishing views and components, custom field types and their Vue components, the `window.Admin` API, screen parts and slots, languages, branding | [references/customising.md](references/customising.md) |
+| Admin logins, the `viewAdmin` gate, roles and permissions, permission names, seeding roles in code, admin users, two-factor login, Cloudflare Turnstile on the login pages, log files | [references/access.md](references/access.md) |
+| Config, commands, publishing views and components, custom field types and their Vue components, the `window.Admin` API, whole screens of your own in Vue or Blade, screen parts and slots, languages, branding | [references/customising.md](references/customising.md) |
 | What the package does not do, and the workaround for each | [references/limits.md](references/limits.md) |
 
 ## Rules that prevent most mistakes
 
+- **Replace a screen last.** For one extra element use a slot point, for a button an action, and for layout the form layout. Use `views()` when the page itself must differ, such as a welcome page before the create form, and draw `<slot />` to keep the admin's screen inside it. See [references/customising.md](references/customising.md#screens-of-your-own).
 - **Only declared fields are written.** The field list is the allow-list, so the model needs no `$fillable` for them, and an attribute no field declares cannot be saved from the admin. `columns()`, exports and `Computed` are display only.
 - **The attribute is the snake-cased label**, `Text::make('Meta Title')` reads `meta_title`. For relationships the attribute is the relationship method's name: `BelongsTo::make('Category')` calls `category()`.
 - **Scope in `query()`, not in fields.** Records outside a resource's `query()` are a 404 everywhere, and relationship fields, filters and widgets read related records through the related resource's `query()` too. Never replace that with an `exists` rule.

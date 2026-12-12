@@ -126,6 +126,21 @@ These rules live in the screens. Code that writes `AdminRole` rows or the `admin
 
 `ADMIN_USERS=true` adds an Admin users screen without roles. Roles turn it on by themselves. Without roles, a policy for the admin user model decides, or the `manageAdminUsers` gate, which accepts every admin by default.
 
+## Cloudflare Turnstile
+
+To stop bots on the auth pages, set both keys. No code or package is needed:
+
+```env
+ADMIN_TURNSTILE_SITE_KEY=...
+ADMIN_TURNSTILE_SECRET_KEY=...
+```
+
+- Locally and in tests, use Cloudflare's test keys, which work on any domain: site key `1x00000000000000000000AA` with secret `1x0000000000000000000000000000000AA` always passes, and `2x00000000000000000000AB` with `2x0000000000000000000000000000000AA` always fails. Never use them in production, where `admin:doctor` reports them.
+- In the app's own tests of these pages, set both keys to `null`, or fake `challenges.cloudflare.com/*` with `Http::fake()`.
+- A published `views/login`, `views/register`, `views/forgot-password` or `views/reset-password` needs `<x-admin::auth.turnstile page="login" />`, with its own page name, above the button. Without it nobody can send the form.
+- It fails closed: while Cloudflare cannot be reached, or the secret is wrong, nobody can log in, and the reason is in the log. Remove a key to turn it off.
+- With a Content Security Policy, allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`.
+
 ## Access settings
 
 All in `config/admin.php`. The other settings are in [customising.md](customising.md#config).
@@ -136,6 +151,9 @@ All in `config/admin.php`. The other settings are in [customising.md](customisin
 | `registration.email_verification` | `ADMIN_EMAIL_VERIFICATION` | `true` | Unverified admins cannot open the admin until they follow the emailed link. Applies to existing accounts too, and needs working mail |
 | `password_reset.enabled` | `ADMIN_PASSWORD_RESET` | `true` | Forgot password pages. Needs working mail |
 | `password_reset.expire` | | `60` | Minutes a reset link works |
+| `turnstile.site_key` | `ADMIN_TURNSTILE_SITE_KEY` | `null` | Cloudflare Turnstile on the auth pages, on while both keys are set |
+| `turnstile.secret_key` | `ADMIN_TURNSTILE_SECRET_KEY` | `null` | Its secret. Keep it in `.env` only |
+| `turnstile.pages` | | All four | `login`, `register`, `forgot-password`, `reset-password` |
 | `account.enabled` | `ADMIN_ACCOUNT` | `true` | The account page where admins change their name, email and password, and log out other browsers |
 | `account.deletion` | `ADMIN_ACCOUNT_DELETION` | `true` | Admins may delete their own account there, unless it is the only one |
 | `two_factor.enabled` | `ADMIN_TWO_FACTOR` | `false` | Admins turn on a second login step from their account page, with 8 recovery codes. Not required for everyone. `php artisan admin:reset-two-factor {email}` helps a locked out admin |

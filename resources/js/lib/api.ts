@@ -103,7 +103,8 @@ async function send(path: string, init: RequestInit = {}): Promise<Response> {
     return response;
 }
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+/** Also public, as window.Admin.request(). */
+export async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     const response = await send(path, init);
 
     if (response.status === 204) {
@@ -433,6 +434,13 @@ export const api = {
 
     async editableRecord(uriKey: string, id: string | number): Promise<AdminRecord> {
         return (await request<{ data: AdminRecord }>(`${recordPath(uriKey, id)}/edit`)).data;
+    },
+
+    /** The HTML of a Blade view from Resource::views(), and the record's title. */
+    async screenView(uriKey: string, id: string | null, screen: string, query: string): Promise<{ html: string; title: string | null }> {
+        const path = id === null ? `/resources/${encodeURIComponent(uriKey)}` : recordPath(uriKey, id);
+
+        return (await request<{ data: { html: string; title: string | null } }>(`${path}/views/${screen}${query ? `?${query}` : ''}`)).data;
     },
 
     async createRecord(uriKey: string, values: Record<string, unknown>): Promise<AdminRecord> {

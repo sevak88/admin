@@ -91,7 +91,7 @@ class InspectCommand extends Command
         $this->components->twoColumnDetail('<fg=green;options=bold>sevak88/admin</>', (string) ($package['version'] ?? ''));
         $this->components->twoColumnDetail('Path', '/'.ltrim((string) $config['path'], '/'));
 
-        foreach (['roles', 'users', 'registration', 'two_factor', 'impersonation', 'logs'] as $setting) {
+        foreach (['roles', 'users', 'registration', 'turnstile', 'two_factor', 'impersonation', 'logs'] as $setting) {
             $this->components->twoColumnDetail(ucfirst(str_replace('_', ' ', $setting)), $config[$setting] ? 'on' : 'off');
         }
 
@@ -149,6 +149,14 @@ class InspectCommand extends Command
 
         $this->components->twoColumnDetail('Table', (string) $resource['table']);
         $this->components->twoColumnDetail('Features', $this->features($resource) ?: 'none');
+
+        if ($resource['views'] !== []) {
+            $this->components->twoColumnDetail('Own views', implode(', ', array_map(
+                fn (string $screen, string $path): string => "{$screen}: {$path}",
+                array_keys((array) $resource['views']),
+                (array) $resource['views'],
+            )));
+        }
 
         foreach (['denied_actions' => 'Denied actions', 'searchable' => 'Searched by', 'sortable' => 'Sortable by'] as $key => $label) {
             $this->components->twoColumnDetail($label, implode(', ', (array) $resource[$key]) ?: 'none');

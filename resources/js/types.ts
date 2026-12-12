@@ -287,6 +287,9 @@ export interface ResourceLayoutNode {
     items?: ResourceLayoutNode[];
 }
 
+/** A resource's screens, as Resource::views() keys them. */
+export type ResourceScreenName = 'index' | 'create' | 'show' | 'edit' | 'history';
+
 export interface ResourceDefinition {
     uri_key: string;
     label: string;
@@ -308,6 +311,8 @@ export interface ResourceDefinition {
     tabs: ResourceTab[];
     /** The form's layout. Without it, fields are listed in order. */
     layout?: ResourceLayoutNode[];
+    /** The host's own views by screen. `name` is a Vue view's path, and null for Blade, which the server renders. */
+    views?: Partial<Record<ResourceScreenName, { type: 'vue' | 'blade'; name: string | null }>>;
     filters?: FilterDefinition[];
     /** Standalone actions shown at the top of the list. */
     actions?: ActionDefinition[];
@@ -529,13 +534,17 @@ declare global {
             icon: (name: string) => import('vue').Component;
             inputClasses: string;
             LocaleSwitcher: import('vue').Component;
+            notify: (message: string, tone?: 'success' | 'error') => void;
             part: (name: string, component: import('vue').Component) => void;
             relationOptionPage: (field: FieldDefinition, uriKey: string, search: string, page: number, params?: Record<string, string>) => Promise<FieldOptionPage>;
+            request: <T>(path: string, init?: RequestInit) => Promise<T>;
             RouterLink: typeof import('vue-router').RouterLink;
             slot: (name: string, component: import('vue').Component) => void;
             uploadFile: (uriKey: string, attribute: string, file: File, recordId?: string | number | null) => Promise<FileUpload>;
             t: (key: string, replacements?: Record<string, string | number | null>) => string;
             useRoute: typeof import('vue-router').useRoute;
+            useRouter: typeof import('vue-router').useRouter;
+            view: (path: string, component: import('vue').Component) => void;
             Vue: typeof import('vue');
             widget: (name: string, component: import('vue').Component) => void;
         };

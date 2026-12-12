@@ -10,6 +10,8 @@
         <x-admin::auth.input name="password" type="password" :label="__('admin::auth.password')" autocomplete="new-password" />
         <x-admin::auth.input name="password_confirmation" type="password" :label="__('admin::auth.confirm_password')" autocomplete="new-password" />
 
+        <x-admin::auth.turnstile page="register" />
+
         <x-admin::auth.button>{{ __('admin::auth.create_account') }}</x-admin::auth.button>
     </x-admin::auth.card>
 

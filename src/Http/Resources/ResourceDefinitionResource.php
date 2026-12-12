@@ -11,6 +11,7 @@ use Sevak88\Admin\Fields\FieldContext;
 use Sevak88\Admin\Filters\Filter;
 use Sevak88\Admin\RecordAction;
 use Sevak88\Admin\Resource as AdminResource;
+use Sevak88\Admin\Screens\ScreenView;
 
 /**
  * @property AdminResource $resource
@@ -46,6 +47,10 @@ class ResourceDefinitionResource extends JsonResource
             ),
             'tabs' => $adminResource->tabs(),
             'layout' => $adminResource->layout(),
+            'views' => (object) array_map(
+                fn (ScreenView $view): array => $view->toDefinition(),
+                $adminResource->screenViews(),
+            ),
             'actions' => array_map(
                 fn (Action $action): array => $action->toDefinition(),
                 $adminResource->standaloneActionsFor($request->user()),

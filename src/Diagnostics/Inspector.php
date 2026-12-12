@@ -16,6 +16,7 @@ use Sevak88\Admin\Filters\Filter;
 use Sevak88\Admin\RecordAction;
 use Sevak88\Admin\Resource as AdminResource;
 use Sevak88\Admin\Roles\Roles;
+use Sevak88\Admin\Support\Turnstile;
 use Sevak88\Admin\Widgets\Widget;
 use Stringable;
 use Throwable;
@@ -96,6 +97,7 @@ class Inspector
             'fields' => array_map(fn (Field $field): array => $this->describeField($field), $resource->flatFields()),
             'tabs' => $resource->tabs(),
             'layout' => $resource->layout(),
+            'views' => $resource->views(),
             'columns' => $columns === null ? null : array_map(fn (Field $column): string => $column->attribute, $columns),
             'filters' => array_map(fn (Filter $filter): array => [
                 'key' => $filter->key,
@@ -255,6 +257,7 @@ class Inspector
             'roles' => Roles::isEnabled(),
             'users' => (bool) config('admin.users.enabled'),
             'registration' => (bool) config('admin.registration.enabled'),
+            'turnstile' => Turnstile::isEnabled(),
             'two_factor' => (bool) config('admin.two_factor.enabled'),
             'impersonation' => (bool) config('admin.impersonation.enabled'),
             'logs' => (bool) config('admin.logs.enabled'),

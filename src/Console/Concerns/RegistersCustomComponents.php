@@ -34,7 +34,8 @@ trait RegistersCustomComponents
 
         $entry = $files->get($entryPath);
 
-        if (str_contains($entry, 'import.meta.glob')) {
+        // The views folder is found by file name in older entry files too, so look for the fields folder.
+        if (str_contains($entry, './fields/*')) {
             return;
         }
 
@@ -49,6 +50,36 @@ trait RegistersCustomComponents
         }
 
         $this->hasListedEntry = true;
+    }
+
+    /**
+     * Create the build config and the entry file on first use, and make an entry file from before views register them.
+     */
+    private function registerViews(Filesystem $files): void
+    {
+        $configPath = resource_path('admin/vite.config.js');
+        $entryPath = resource_path('admin/index.js');
+
+        if (! $files->exists($configPath)) {
+            $files->copy(__DIR__.'/../../../stubs/custom/vite.config.js', $configPath);
+        }
+
+        if (! $files->exists($entryPath)) {
+            $files->copy(__DIR__.'/../../../stubs/custom/index.js', $entryPath);
+
+            return;
+        }
+
+        if (! str_contains($files->get($entryPath), './views/')) {
+            $files->append($entryPath, <<<'JS'
+
+            // Every views/**/*.vue file can be named in a resource's views(), such as orders/Show.vue.
+            for (const [path, component] of Object.entries(import.meta.glob('./views/**/*.vue', { eager: true, import: 'default' }))) {
+                window.Admin.view(path.slice('./views/'.length), component);
+            }
+
+            JS);
+        }
     }
 
     /**

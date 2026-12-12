@@ -25,6 +25,7 @@ use Sevak88\Admin\Http\Controllers\RecordController;
 use Sevak88\Admin\Http\Controllers\RelatedRecordController;
 use Sevak88\Admin\Http\Controllers\ReorderController;
 use Sevak88\Admin\Http\Controllers\ResourceController;
+use Sevak88\Admin\Http\Controllers\ScreenViewController;
 use Sevak88\Admin\Http\Controllers\TrashController;
 
 Route::controller(AccountController::class)
@@ -69,6 +70,10 @@ Route::get('search', GlobalSearchController::class)->middleware('throttle:60,1')
 
 Route::get('resources', [ResourceController::class, 'index'])->name('resources.index');
 Route::get('resources/{adminResource}', [ResourceController::class, 'show'])->name('resources.show');
+
+Route::get('resources/{adminResource}/views/{screen}', [ScreenViewController::class, 'resource'])
+    ->whereIn('screen', ['index', 'create'])
+    ->name('resources.view');
 
 Route::get('resources/{adminResource}/fields/{attribute}/options', FieldOptionsController::class)
     ->name('fields.options');
@@ -131,6 +136,7 @@ Route::controller(RecordController::class)
         Route::post('/', 'store')->name('store');
         Route::get('{adminRecord}', 'show')->withTrashed()->name('show');
         Route::get('{adminRecord}/edit', 'edit')->name('edit');
+        Route::get('{adminRecord}/views/{screen}', [ScreenViewController::class, 'record'])->whereIn('screen', ['show', 'edit', 'history'])->withTrashed()->name('view');
         Route::get('{adminRecord}/audit', [AuditController::class, 'index'])->withTrashed()->name('audit');
         Route::get('{adminRecord}/duplicate', [DuplicateController::class, 'show'])->name('duplicate.show');
         Route::post('{adminRecord}/duplicate', [DuplicateController::class, 'store'])->name('duplicate.store');

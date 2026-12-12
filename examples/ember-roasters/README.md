@@ -14,6 +14,7 @@ The folders mirror a Laravel app, and every class is in the `App` namespace, so 
 | `public/images` | The Ember Roasters logo |
 | `lang/vendor/admin/de` | A complete German translation of the admin's interface |
 | `app/Admin/Fields`, `resources/admin` | `StarRating`, a field type made with `admin:field`, and `ShopLink`, a link beside the dashboard heading added to the `dashboard.actions` slot |
+| `resources/admin/views`, `resources/views/admin` | Screens of its own: a Vue welcome page before the banner form, and a Blade page for each tag listing its products |
 
 ## Try it
 
@@ -31,7 +32,7 @@ npx vite build --config resources/admin/vite.config.js
 
 `admin:install` already created `app/Providers/AdminServiceProvider.php`, which `cp -n` keeps, so copy the `Admin::navigationGroups()` call from the example's provider into yours. Without it, the sidebar still groups the resources, with folder icons and Marketing open.
 
-The last line builds the star rating field and the shop link. It needs `vite`, `@vitejs/plugin-vue` and `vue` installed as dev dependencies. Without it, the staff rating shows as a text input and the shop link is missing, and everything else works.
+The last line builds the star rating field, the shop link and the banner welcome page. It needs `vite`, `@vitejs/plugin-vue` and `vue` installed as dev dependencies. Without it, the staff rating shows as a text input the shop link is missing and creating a banner shows a message that its view is not built, and everything else works.
 
 To match the screenshots, add to `.env`:
 

@@ -115,17 +115,18 @@ function toggleGroup(group: SidebarGroup): void {
     }
 }
 
-const activeGroupKey = computed(() => {
+const activeGroup = computed(() => {
     const entry = entries.value.find((candidate) => candidate.type === 'group' && candidate.active);
 
-    return entry?.type === 'group' ? entry.group.key : null;
+    return entry?.type === 'group' ? entry.group : null;
 });
+const activeGroupKey = computed(() => activeGroup.value?.key ?? null);
 
 // The group holding the current page opens, so its link is never hidden. It is not remembered, so it can still be closed.
 watch(
     activeGroupKey,
     (key) => {
-        if (key !== null && openGroups.value[key] === false) {
+        if (key !== null && activeGroup.value && !isGroupOpen(activeGroup.value)) {
             openGroups.value = { ...openGroups.value, [key]: true };
         }
     },

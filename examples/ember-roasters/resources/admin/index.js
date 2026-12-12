@@ -25,3 +25,8 @@ registerAll(widgets, 'Widget', window.Admin.widget);
 import ShopLink from './ShopLink.vue';
 
 window.Admin.slot('dashboard.actions', ShopLink);
+
+// Every views/**/*.vue file can be named in a resource's views(), such as orders/Show.vue.
+for (const [path, component] of Object.entries(import.meta.glob('./views/**/*.vue', { eager: true, import: 'default' }))) {
+    window.Admin.view(path.slice('./views/'.length), component);
+}

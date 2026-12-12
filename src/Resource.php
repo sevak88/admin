@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 use LogicException;
 use Sevak88\Admin\Actions\Action;
 use Sevak88\Admin\Actions\BulkAction;
@@ -24,6 +25,8 @@ use Sevak88\Admin\Fields\Tab;
 use Sevak88\Admin\Filters\Filter;
 use Sevak88\Admin\Ordering\Reorder;
 use Sevak88\Admin\Roles\Roles;
+use Sevak88\Admin\Screens\Screen;
+use Sevak88\Admin\Screens\ScreenView;
 use Sevak88\Admin\Search\GlobalSearch;
 use Sevak88\Admin\Support\FieldConditions;
 use Sevak88\Admin\Support\FieldDependencies;
@@ -643,6 +646,42 @@ abstract class Resource
     public function navigationOrder(): int
     {
         return 0;
+    }
+
+    /**
+     * Replace this resource's screens with views of your own, keyed by screen: index, create, show, edit or history.
+     *
+     * A path ending in .vue is a component in resources/admin/views, such as orders/Show.vue.
+     * Any other is a Blade view, such as admin.orders.show. A view can hold anything, and the
+     * screen's own permission still applies. Screens left out keep the admin's version.
+     *
+     * @return array<string, string>
+     */
+    public function views(): array
+    {
+        return [];
+    }
+
+    /**
+     * Get the views from views(), checked and keyed by screen.
+     *
+     * @return array<string, ScreenView>
+     *
+     * @throws InvalidArgumentException When a key is not a screen, or a path names no view.
+     */
+    public function screenViews(): array
+    {
+        $views = [];
+
+        foreach ($this->views() as $screen => $path) {
+            if (Screen::tryFrom($screen) === null) {
+                throw new InvalidArgumentException(static::class."::views() has no screen [{$screen}]. Use ".implode(', ', array_column(Screen::cases(), 'value')).'.');
+            }
+
+            $views[$screen] = ScreenView::from($path);
+        }
+
+        return $views;
     }
 
     /**

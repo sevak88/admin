@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Sevak88\Admin\Support\Turnstile;
 use Sevak88\Admin\TwoFactor\TwoFactor;
 use Sevak88\Admin\Users\Impersonation;
 
@@ -42,6 +43,9 @@ class LoginController
                 'email' => __('admin::auth.throttle', ['seconds' => RateLimiter::availableIn($rateLimitKey)]),
             ]);
         }
+
+        // After the limit, so a blocked attempt sends no request, and before the password, so a bot learns nothing about it.
+        Turnstile::verify($request, 'login');
 
         $guard = $this->guard();
         $user = $guard->getProvider()->retrieveByCredentials($credentials);

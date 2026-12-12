@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.39.0
+
+### Added
+
+- Screens of your own. A resource's `views()` replaces its `index`, `create`, `show`, `edit` or `history` screen with a Vue component, such as `orders/Show.vue`, or a Blade view, such as `admin.orders.show`. A view can hold anything, the screen's permission still applies, and a Vue view can draw the admin's own screen in its slot.
+- `php artisan admin:view orders/Show.vue` or `admin:view admin.orders.show` creates a starter view, and registers Vue views in an existing `resources/admin/index.js`.
+- `window.Admin` has `view()`, `request()`, which calls the admin's API, `notify()` and `useRouter()`.
+- `admin:doctor` finds missing views and entry files that do not register them, and `admin:inspect` lists each resource's views.
+- Cloudflare Turnstile on the login, registration, forgot password and reset password pages. Set `ADMIN_TURNSTILE_SITE_KEY` and `ADMIN_TURNSTILE_SECRET_KEY` to turn it on, and `turnstile.pages` to choose the pages. If you published one of these pages, add `<x-admin::auth.turnstile page="login" />` above its button first. `admin:doctor` checks this.
+
+### Fixed
+
+- A sidebar group declared `collapsed()` opens when it holds the current page. It stayed closed until an admin opened it once.
+
 ## 0.38.0
 
 ### Added

@@ -510,6 +510,7 @@ return [
 
     'error_session' => 'Your session has ended. Reload the page and log in again.',
     'error_forbidden' => 'You do not have permission to do this.',
+    'view_not_built' => 'The view :name is not in the admin\'s build. Build resources/admin, or check the path.',
     'error_missing' => 'This record no longer exists.',
     'error_server' => 'The server could not complete this request. Try again.',
     'error_network' => 'The server could not be reached. Check your connection and try again.',

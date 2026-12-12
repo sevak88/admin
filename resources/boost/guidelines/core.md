@@ -23,7 +23,7 @@ This project uses `sevak88/admin`, a CRUD admin for Eloquent models. You describ
 7. **Narrow records in `query()`.** Override `Resource::query()` to scope what a resource shows. Records outside it are a 404 everywhere, including actions and exports.
 8. **Use `deniedActions()` to switch an action off for everyone**, such as `RecordAction::Delete`, and the policy when it depends on the admin or the record.
 9. **Never edit `vendor/sevak88/admin` or `public/vendor/admin`.** Change behaviour through the resource, config, published views or language files. After updating the package, run `php artisan admin:install`, which is safe to repeat.
-10. **No Node build is needed** unless you publish a field, screen part or widget, or generate a field with `admin:field`. Those compile with `npx vite build --config resources/admin/vite.config.js`.
+10. **No Node build is needed** unless you publish a field, screen part or widget, generate a field with `admin:field`, or write a Vue screen with `admin:view`. Those compile with `npx vite build --config resources/admin/vite.config.js`.
 11. **Interface text belongs in language files** under `lang/vendor/admin/{locale}`, not in Vue or Blade.
 12. **Look before you change, check after.** `php artisan admin:inspect {resource}` shows a resource as the app really has it: fields, rules, columns, filters, actions and policy. After a change, run `php artisan admin:doctor` and fix every error it reports before you finish.
 
@@ -78,6 +78,7 @@ Fields show on the list, the detail page and the form unless hidden with `hideFr
 | `admin:install` | First setup, and after every package update |
 | `admin:resource {Model}` | A resource and policy from the model's table. `--model=` for models outside `App\Models` |
 | `admin:field {Name}` | A new field type: a PHP class and a Vue component |
+| `admin:view {path}` | A screen of your own, named in a resource's `views()`: `orders/Show.vue` for Vue, `admin.orders.show` for Blade |
 | `admin:publish {item}` | Copy one view, language file, field, screen part or widget to customise. `--list` shows them all |
 | `admin:make-user` | Create an admin login. `--super` gives the super role |
 | `admin:roles` | Give every current admin the super role before turning roles on |

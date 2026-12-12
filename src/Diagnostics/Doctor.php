@@ -24,6 +24,7 @@ use Sevak88\Admin\RecordAction;
 use Sevak88\Admin\Resource as AdminResource;
 use Sevak88\Admin\Roles\HoldsAdminRoles;
 use Sevak88\Admin\Roles\Roles;
+use Sevak88\Admin\Support\Turnstile;
 use Sevak88\Admin\Widgets\Widget;
 use Throwable;
 
@@ -51,6 +52,7 @@ class Doctor
             $this->check('migrations', 'Setup', "The admin's migrations have run", fn (): array => $this->checkMigrations()),
             $this->check('admins', 'Setup', 'An admin can log in', fn (): array => $this->checkAdmins()),
             $this->check('roles', 'Setup', 'Roles are set up, or off', fn (): array => $this->checkRoles()),
+            $this->check('turnstile', 'Setup', 'Cloudflare Turnstile is set up, or off', fn (): array => $this->checkTurnstile()),
             $this->check('discovery', 'Resources', 'Every resource class is registered', fn (): array => $this->checkDiscovery($resources['resources'])),
         ];
 
@@ -207,6 +209,52 @@ class Doctor
     }
 
     /**
+     * @return list<Finding>
+     */
+    private function checkTurnstile(): array
+    {
+        $siteKey = Turnstile::siteKey();
+        $secretKey = Turnstile::secretKey();
+
+        if ($siteKey === '' && $secretKey === '') {
+            return [];
+        }
+
+        if (! Turnstile::isEnabled()) {
+            $missing = $siteKey === '' ? 'ADMIN_TURNSTILE_SITE_KEY' : 'ADMIN_TURNSTILE_SECRET_KEY';
+
+            return [Finding::error("Only one Turnstile key is set, so the auth pages have no check. {$missing} is empty.", 'Set both keys from the Cloudflare dashboard, or neither.')];
+        }
+
+        $findings = [];
+        $pages = array_values((array) config('admin.turnstile.pages'));
+        $unknown = array_diff($pages, Turnstile::PAGES);
+
+        if ($unknown !== []) {
+            $findings[] = Finding::error('admin.turnstile.pages has names that are not pages: '.implode(', ', $unknown).'.', 'Use '.implode(', ', Turnstile::PAGES).'.');
+        }
+
+        // Cloudflare's published test keys start with a digit and x followed by zeros, and one secret accepts anybody.
+        if (app()->isProduction() && preg_match('/^[123]x0{10}/', $secretKey) === 1) {
+            $findings[] = Finding::error('ADMIN_TURNSTILE_SECRET_KEY is one of Cloudflare\'s test keys, which do not stop bots.', 'Create a widget in the Cloudflare dashboard and use its keys.');
+        }
+
+        // A page copied before the check existed shows no widget, so the server refuses everyone who uses it.
+        foreach (array_intersect(Turnstile::PAGES, $pages) as $page) {
+            $copy = resource_path("views/vendor/admin/{$page}.blade.php");
+
+            if ($this->files->exists($copy) && ! str_contains($this->files->get($copy), 'auth.turnstile')) {
+                $findings[] = Finding::error(
+                    "Your copy of the {$page} page does not show the Turnstile check, so nobody can send its form.",
+                    "Add <x-admin::auth.turnstile page=\"{$page}\" /> above the button in {$this->relativePath($copy)}.",
+                );
+            }
+        }
+
+        return $findings;
+    }
+
+    /**
      * Resource classes in subfolders of the resources folder, which discovery does not scan.
      *
      * @param  list<AdminResource>  $resources
@@ -263,6 +311,7 @@ class Doctor
             ...$this->checkPolicy($resource),
             ...$this->checkColumns($resource),
             ...$this->checkRelationships($resource, $resources),
+            ...$this->checkViews($resource),
         ];
     }
 
@@ -276,6 +325,7 @@ class Doctor
         }
 
         $resource->layout();
+        $resource->screenViews();
         $resource->pageSizes();
         $resource->searchableAttributes();
 
@@ -432,6 +482,47 @@ class Doctor
         return $findings;
     }
 
+    /**
+     * Views named in views() need a Blade view Laravel finds, or a component the shared build registers.
+     *
+     * @return list<Finding>
+     */
+    private function checkViews(AdminResource $resource): array
+    {
+        $findings = [];
+
+        foreach ($resource->screenViews() as $screen => $view) {
+            if (! $view->isVue) {
+                if (! view()->exists($view->name)) {
+                    $findings[] = Finding::error(
+                        "views() names the Blade view [{$view->name}] for the {$screen} screen, which does not exist, so the screen fails.",
+                        "Run php artisan admin:view {$view->name}, or fix the name.",
+                        $resource::class,
+                    );
+                }
+
+                continue;
+            }
+
+            // Only a warning, because a plugin's own script may register the component.
+            if (! $this->files->exists($view->componentPath())) {
+                $findings[] = Finding::warning(
+                    "views() names [{$view->name}.vue] for the {$screen} screen, which is not in resources/admin/views, so the screen fails unless a plugin registers it.",
+                    "Run php artisan admin:view {$view->name}.vue, or fix the path.",
+                    $resource::class,
+                );
+            } elseif (! $this->files->exists($entry = resource_path('admin/index.js')) || ! str_contains($this->files->get($entry), 'views/')) {
+                $findings[] = Finding::warning(
+                    "resources/admin/index.js does not register the views folder, so [{$view->name}.vue] is not in the build.",
+                    'Run php artisan admin:view with any new path, which adds the lines, or copy them from the package\'s stubs/custom/index.js.',
+                    $resource::class,
+                );
+            }
+        }
+
+        return $findings;
+    }
+
     private function relatedResourceOf(Field $field): ?string
     {
         if (! method_exists($field, 'relatedResource')) {
@@ -494,7 +585,7 @@ class Doctor
 
         $sources = [$root.'/index.js'];
 
-        foreach (['fields', 'parts', 'widgets'] as $folder) {
+        foreach (['fields', 'parts', 'views', 'widgets'] as $folder) {
             if ($this->files->isDirectory("{$root}/{$folder}")) {
                 $sources = [...$sources, ...array_map(fn (\SplFileInfo $file): string => $file->getPathname(), $this->files->allFiles("{$root}/{$folder}"))];
             }

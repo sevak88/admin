@@ -11,6 +11,8 @@
         <x-admin::auth.input name="password" type="password" :label="__('admin::auth.new_password')" autocomplete="new-password" autofocus />
         <x-admin::auth.input name="password_confirmation" type="password" :label="__('admin::auth.confirm_password')" autocomplete="new-password" />
 
+        <x-admin::auth.turnstile page="reset-password" />
+
         <x-admin::auth.button>{{ __('admin::auth.reset_password') }}</x-admin::auth.button>
     </x-admin::auth.card>
 

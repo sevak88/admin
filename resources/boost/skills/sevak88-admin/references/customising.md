@@ -1,8 +1,8 @@
 # Customising
 
-Full guides: [Configuration](https://admin.webtop.us/docs/reference/configuration.html), [Commands](https://admin.webtop.us/docs/reference/commands.html), [Publishing](https://admin.webtop.us/docs/extend/publishing.html), [Your own field types](https://admin.webtop.us/docs/extend/custom-fields.html), [Screen parts and slots](https://admin.webtop.us/docs/extend/parts-and-slots.html), [Languages](https://admin.webtop.us/docs/panel/languages.html), [Branding](https://admin.webtop.us/docs/panel/branding.html).
+Full guides: [Configuration](https://admin.webtop.us/docs/reference/configuration.html), [Commands](https://admin.webtop.us/docs/reference/commands.html), [Publishing](https://admin.webtop.us/docs/extend/publishing.html), [Your own field types](https://admin.webtop.us/docs/extend/custom-fields.html), [Screens of your own](https://admin.webtop.us/docs/extend/screens.html), [Screen parts and slots](https://admin.webtop.us/docs/extend/parts-and-slots.html), [Languages](https://admin.webtop.us/docs/panel/languages.html), [Branding](https://admin.webtop.us/docs/panel/branding.html).
 
-Change behaviour in this order, and stop at the first that works: the resource class, `config/admin.php` or `.env`, a published view or language file, a slot, a published screen part or field. Never edit `vendor/sevak88/admin` or `public/vendor/admin`.
+Change behaviour in this order, and stop at the first that works: the resource class, `config/admin.php` or `.env`, a published view or language file, a slot, a published screen part or field, a screen of your own. Never edit `vendor/sevak88/admin` or `public/vendor/admin`.
 
 ## Config
 
@@ -37,6 +37,7 @@ Access settings are in [access.md](access.md).
 | `admin:install` | First setup, and after each update. Safe to run again: keeps your edited files |
 | `admin:resource {Model}` | Generate a resource and policy. `--model=`, `--without-policy`, `--force` |
 | `admin:field {Name}` | Generate a field type |
+| `admin:view {path}` | Create a screen of your own: `orders/Show.vue` for Vue, `admin.orders.show` for Blade |
 | `admin:publish {items?*}` | Copy package files to customise. `--list` shows everything with what you changed |
 | `admin:make-user` | Create an admin. `--super` for the super role |
 | `admin:roles` | Give current admins the super role before turning roles on |
@@ -67,7 +68,7 @@ npx vite build --config resources/admin/vite.config.js
 
 - Commit `resources/admin/dist`, or build it on deploy. Commit `resources/admin/published.json` too.
 - Components can only use Tailwind classes already in the admin's CSS. Add a `<style>` block for anything new.
-- `resources/admin/index.js` registers every `fields/*Field.vue`, `parts/*Part.vue` and `widgets/*Widget.vue` by file name. Add your own `window.Admin.slot()` and `window.Admin.filter()` calls below its comment.
+- `resources/admin/index.js` registers every `fields/*Field.vue`, `parts/*Part.vue` and `widgets/*Widget.vue` by file name, and every file in `views/` by its path. Add your own `window.Admin.slot()` and `window.Admin.filter()` calls below its comment.
 
 ## Custom field types
 
@@ -134,6 +135,68 @@ Emit `update:modelValue` with the new value, and only the field's own value. Dis
 
 `admin:publish fields/text` copies a core field to edit. `RichText`, `Repeater`, `HasMany`, `HasOne`, `Tags`, `KeyValue`, `Markdown`, `Icon`, `DateRange`, `Media`, `Hidden` and the pivot form of `BelongsToMany` cannot be published.
 
+## Screens of your own
+
+A resource's `views()` replaces whole screens, keyed `index`, `create`, `show`, `edit` or `history`. Any other key throws. Screens left out stay as they are.
+
+```php
+public function views(): array
+{
+    return [
+        'index' => 'admin.orders.index',   // Blade: resources/views/admin/orders/index.blade.php
+        'create' => 'orders/Welcome.vue',  // Vue: resources/admin/views/orders/Welcome.vue
+        'show' => 'orders/Show.vue',
+    ];
+}
+```
+
+```bash
+php artisan admin:view orders/Show.vue      # Vue: then build resources/admin
+php artisan admin:view admin.orders.index   # Blade: works at once
+```
+
+A view can hold anything, such as a welcome page on the create screen. The screen's own permission still applies.
+
+**Vue** views may declare the props `resource`, `record`, `recordId` and `screen`. Declare only those you use. `record` has `id`, `title`, `fields`, `labels` and `abilities`, and is `null` on `index` and `create`. Emit `reload` to load it again, which also redraws the admin's screen in the slot, so never emit it over a form with unsaved input. `<slot />` draws the admin's own screen, so a view can add to it:
+
+```vue
+<script setup>
+const props = defineProps({ resource: Object, record: Object });
+const emit = defineEmits(['reload']);
+const { AppButton, notify, request } = window.Admin;
+
+async function markPaid() {
+    try {
+        await request(`/resources/${props.resource.uri_key}/records/${props.record.id}/fields/paid`, {
+            method: 'PATCH',
+            body: JSON.stringify({ paid: true }),
+        });
+        notify('Marked as paid');
+        emit('reload');
+    } catch (error) {
+        notify(error.message, 'error');
+    }
+}
+</script>
+
+<template>
+    <div>
+        <AppButton @click="markPaid">Mark as paid</AppButton>
+        <slot />
+    </div>
+</template>
+```
+
+This `PATCH` saves one field, which must be an `inlineEditable()` list column. `PUT` on the record saves the whole form.
+
+**Blade** views get `$resource`, `$record` (the model, or `null`) and `$screen`. Add other data with a view composer. They are drawn inside the admin's layout, so write only the content, with no `<html>` or `@extends`.
+
+- `request()` sees the page's query. For paging use `$orders->withPath('')`, so links point at the page and not at the API.
+- Link to admin pages with `route('admin.app', 'resources/orders/create')`. They open without a reload.
+- Scripts run each time the view is drawn, but a module file runs once per page load, and `DOMContentLoaded` has passed. Listen for `admin:view` on `document`, whose `detail` has `element`, `resource`, `screen` and `recordId`.
+- Send forms with `fetch`. A normal form post works, but `$errors` and `old()` are empty when the admin shows the view again.
+- The whole model is available, so print only what the admin may see.
+
 ## Screen parts and slots
 
 Replace a part with `admin:publish parts/{name}`: `sidebar`, `topbar`, `dashboard`, `index-header`, `detail-header`, `form-header`, `form-tabs`, `form-footer`. Parts only draw: keep their props and events, and keep the `<AppSlot>` tags they contain.
@@ -173,6 +236,10 @@ Everything a field, part, widget, filter or slot component may use is on `window
 | `editor(name, editor)` | Registers a rich text editor that `RichText::editor(name)` can choose |
 | `part(name, component)` | Replaces a screen part |
 | `slot(name, component)`, `AppSlot` | Adds a component to a slot point, and renders one: `<AppSlot name="sidebar.after-nav" />` |
+| `view(path, component)` | Registers a component that `views()` can name. The shared build does it for `resources/admin/views` |
+| `request(path, init?)` | Calls the admin's JSON API, such as `/resources/orders/records/5`, with the session and CSRF token. Returns the JSON, and rejects with `message`, `status` and `errors` |
+| `notify(message, tone?)` | Shows the admin's notice. `tone` is `success` or `error` |
+| `useRouter()` | The admin's router: `useRouter().push({ name: 'records.show', params: { resource, id } })` |
 | `fieldOptionPage(uriKey, attribute, search, page, params?)` | One page of a relationship field's options, as `{ options, hasMore }`. `params` takes `type` for `MorphTo`, or `depends` for a field with `dependsOn()` |
 | `relationOptionPage(field, uriKey, search, page, params?)` | As `fieldOptionPage()`, but follows `field.meta.options_path` when an action's form sets it. A relationship field must use this one, or it fails in action forms |
 | `fieldOptions(uriKey, attribute, search)` | The first page of options |

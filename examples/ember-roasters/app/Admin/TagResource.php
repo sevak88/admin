@@ -31,6 +31,14 @@ class TagResource extends Resource
         return (string) $record->getAttribute('name');
     }
 
+    /**
+     * @return array<string, string>
+     */
+    public function views(): array
+    {
+        return ['show' => 'admin.tags.show'];
+    }
+
     public function fields(): array
     {
         return [

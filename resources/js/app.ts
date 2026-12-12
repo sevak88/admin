@@ -1,7 +1,7 @@
 import '../css/admin.css';
 import * as Vue from 'vue';
 import { createApp } from 'vue';
-import { createRouter, createWebHistory, RouterLink, useRoute } from 'vue-router';
+import { createRouter, createWebHistory, RouterLink, useRoute, useRouter } from 'vue-router';
 import App from '@/App.vue';
 import AppActions from '@/components/AppActions.vue';
 import AppButton from '@/components/AppButton.vue';
@@ -22,21 +22,19 @@ import LocaleSwitcher from '@/components/LocaleSwitcher.vue';
 import { registerField } from '@/fields/registry';
 import { inputClasses } from '@/fields/styles';
 import { registerFilter } from '@/filters/registry';
-import { api } from '@/lib/api';
+import { api, request } from '@/lib/api';
 import { registerRichTextEditor } from '@/lib/editor';
 import { t } from '@/lib/i18n';
 import { icon } from '@/lib/icons';
 import { formatNumber } from '@/lib/numbers';
 import { registerPart, registerSlot } from '@/lib/parts';
-import { loadResources } from '@/lib/state';
+import { loadResources, showNotice } from '@/lib/state';
+import { registerView } from '@/lib/views';
 import AccountPage from '@/pages/AccountPage.vue';
 import DashboardPage from '@/pages/DashboardPage.vue';
 import LogsPage from '@/pages/LogsPage.vue';
 import NotFoundPage from '@/pages/NotFoundPage.vue';
-import RecordDetailPage from '@/pages/RecordDetailPage.vue';
-import RecordFormPage from '@/pages/RecordFormPage.vue';
-import RecordHistoryPage from '@/pages/RecordHistoryPage.vue';
-import RecordIndexPage from '@/pages/RecordIndexPage.vue';
+import ResourceScreen from '@/pages/ResourceScreen.vue';
 import { registerWidget } from '@/widgets/registry';
 
 window.Admin = {
@@ -65,13 +63,17 @@ window.Admin = {
     icon,
     inputClasses,
     LocaleSwitcher,
+    notify: showNotice,
     part: registerPart,
     relationOptionPage: api.relationOptionPage,
+    request,
     RouterLink,
     slot: registerSlot,
     t,
     uploadFile: api.uploadFile,
     useRoute,
+    useRouter,
+    view: registerView,
     Vue,
     widget: registerWidget,
 };
@@ -84,11 +86,11 @@ const createAdminRouter = () =>
         history: createWebHistory(window.AdminConfig.basePath),
         routes: [
             { path: '/', name: 'home', component: DashboardPage },
-            { path: '/resources/:resource', name: 'records.index', component: RecordIndexPage },
-            { path: '/resources/:resource/create', name: 'records.create', component: RecordFormPage },
-            { path: '/resources/:resource/records/:id', name: 'records.show', component: RecordDetailPage },
-            { path: '/resources/:resource/records/:id/edit', name: 'records.edit', component: RecordFormPage },
-            { path: '/resources/:resource/records/:id/history', name: 'records.history', component: RecordHistoryPage },
+            { path: '/resources/:resource', name: 'records.index', component: ResourceScreen, props: { screen: 'index' } },
+            { path: '/resources/:resource/create', name: 'records.create', component: ResourceScreen, props: { screen: 'create' } },
+            { path: '/resources/:resource/records/:id', name: 'records.show', component: ResourceScreen, props: { screen: 'show' } },
+            { path: '/resources/:resource/records/:id/edit', name: 'records.edit', component: ResourceScreen, props: { screen: 'edit' } },
+            { path: '/resources/:resource/records/:id/history', name: 'records.history', component: ResourceScreen, props: { screen: 'history' } },
             { path: '/account', name: 'account', component: AccountPage },
             { path: '/logs/:file?', name: 'logs', component: LogsPage },
             { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundPage },

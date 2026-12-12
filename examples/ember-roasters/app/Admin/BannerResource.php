@@ -34,6 +34,14 @@ class BannerResource extends Resource
         return (string) $record->getAttribute('title');
     }
 
+    /**
+     * @return array<string, string>
+     */
+    public function views(): array
+    {
+        return ['create' => 'banners/Create.vue'];
+    }
+
     public function fields(): array
     {
         return [

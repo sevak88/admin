@@ -14,6 +14,7 @@ use Sevak88\Admin\Console\InstallCommand;
 use Sevak88\Admin\Console\MakeFieldCommand;
 use Sevak88\Admin\Console\MakeResourceCommand;
 use Sevak88\Admin\Console\MakeUserCommand;
+use Sevak88\Admin\Console\MakeViewCommand;
 use Sevak88\Admin\Console\PublishCommand;
 use Sevak88\Admin\Console\ResetTwoFactorCommand;
 use Sevak88\Admin\Console\RolesCommand;
@@ -109,7 +110,7 @@ class AdminServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
         if ($this->app->runningInConsole()) {
-            $this->commands([AiCommand::class, DoctorCommand::class, InspectCommand::class, InstallCommand::class, MakeFieldCommand::class, MakeResourceCommand::class, MakeUserCommand::class, PublishCommand::class, ResetTwoFactorCommand::class, RolesCommand::class]);
+            $this->commands([AiCommand::class, DoctorCommand::class, InspectCommand::class, InstallCommand::class, MakeFieldCommand::class, MakeResourceCommand::class, MakeUserCommand::class, MakeViewCommand::class, PublishCommand::class, ResetTwoFactorCommand::class, RolesCommand::class]);
 
             $this->publishes([
                 __DIR__.'/../config/admin.php' => config_path('admin.php'),

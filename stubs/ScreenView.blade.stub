@@ -1,0 +1,5 @@
+{{--
+    A screen of the admin. Name this view in a resource's views().
+    $resource is the resource, $screen the screen's name, and $record the model, or null on the index and create screens.
+--}}
+<h1 class="text-2xl font-semibold tracking-tight">{{ $record ? $resource->title($record) : $resource->label() }}</h1>
