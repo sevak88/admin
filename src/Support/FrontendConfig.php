@@ -19,6 +19,8 @@ class FrontendConfig
      *
      * impersonation is set while a super admin is logged in as this admin, with the super admin's name and this admin's email, which tells apart admins with one name.
      *
+     * systemInfo is whether the user gets the system information button in the top bar.
+     *
      * @param  array{delete: bool}|null  $logs
      * @param  array{impersonatorName: string|null, userEmail: string|null}|null  $impersonation
      * @param  array<int, NavigationGroup>  $navigationGroups
@@ -31,6 +33,7 @@ class FrontendConfig
      *     logs: array{delete: bool}|null,
      *     navigationGroups: array<int, array{key: string, label: string, icon: string, collapsed: bool}>,
      *     impersonation: array{impersonatorName: string|null, userEmail: string|null}|null,
+     *     systemInfo: bool,
      *     basePath: string,
      *     apiBase: string,
      *     loginUrl: string,
@@ -49,7 +52,7 @@ class FrontendConfig
      *     iconsUrl: ?string,
      * }
      */
-    public static function make(?string $userName = null, bool $showsDashboard = true, ?array $logs = null, ?array $impersonation = null, array $navigationGroups = []): array
+    public static function make(?string $userName = null, bool $showsDashboard = true, ?array $logs = null, ?array $impersonation = null, array $navigationGroups = [], bool $showsSystemInfo = false): array
     {
         $basePath = '/'.trim((string) config('admin.path'), '/');
 
@@ -62,6 +65,7 @@ class FrontendConfig
             'logs' => $logs,
             'navigationGroups' => array_map(fn (NavigationGroup $group): array => $group->toDefinition(), $navigationGroups),
             'impersonation' => $impersonation,
+            'systemInfo' => $showsSystemInfo,
             'basePath' => $basePath,
             'apiBase' => rtrim($basePath, '/').'/api',
             'loginUrl' => route('admin.login'),

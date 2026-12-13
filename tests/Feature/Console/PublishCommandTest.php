@@ -338,7 +338,7 @@ it('takes every import of every published part from window.Admin', function () {
         }
     }
 
-    expect(File::get(resource_path('admin/parts/TopbarPart.vue')))->toContain('const { AppGlobalSearch, AppSlot, LocaleSwitcher, RouterLink, icon, t } = window.Admin;')
+    expect(File::get(resource_path('admin/parts/TopbarPart.vue')))->toContain('const { AppGlobalSearch, AppSlot, AppSystemInfo, LocaleSwitcher, RouterLink, icon, t } = window.Admin;')
         ->and(File::get(resource_path('admin/parts/FormTabsPart.vue')))->toContain("import { computed, nextTick } from 'vue';\nconst { AppSelect, t } = window.Admin;");
 });
 

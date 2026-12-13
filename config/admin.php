@@ -404,4 +404,29 @@ return [
         'per_page' => 50,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | System information
+    |--------------------------------------------------------------------------
+    |
+    | A button in the top bar that shows the environment, the Laravel, PHP and
+    | package versions, the drivers in use and the server's limits. It never
+    | shows credentials, host names or file paths.
+    |
+    | While roles are off, every admin may open it. While roles are on, only
+    | super admins may.
+    |
+    | It also lists known vulnerabilities in your Composer packages, like
+    | "composer audit". Opening it sends Packagist the names of your packages
+    | that came from there, at most twice a day, and never those of private
+    | packages. With check_updates on, it also asks Packagist for newer
+    | releases of Laravel and this package.
+    |
+    */
+
+    'system_info' => [
+        'enabled' => (bool) env('ADMIN_SYSTEM_INFO', true),
+        'check_updates' => (bool) env('ADMIN_SYSTEM_INFO_UPDATES', true),
+    ],
+
 ];

@@ -9,6 +9,7 @@ use Sevak88\Admin\Admin;
 use Sevak88\Admin\Logs\LogFiles;
 use Sevak88\Admin\Support\Assets;
 use Sevak88\Admin\Support\FrontendConfig;
+use Sevak88\Admin\Support\SystemInfo;
 use Sevak88\Admin\Users\Impersonation;
 
 class AppController
@@ -17,7 +18,8 @@ class AppController
      * Serve the single-page application for every admin URL.
      *
      * The page says whether the user may open the dashboard, so the sidebar can leave it out
-     * and the home page can open the first resource instead. The same goes for the log files screen.
+     * and the home page can open the first resource instead. The same goes for the log files screen
+     * and the system information button.
      * While a super admin is logged in as this admin, the page names them, for the way back.
      * The sidebar's groups come with the page, with names in the admin's language.
      */
@@ -43,6 +45,7 @@ class AppController
                     'userEmail' => is_string($userEmail) ? $userEmail : null,
                 ],
                 $user === null ? [] : $admin->sidebarNavigationGroups(),
+                SystemInfo::isVisibleTo($user),
             ),
         ]);
     }

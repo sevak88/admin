@@ -169,6 +169,8 @@ export interface AdminConfig {
     dashboard: boolean;
     /** The log files screen, or null when admin.logs is off or the user may not open it. */
     logs: { delete: boolean } | null;
+    /** Whether the top bar has the system information button, which every admin gets while roles are off, and only super admins while they are on. */
+    systemInfo?: boolean;
     /** The sidebar's groups, in order. The sidebar leaves out those holding nothing the user may open. */
     navigationGroups?: NavigationGroup[];
     /** Set while a super admin is logged in as this admin, with the super admin's name for the way back, and this admin's email. */
@@ -201,6 +203,47 @@ export interface NavigationGroup {
     icon: string;
     /** Closed until an admin opens it, unless it holds the current page. */
     collapsed: boolean;
+}
+
+/** A group of rows in the system information panel, with labels in the interface language. */
+export interface SystemInfoGroup {
+    key: string;
+    label: string;
+    /** `value` is null when the server could not read it. `warning` says why a value needs attention. */
+    items: { key: string; label: string; value: string | null; warning: string | null }[];
+}
+
+/** A newer release of a package, shown under the row with the same key. */
+export interface PackageUpdate {
+    key: string;
+    /** `update` is within the installed major version and `major` beyond it. `latest` is for development versions, which cannot be compared. */
+    status: 'update' | 'major' | 'current' | 'latest' | 'unknown';
+    version: string | null;
+}
+
+/** Known vulnerabilities in the installed Composer packages, the most severe package and advisory first. */
+export interface SecurityReport {
+    /** `unknown` when it could not be checked, which never means safe. */
+    status: 'safe' | 'vulnerable' | 'unknown';
+    /** How many packages were checked, and how many were not because they came from elsewhere than Packagist. */
+    checked: number;
+    skipped: number;
+    /** How many advisories there are in all. */
+    advisories: number;
+    packages: {
+        name: string;
+        version: string;
+        /** Whether only development needs it. */
+        dev: boolean;
+        advisories: { title: string; severity: 'critical' | 'high' | 'medium' | 'low' | null; cve: string | null; link: string | null }[];
+    }[];
+}
+
+/** What GET system-info answers, and whether the panel should ask for the slower parts too. */
+export interface SystemInfo {
+    data: SystemInfoGroup[];
+    checks_updates?: boolean;
+    checks_security?: boolean;
 }
 
 /** A file on the log files screen. */
@@ -522,6 +565,7 @@ declare global {
             AppPopoverLayer: import('vue').Component;
             AppSelect: import('vue').Component;
             AppSlot: import('vue').Component;
+            AppSystemInfo: import('vue').Component;
             AppWidgetGrid: import('vue').Component;
             editor: (name: string, editor: import('vue').Component | RichTextEditorAdapter) => void;
             field: (name: string, component: import('vue').Component) => void;

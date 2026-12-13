@@ -259,6 +259,7 @@ Everything a field, part, widget, filter or slot component may use is on `window
 | `AppWidgetGrid` | Lays out dashboard widgets and loads their data |
 | `AppExport` | The list's Export button, as the `index-header` part uses it |
 | `AppGlobalSearch` | The topbar's search box and Ctrl+K dialog, as the `topbar` part uses it |
+| `AppSystemInfo` | The topbar's system information button, as the `topbar` part uses it. Draws nothing for admins who may not open it |
 | `LocaleSwitcher` | The interface language dropdown |
 
 ## Plugins in their own package

@@ -1,5 +1,5 @@
 import { t } from '@/lib/i18n';
-import type { Account, AccountResult, ActionForm, ActionResult, AdminRecord, AuditEntry, GlobalSearchGroup, FieldDefinition, FieldOption, FieldOptionPage, FileUpload, LibraryItem, LibraryPage, LogEntry, LogFile, PaginatedRecords, ResourceDefinition, TwoFactorResult, TwoFactorSetup, WidgetDefinition } from '@/types';
+import type { Account, AccountResult, ActionForm, ActionResult, AdminRecord, AuditEntry, GlobalSearchGroup, FieldDefinition, FieldOption, FieldOptionPage, FileUpload, LibraryItem, LibraryPage, LogEntry, LogFile, PackageUpdate, PaginatedRecords, ResourceDefinition, SecurityReport, SystemInfo, TwoFactorResult, TwoFactorSetup, WidgetDefinition } from '@/types';
 
 export class ApiError extends Error {
     constructor(
@@ -175,6 +175,19 @@ export const api = {
     async leaveImpersonation(): Promise<string> {
         return (await request<{ data: { redirect: string } }>('/impersonation', { method: 'DELETE' })).data.redirect;
     },
+
+    systemInfo(): Promise<SystemInfo> {
+        return request<SystemInfo>('/system-info');
+    },
+
+    async securityReport(): Promise<SecurityReport> {
+        return (await request<{ data: SecurityReport }>('/system-info/security')).data;
+    },
+
+    async packageUpdates(): Promise<PackageUpdate[]> {
+        return (await request<{ data: PackageUpdate[] }>('/system-info/updates')).data;
+    },
+
     async account(): Promise<Account> {
         return (await request<{ data: Account }>('/account')).data;
     },

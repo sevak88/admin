@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.40.0
+
+### Added
+
+- A system information button in the top bar, showing the environment, the Laravel, PHP and package versions, the drivers in use and the server's limits, with a warning when debug mode is on in production. It also shows newer releases of Laravel and this package, from Packagist, which `ADMIN_SYSTEM_INFO_UPDATES=false` turns off. Every admin sees it while roles are off, and only super admins while they are on. Set `ADMIN_SYSTEM_INFO=false` to turn it off. If you published the `topbar` part, publish it again or add `<AppSystemInfo />` from `window.Admin`. Its sections open and close, and each browser remembers them.
+- The system information panel lists known vulnerabilities in the app's Composer packages, like `composer audit`, with their severity, CVE and advisory, and a badge with their count. Opening the panel sends Packagist the names of the packages installed from there, at most twice a day, and never those of private packages.
+
+### Changed
+
+- The package requires `composer/semver`, to compare installed versions with the affected ones.
+
 ## 0.39.0
 
 ### Added

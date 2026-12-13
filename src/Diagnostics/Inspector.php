@@ -16,6 +16,7 @@ use Sevak88\Admin\Filters\Filter;
 use Sevak88\Admin\RecordAction;
 use Sevak88\Admin\Resource as AdminResource;
 use Sevak88\Admin\Roles\Roles;
+use Sevak88\Admin\Support\SystemInfo;
 use Sevak88\Admin\Support\Turnstile;
 use Sevak88\Admin\Widgets\Widget;
 use Stringable;
@@ -261,6 +262,7 @@ class Inspector
             'two_factor' => (bool) config('admin.two_factor.enabled'),
             'impersonation' => (bool) config('admin.impersonation.enabled'),
             'logs' => (bool) config('admin.logs.enabled'),
+            'system_info' => SystemInfo::isEnabled(),
             'rich_text_editor' => config('admin.rich_text.editor'),
         ];
     }

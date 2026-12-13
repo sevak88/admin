@@ -168,6 +168,8 @@ All in `config/admin.php`. The other settings are in [customising.md](customisin
 | `logs.enabled` | `ADMIN_LOGS` | `false` | A screen reading the `*.log` files of one folder, with the `viewAdminLogs` and `deleteAdminLogs` gates, and `logs.view` and `logs.delete` with roles. Off by default, because logs can hold secrets |
 | `logs.directory` | | `storage_path('logs')` | The folder read. Subfolders are not listed |
 | `logs.per_page` | | `50` | Entries loaded at a time |
+| `system_info.enabled` | `ADMIN_SYSTEM_INFO` | `true` | The top bar's button showing versions, drivers, server limits and known vulnerabilities in the app's Composer packages, like `composer audit`, for every admin while roles are off, and only super admins while they are on |
+| `system_info.check_updates` | `ADMIN_SYSTEM_INFO_UPDATES` | `true` | Whether that button also shows newer releases of Laravel and this package, asked from Packagist at most twice a day |
 
 `FileManager` fields use the `manageAdminFiles` gate for creating folders and moving, copying and deleting library files.
 

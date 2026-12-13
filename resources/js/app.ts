@@ -16,6 +16,7 @@ import AppPasswordInput from '@/components/AppPasswordInput.vue';
 import AppPopoverLayer from '@/components/AppPopoverLayer.vue';
 import AppSelect from '@/components/AppSelect.vue';
 import AppSlot from '@/components/AppSlot.vue';
+import AppSystemInfo from '@/components/AppSystemInfo.vue';
 import AppWidgetGrid from '@/components/AppWidgetGrid.vue';
 import AuthInput from '@/components/AuthInput.vue';
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue';
@@ -51,6 +52,7 @@ window.Admin = {
     AppPopoverLayer,
     AppSelect,
     AppSlot,
+    AppSystemInfo,
     AppWidgetGrid,
     editor: registerRichTextEditor,
     field: registerField,

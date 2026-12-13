@@ -26,6 +26,7 @@ use Sevak88\Admin\Http\Controllers\RelatedRecordController;
 use Sevak88\Admin\Http\Controllers\ReorderController;
 use Sevak88\Admin\Http\Controllers\ResourceController;
 use Sevak88\Admin\Http\Controllers\ScreenViewController;
+use Sevak88\Admin\Http\Controllers\SystemInfoController;
 use Sevak88\Admin\Http\Controllers\TrashController;
 
 Route::controller(AccountController::class)
@@ -64,6 +65,10 @@ Route::controller(LogController::class)
         Route::get('{logFile}/download', 'download')->middleware('throttle:30,1')->name('download');
         Route::delete('{logFile}', 'destroy')->middleware('throttle:30,1')->name('destroy');
     });
+
+Route::get('system-info', [SystemInfoController::class, 'show'])->middleware('throttle:60,1')->name('system-info');
+Route::get('system-info/updates', [SystemInfoController::class, 'updates'])->middleware('throttle:60,1')->name('system-info.updates');
+Route::get('system-info/security', [SystemInfoController::class, 'security'])->middleware('throttle:60,1')->name('system-info.security');
 
 Route::post('markdown', MarkdownPreviewController::class)->middleware('throttle:120,1')->name('markdown.preview');
 Route::get('search', GlobalSearchController::class)->middleware('throttle:60,1')->name('search');

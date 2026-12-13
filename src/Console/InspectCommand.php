@@ -91,7 +91,7 @@ class InspectCommand extends Command
         $this->components->twoColumnDetail('<fg=green;options=bold>sevak88/admin</>', (string) ($package['version'] ?? ''));
         $this->components->twoColumnDetail('Path', '/'.ltrim((string) $config['path'], '/'));
 
-        foreach (['roles', 'users', 'registration', 'turnstile', 'two_factor', 'impersonation', 'logs'] as $setting) {
+        foreach (['roles', 'users', 'registration', 'turnstile', 'two_factor', 'impersonation', 'logs', 'system_info'] as $setting) {
             $this->components->twoColumnDetail(ucfirst(str_replace('_', ' ', $setting)), $config[$setting] ? 'on' : 'off');
         }
 
