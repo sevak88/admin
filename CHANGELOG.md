@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.41.1
+
+### Changed
+
+- The AI agent skill covers nested records: it is used for menus and category trees, shows the migration a nested table needs, and explains choosing a parent with a `BelongsTo` to the same resource. Run `php artisan boost:update`, or `php artisan admin:ai` without Boost, to update the copy in your project.
+
 ## 0.41.0
 
 ### Added

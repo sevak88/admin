@@ -1,6 +1,6 @@
 ---
 name: sevak88-admin
-description: Builds and changes admin screens made with the sevak88/admin Laravel package. Use when creating or editing resource classes in app/Admin, fields, custom field types, relationships, form layout, conditional or dependent fields, list filters, custom or bulk actions, exports, duplicating, reordering, the audit log, soft deletes, dashboard widgets, admin roles and permissions, login pages and Cloudflare Turnstile, replacing a resource's list, create, show or edit page with a custom Vue or Blade view, or when customising the admin's views, fields, screen parts, languages and branding.
+description: Builds and changes admin screens made with the sevak88/admin Laravel package. Use when creating or editing resource classes in app/Admin, fields, custom field types, relationships, form layout, conditional or dependent fields, list filters, custom or bulk actions, exports, duplicating, reordering by hand, nested parent and child records such as menus or category trees, the audit log, soft deletes, dashboard widgets, admin roles and permissions, login pages and Cloudflare Turnstile, replacing a resource's list, create, show or edit page with a custom Vue or Blade view, or when customising the admin's views, fields, screen parts, languages and branding.
 ---
 
 # Building with sevak88/admin
@@ -27,7 +27,7 @@ Before changing an existing resource, run `php artisan admin:inspect {resource}`
 | Choosing a field type and its options, validation, visibility | [references/fields.md](references/fields.md) |
 | `BelongsTo`, `BelongsToMany` with pivot values, `HasMany`, `HasOne`, polymorphic and through relationships | [references/relationships.md](references/relationships.md) |
 | Tabs, sections and columns, fields shown by condition, choices that follow another field, translatable fields | [references/forms.md](references/forms.md) |
-| Buttons that run code, bulk actions, action forms, inline editing, exports, duplicating, reordering, history, recycle bin, global search | [references/actions.md](references/actions.md) |
+| Buttons that run code, bulk actions, action forms, inline editing, exports, duplicating, reordering and nesting, history, recycle bin, global search | [references/actions.md](references/actions.md) |
 | List filters | [references/filters.md](references/filters.md) |
 | Dashboard widgets: metrics, charts, record lists, progress, tables, notes, shortcuts | [references/dashboard.md](references/dashboard.md) |
 | Admin logins, the `viewAdmin` gate, roles and permissions, permission names, seeding roles in code, admin users, two-factor login, Cloudflare Turnstile on the login pages, log files | [references/access.md](references/access.md) |

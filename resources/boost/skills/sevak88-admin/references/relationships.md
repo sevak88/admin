@@ -33,6 +33,8 @@ BelongsTo::make('Manager')->resource(EmployeeResource::class)
     ->scopeOptions(fn (Builder $query) => $query->where('is_manager', true)),
 ```
 
+A `BelongsTo` can point at its own resource, to pick a parent: `BelongsTo::make('Parent')->resource(self::class)`. On a resource with `Reorder::make()->nested()`, it places the record last under the new parent, and refuses a parent that is the record itself, something under it, or too deep. See [actions.md](actions.md#nested-records).
+
 `admin:resource` skips `_id` columns and prints the `BelongsTo` fields to add.
 
 ## `BelongsToMany`

@@ -191,6 +191,12 @@ public function reorder(): ?Reorder
 ### Nested records
 
 ```php
+// Migration: a nullable key of the same table, next to the order column. Never a unique index on either.
+$table->foreignId('parent_id')->nullable()->constrained('categories')->nullOnDelete();
+$table->unsignedInteger('position')->default(0);
+```
+
+```php
 public function reorder(): ?Reorder
 {
     return Reorder::make('position')->nested('parent_id')->maxDepth(3); // parent_id: nullable key of the same table
@@ -208,6 +214,7 @@ public function fields(): array
 - The list shows a tree: rows open and close, a dragged row takes the level of where it lands and dragging sideways nests it, and the arrow keys on a handle move it (up and down among siblings, right under the row above, left out). Nested rows have Move to top level in their menu.
 - Positions count per parent. Pages count top level records, each followed by everything under it. Searching, sorting and filtering show a flat list without handles.
 - `maxDepth()` counts the top level as 1. Without it, 32 levels. Moves, forms and inline edits refuse a parent that is the record itself, something under it, or too deep.
+- `admin:inspect --json` shows the parent column as `reorder_parent`.
 - Deleting a record moves its children up into its place, so they are kept, even with a foreign key that cascades. A restored record goes last under its parent, or at the top level when the parent is gone.
 
 ## History
