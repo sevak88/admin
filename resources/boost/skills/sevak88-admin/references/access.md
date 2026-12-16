@@ -63,6 +63,7 @@ Turn them on only after `admin:roles`: while roles are on, an admin with no role
 | `files.manage` (`Roles::MANAGE_FILES`) | Creating folders, and moving, copying and deleting library files in `FileManager` | Always |
 | `dashboard.view` (`Roles::VIEW_DASHBOARD`) | The dashboard. Admins without it open their first resource | `roles.dashboard_permission` is on |
 | `logs.view`, `logs.delete` (`Roles::VIEW_LOGS`, `Roles::DELETE_LOGS`) | The log files screen | `logs.enabled` is on |
+| `backups.view`, `backups.create`, `backups.delete` (`Roles::VIEW_BACKUPS`, `Roles::CREATE_BACKUPS`, `Roles::DELETE_BACKUPS`) | The backups screen: listing and downloading, starting a backup, deleting one | `backups.enabled` is on and spatie/laravel-backup is installed |
 
 The `{uriKey}` is the resource's `uriKey()`, such as `posts`. Choosing roles for an admin on the Admin users screen also needs `admin-roles.view`.
 
@@ -168,6 +169,9 @@ All in `config/admin.php`. The other settings are in [customising.md](customisin
 | `logs.enabled` | `ADMIN_LOGS` | `false` | A screen reading the `*.log` files of one folder, with the `viewAdminLogs` and `deleteAdminLogs` gates, and `logs.view` and `logs.delete` with roles. Off by default, because logs can hold secrets |
 | `logs.directory` | | `storage_path('logs')` | The folder read. Subfolders are not listed |
 | `logs.per_page` | | `50` | Entries loaded at a time |
+| `backups.enabled` | `ADMIN_BACKUPS` | `false` | A screen listing the backups `spatie/laravel-backup` keeps on its disks, starting one on the queue, and downloading or deleting one, with the `viewAdminBackups`, `createAdminBackups` and `deleteAdminBackups` gates, and `backups.view`, `backups.create` and `backups.delete` with roles. Needs `composer require spatie/laravel-backup`; what a backup holds is set in its `config/backup.php`. Off by default, because a backup holds the whole database. There is no restore |
+| `backups.connection` | `ADMIN_BACKUPS_CONNECTION` | `null` | The queue connection new backups run on, or the default. `sync` runs them while the admin waits |
+| `backups.queue` | `ADMIN_BACKUPS_QUEUE` | `null` | The queue new backups run on, or the default |
 | `system_info.enabled` | `ADMIN_SYSTEM_INFO` | `true` | The top bar's button showing versions, drivers, server limits and known vulnerabilities in the app's Composer packages, like `composer audit`, for every admin while roles are off, and only super admins while they are on |
 | `system_info.check_updates` | `ADMIN_SYSTEM_INFO_UPDATES` | `true` | Whether that button also shows newer releases of Laravel and this package, asked from Packagist at most twice a day |
 

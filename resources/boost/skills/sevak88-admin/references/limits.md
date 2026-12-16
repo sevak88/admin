@@ -55,6 +55,7 @@ What the package does not do. Check here before promising a feature, and build t
 - Two-factor login cannot be required for every admin, has no remembered browsers, and offers no passkeys or SMS.
 - The theme is kept per browser and the language per session, not per admin.
 - No spatie/laravel-permission adapter.
+- Backups need spatie/laravel-backup and read its default config only. There is no restore and no schedule from the admin: schedule `backup:run` and `backup:clean` yourself. A failed backup's details are in the log, not the screen.
 
 ## Interface and customising
 
@@ -63,4 +64,4 @@ What the package does not do. Check here before promising a feature, and build t
 - Published fields and parts need Node on that host, and only use Tailwind classes already in the admin's CSS.
 - `admin:resource` generates upload columns as `Text`, and skips password and `_id` columns.
 - Discovery does not scan subfolders of `app/Admin`: register those resources with `Admin::resources()`.
-- Sidebar groups cannot be nested, and hold resources only: Logs and links to your own pages cannot join one. Add other links with the `sidebar.after-nav` slot point.
+- Sidebar groups cannot be nested, and hold resources only: Backups, Logs and links to your own pages cannot join one. Add other links with the `sidebar.after-nav` slot point.

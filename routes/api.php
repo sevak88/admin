@@ -5,6 +5,7 @@ use Sevak88\Admin\Http\Controllers\AccountController;
 use Sevak88\Admin\Http\Controllers\AccountTwoFactorController;
 use Sevak88\Admin\Http\Controllers\ActionController;
 use Sevak88\Admin\Http\Controllers\AuditController;
+use Sevak88\Admin\Http\Controllers\BackupController;
 use Sevak88\Admin\Http\Controllers\DashboardController;
 use Sevak88\Admin\Http\Controllers\DuplicateController;
 use Sevak88\Admin\Http\Controllers\ExportController;
@@ -65,6 +66,16 @@ Route::controller(LogController::class)
         Route::get('{logFile}', 'show')->name('show');
         Route::get('{logFile}/download', 'download')->middleware('throttle:30,1')->name('download');
         Route::delete('{logFile}', 'destroy')->middleware('throttle:30,1')->name('destroy');
+    });
+
+Route::controller(BackupController::class)
+    ->prefix('backups')
+    ->name('backups.')
+    ->group(function (): void {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->middleware('throttle:6,1')->name('store');
+        Route::get('{backupDisk}/{backupFile}/download', 'download')->middleware('throttle:30,1')->name('download');
+        Route::delete('{backupDisk}/{backupFile}', 'destroy')->middleware('throttle:30,1')->name('destroy');
     });
 
 Route::get('system-info', [SystemInfoController::class, 'show'])->middleware('throttle:60,1')->name('system-info');

@@ -7,6 +7,7 @@ use Illuminate\Routing\Route as RouteDefinition;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Sevak88\Admin\Backups\Backups;
 use Sevak88\Admin\Console\AiCommand;
 use Sevak88\Admin\Console\DoctorCommand;
 use Sevak88\Admin\Console\InspectCommand;
@@ -143,6 +144,8 @@ class AdminServiceProvider extends ServiceProvider
      *
      * viewAdminLogs opens the log files screen and downloads files, and deleteAdminLogs deletes them.
      *
+     * viewAdminBackups opens the backups screen and downloads backups, createAdminBackups starts one, and deleteAdminBackups deletes them.
+     *
      * manageAdminUsers allows the Admin users screen while admin.roles is off and the user model has no policy.
      */
     private function defineGate(): void
@@ -167,12 +170,21 @@ class AdminServiceProvider extends ServiceProvider
             Gate::define(LogFiles::DELETE_GATE, fn (mixed $user): bool => $user instanceof AdminUser);
         }
 
+        foreach ([Backups::VIEW_GATE, Backups::CREATE_GATE, Backups::DELETE_GATE] as $gate) {
+            if (! Gate::has($gate)) {
+                Gate::define($gate, fn (mixed $user): bool => $user instanceof AdminUser);
+            }
+        }
+
         // While roles are on, these gates also need their permission, even when the host defined the gate.
         Gate::before(function (mixed $user, string $ability): ?bool {
             $permission = [
                 'manageAdminFiles' => Roles::MANAGE_FILES,
                 LogFiles::VIEW_GATE => Roles::VIEW_LOGS,
                 LogFiles::DELETE_GATE => Roles::DELETE_LOGS,
+                Backups::VIEW_GATE => Roles::VIEW_BACKUPS,
+                Backups::CREATE_GATE => Roles::CREATE_BACKUPS,
+                Backups::DELETE_GATE => Roles::DELETE_BACKUPS,
             ][$ability] ?? null;
 
             return $permission !== null && Roles::isEnabled() && ! Roles::grants($user, $permission) ? false : null;

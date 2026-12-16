@@ -263,6 +263,7 @@ class Inspector
             'two_factor' => (bool) config('admin.two_factor.enabled'),
             'impersonation' => (bool) config('admin.impersonation.enabled'),
             'logs' => (bool) config('admin.logs.enabled'),
+            'backups' => (bool) config('admin.backups.enabled'),
             'system_info' => SystemInfo::isEnabled(),
             'rich_text_editor' => config('admin.rich_text.editor'),
         ];

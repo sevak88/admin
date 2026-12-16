@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.42.0
+
+### Added
+
+- A Backups screen for the backups that `spatie/laravel-backup` makes. Install that package with `composer require spatie/laravel-backup` and set `ADMIN_BACKUPS=true`. The screen lists the backups on every disk in its `config/backup.php`, newest first, and downloads or deletes one. Back up now starts a backup of the database and files, the database only, or the files only, on the queue, one at a time, and the screen shows it running and says when it is done or has failed. Set `ADMIN_BACKUPS_CONNECTION` and `ADMIN_BACKUPS_QUEUE` to choose the queue. There is no restore.
+- While roles are off, every admin may use it, unless you define the `viewAdminBackups`, `createAdminBackups` and `deleteAdminBackups` gates. While roles are on, the View backups, Create backups and Delete backups permissions decide.
+- `admin:doctor` reports backups turned on without the package, backup disks the app does not define, and backups on the sync queue. `admin:inspect` shows whether backups are on.
+
 ## 0.41.1
 
 ### Changed

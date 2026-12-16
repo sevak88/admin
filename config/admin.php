@@ -406,6 +406,35 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Backups
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, a Backups screen in the sidebar lists the backups that
+    | spatie/laravel-backup keeps on its disks, starts a new one, and
+    | downloads or deletes one. It needs that package installed: which
+    | databases, files and disks a backup holds is set in its own
+    | config/backup.php. A backup holds the whole database, password hashes
+    | included, so it is off by default.
+    |
+    | New backups run on the queue, on this connection and queue, or the
+    | default ones when null. Without a queue worker, use the sync
+    | connection, and the backup runs while the admin waits.
+    |
+    | While roles are off, every admin may view, start and delete backups,
+    | unless you define the viewAdminBackups, createAdminBackups and
+    | deleteAdminBackups gates. While roles are on, the View backups, Create
+    | backups and Delete backups permissions also decide.
+    |
+    */
+
+    'backups' => [
+        'enabled' => (bool) env('ADMIN_BACKUPS', false),
+        'connection' => env('ADMIN_BACKUPS_CONNECTION'),
+        'queue' => env('ADMIN_BACKUPS_QUEUE'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | System information
     |--------------------------------------------------------------------------
     |

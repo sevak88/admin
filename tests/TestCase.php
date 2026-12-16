@@ -5,6 +5,7 @@ namespace Sevak88\Admin\Tests;
 use Illuminate\Support\ServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 use Sevak88\Admin\AdminServiceProvider;
+use Spatie\Backup\BackupServiceProvider;
 use Spatie\MediaLibrary\MediaLibraryServiceProvider;
 
 abstract class TestCase extends Orchestra
@@ -19,6 +20,7 @@ abstract class TestCase extends Orchestra
         return [
             AdminServiceProvider::class,
             MediaLibraryServiceProvider::class,
+            BackupServiceProvider::class,
         ];
     }
 

@@ -233,6 +233,35 @@ describe('views', function () {
     });
 });
 
+describe('backups', function () {
+    beforeEach(function () {
+        configureHostApplication();
+        config()->set('admin.backups.enabled', true);
+        config()->set('backup.backup.destination.disks', ['local']);
+        config()->set('queue.default', 'database');
+    });
+
+    it('passes while off, or with known disks and a real queue', function () {
+        expect(runDoctor()['checks']['backups']['passed'])->toBeTrue();
+
+        config()->set(['admin.backups.enabled' => false, 'backup.backup.destination.disks' => ['nowhere']]);
+
+        expect(runDoctor()['checks']['backups']['passed'])->toBeTrue();
+    });
+
+    it('reports a backup disk the app does not define', function () {
+        config()->set('backup.backup.destination.disks', ['local', 'nowhere']);
+
+        expect(findingMessages(runDoctor()['checks']['backups']))->toContain('names the disk [nowhere]');
+    });
+
+    it('warns that backups on the sync connection run while the admin waits', function () {
+        config()->set('admin.backups.connection', 'sync');
+
+        expect(findingMessages(runDoctor()['checks']['backups']))->toContain('sync queue connection');
+    });
+});
+
 describe('turnstile', function () {
     beforeEach(function () {
         configureHostApplication();

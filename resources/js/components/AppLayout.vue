@@ -70,7 +70,7 @@ const groupPositions = new Map(navigationGroups.map((group, position) => [group.
 
 /**
  * The sidebar's links, with each one's group. The dashboard and items outside every group come first, then each group
- * in its declared order, then Logs, so a sidebar published before groups existed still lists every link, grouped together.
+ * in its declared order, then Backups and Logs, so a sidebar published before groups existed still lists every link, grouped together.
  */
 const sidebarItems = computed(() => {
     const groupOf = (key: string | null | undefined) => navigationGroups.find((group) => group.key === key) ?? null;
@@ -87,13 +87,16 @@ const sidebarItems = computed(() => {
             active: route.params.resource === item.uri_key,
             group: groupOf(item.group),
         })),
+        ...(window.AdminConfig.backups
+            ? [{ key: '__backups', label: t('backups'), icon: 'archive', to: { name: 'backups' }, active: route.name === 'backups', group: null }]
+            : []),
         ...(window.AdminConfig.logs
             ? [{ key: '__logs', label: t('logs'), icon: 'scroll-text', to: { name: 'logs' }, active: route.name === 'logs', group: null }]
             : []),
     ];
-    // Logs stays last, below every group.
+    // Backups and Logs stay last, below every group.
     const rank = (item: (typeof items)[number]) =>
-        item.key === '__logs' ? Number.POSITIVE_INFINITY : item.group === null ? -1 : (groupPositions.get(item.group.key) ?? -1);
+        item.key === '__logs' || item.key === '__backups' ? Number.POSITIVE_INFINITY : item.group === null ? -1 : (groupPositions.get(item.group.key) ?? -1);
 
     // Array.prototype.sort is stable, so items keep their order within a group.
     return items.sort((first, second) => rank(first) - rank(second));
@@ -106,6 +109,10 @@ const breadcrumbs = computed(() => {
 
     if (route.name === 'account') {
         return [{ label: t('account') }];
+    }
+
+    if (route.name === 'backups') {
+        return [{ label: t('backups') }];
     }
 
     if (route.name === 'logs') {

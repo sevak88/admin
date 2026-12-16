@@ -1,5 +1,5 @@
 import { t } from '@/lib/i18n';
-import type { Account, AccountResult, ActionForm, ActionResult, AdminRecord, AuditEntry, GlobalSearchGroup, FieldDefinition, FieldOption, FieldOptionPage, FileUpload, LibraryItem, LibraryPage, LogEntry, LogFile, PackageUpdate, PaginatedRecords, ResourceDefinition, SecurityReport, SystemInfo, TwoFactorResult, TwoFactorSetup, WidgetDefinition } from '@/types';
+import type { Account, AccountResult, ActionForm, ActionResult, AdminRecord, AuditEntry, Backup, BackupContents, BackupListing, GlobalSearchGroup, FieldDefinition, FieldOption, FieldOptionPage, FileUpload, LibraryItem, LibraryPage, LogEntry, LogFile, PackageUpdate, PaginatedRecords, ResourceDefinition, SecurityReport, SystemInfo, TwoFactorResult, TwoFactorSetup, WidgetDefinition } from '@/types';
 
 export class ApiError extends Error {
     constructor(
@@ -635,5 +635,28 @@ export const api = {
 
     deleteLogFile(file: string): Promise<void> {
         return request<void>(`/logs/${encodeURIComponent(file)}`, { method: 'DELETE' });
+    },
+
+    backups(): Promise<BackupListing> {
+        return request<BackupListing>('/backups');
+    },
+
+    /** Start a backup on the queue. 409 while another one is running. */
+    createBackup(contents: BackupContents): Promise<{ running: BackupListing['running'] }> {
+        return request<{ running: BackupListing['running'] }>('/backups', { method: 'POST', body: JSON.stringify({ contents }) });
+    },
+
+    /** Download a backup. Returns the saved file's name. */
+    async downloadBackup(backup: Backup): Promise<string> {
+        const response = await send(`/backups/${encodeURIComponent(backup.disk)}/${encodeURIComponent(backup.name)}/download`);
+        const name = downloadName(response.headers.get('Content-Disposition'));
+
+        saveFile(await response.blob(), name);
+
+        return name;
+    },
+
+    deleteBackup(backup: Backup): Promise<void> {
+        return request<void>(`/backups/${encodeURIComponent(backup.disk)}/${encodeURIComponent(backup.name)}`, { method: 'DELETE' });
     },
 };

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use LogicException;
 use Sevak88\Admin\Admin;
+use Sevak88\Admin\Backups\Backups;
 use Sevak88\Admin\Logs\LogFiles;
 use Sevak88\Admin\Models\AdminRole;
 use Sevak88\Admin\RecordAction;
@@ -33,12 +34,21 @@ final class Roles
     /** Deleting log files, the `deleteAdminLogs` gate, offered while `admin.logs.enabled` is on. */
     public const string DELETE_LOGS = 'logs.delete';
 
+    /** Opening the backups screen and downloading backups, the `viewAdminBackups` gate, offered while `admin.backups.enabled` is on. */
+    public const string VIEW_BACKUPS = 'backups.view';
+
+    /** Starting a backup, the `createAdminBackups` gate, offered while `admin.backups.enabled` is on. */
+    public const string CREATE_BACKUPS = 'backups.create';
+
+    /** Deleting backups, the `deleteAdminBackups` gate, offered while `admin.backups.enabled` is on. */
+    public const string DELETE_BACKUPS = 'backups.delete';
+
     /**
      * Permissions of the admin itself, which hosts cannot declare again.
      *
      * @var list<string>
      */
-    public const array BUILT_IN_PERMISSIONS = [self::MANAGE_FILES, self::VIEW_DASHBOARD, self::VIEW_LOGS, self::DELETE_LOGS];
+    public const array BUILT_IN_PERMISSIONS = [self::MANAGE_FILES, self::VIEW_DASHBOARD, self::VIEW_LOGS, self::DELETE_LOGS, self::VIEW_BACKUPS, self::CREATE_BACKUPS, self::DELETE_BACKUPS];
 
     /**
      * The abilities a resource permission can name, in the order the grid shows them.
@@ -176,6 +186,12 @@ final class Roles
         if (LogFiles::isEnabled()) {
             $permissions[] = ['key' => self::VIEW_LOGS, 'ability' => 'view', 'label' => __('admin::ui.permission_view_logs')];
             $permissions[] = ['key' => self::DELETE_LOGS, 'ability' => 'delete', 'label' => __('admin::ui.permission_delete_logs')];
+        }
+
+        if (Backups::isEnabled()) {
+            $permissions[] = ['key' => self::VIEW_BACKUPS, 'ability' => 'view', 'label' => __('admin::ui.permission_view_backups')];
+            $permissions[] = ['key' => self::CREATE_BACKUPS, 'ability' => 'create', 'label' => __('admin::ui.permission_create_backups')];
+            $permissions[] = ['key' => self::DELETE_BACKUPS, 'ability' => 'delete', 'label' => __('admin::ui.permission_delete_backups')];
         }
 
         foreach (app(Admin::class)->declaredPermissions() as $name => $label) {

@@ -13,6 +13,7 @@ use ReflectionClass;
 use Sevak88\Admin\Actions\Action;
 use Sevak88\Admin\Actions\BulkAction;
 use Sevak88\Admin\Admin;
+use Sevak88\Admin\Backups\Backups;
 use Sevak88\Admin\Console\AiCommand;
 use Sevak88\Admin\Console\PublishCommand;
 use Sevak88\Admin\Fields\ChoosesRelatedRecords;
@@ -53,6 +54,7 @@ class Doctor
             $this->check('admins', 'Setup', 'An admin can log in', fn (): array => $this->checkAdmins()),
             $this->check('roles', 'Setup', 'Roles are set up, or off', fn (): array => $this->checkRoles()),
             $this->check('turnstile', 'Setup', 'Cloudflare Turnstile is set up, or off', fn (): array => $this->checkTurnstile()),
+            $this->check('backups', 'Setup', 'Backups are set up, or off', fn (): array => $this->checkBackups()),
             $this->check('discovery', 'Resources', 'Every resource class is registered', fn (): array => $this->checkDiscovery($resources['resources'])),
         ];
 
@@ -249,6 +251,36 @@ class Doctor
                     "Add <x-admin::auth.turnstile page=\"{$page}\" /> above the button in {$this->relativePath($copy)}.",
                 );
             }
+        }
+
+        return $findings;
+    }
+
+    /**
+     * @return list<Finding>
+     */
+    private function checkBackups(): array
+    {
+        if (! config('admin.backups.enabled')) {
+            return [];
+        }
+
+        if (! Backups::isInstalled()) {
+            return [Finding::error('admin.backups.enabled is on, but spatie/laravel-backup is not installed, so the Backups screen is hidden.', 'Run composer require spatie/laravel-backup, or turn ADMIN_BACKUPS off.')];
+        }
+
+        $findings = [];
+
+        foreach (Backups::disks() as $disk) {
+            if (! is_array(config("filesystems.disks.{$disk}"))) {
+                $findings[] = Finding::error("backup.backup.destination.disks names the disk [{$disk}], which config/filesystems.php does not define.", 'Add the disk to config/filesystems.php, or remove it from config/backup.php.');
+            }
+        }
+
+        $connection = config('admin.backups.connection') ?? config('queue.default');
+
+        if ($connection === 'sync') {
+            $findings[] = Finding::warning('Backups run on the sync queue connection, so a backup started from the admin runs while the admin waits, and a large one can hit the web server\'s timeout.', 'Run a queue worker and set ADMIN_BACKUPS_CONNECTION, or QUEUE_CONNECTION, to a real queue.');
         }
 
         return $findings;

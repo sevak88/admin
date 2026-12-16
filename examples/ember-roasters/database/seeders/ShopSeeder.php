@@ -305,6 +305,132 @@ class ShopSeeder extends Seeder
 
         $categories['Brewing gear']->update(['sort_order' => 20]);
         $categories['Gift sets']->update(['sort_order' => 30]);
+
+        $this->moreCategories($categories);
+    }
+
+    /**
+     * Fill the shop menu past one list page: 27 top level categories, 25 to a page, many with their own, three levels deep.
+     * None of them hold products.
+     *
+     * @param  array<string, Category>  $categories
+     */
+    private function moreCategories(array $categories): void
+    {
+        $this->categoryTree([
+            ['Pour over', 'Cones, filters and servers for a clean, bright cup.', '#0369a1', [
+                ['Drippers', 'Ceramic, glass and plastic cones.', '#0284c7'],
+                ['Servers', 'Glass carafes to brew into.', '#0ea5e9'],
+            ]],
+            ['Immersion', 'French presses and cold brew makers.', '#4338ca'],
+            ['Kettles', 'Gooseneck kettles for a steady pour.', '#475569'],
+            ['Scales', 'Scales with timers, to brew by weight.', '#64748b'],
+        ], $categories['Brewing gear']->id);
+
+        $this->categoryTree([
+            ['Tea', 'Loose leaf teas for the days coffee is not the answer.', '#4d7c0f', [
+                ['Green tea', 'Sencha, gyokuro and Chinese pan-fired greens.', '#65a30d'],
+                ['Black tea', 'Assam, Darjeeling and breakfast blends.', '#78350f'],
+                ['Oolong', 'Rolled and twisted teas from Taiwan and Fujian.', '#a16207'],
+                ['Herbal infusions', 'Rooibos, mint and chamomile, with no caffeine.', '#16a34a'],
+            ]],
+            ['Grinders', 'Burr grinders for every budget and brew method.', '#57534e', [
+                ['Hand grinders', 'Quiet, portable and precise.', '#78716c'],
+                ['Electric grinders', 'For filter, espresso or both.', '#44403c'],
+                ['Burrs and parts', 'Replacement burrs, hoppers and dosing cups.', '#a8a29e'],
+            ]],
+            ['Espresso machines', 'Home machines we have tested on our own bar.', '#9f1239', [
+                ['Single boiler', 'A first machine for espresso at home.', '#be123c'],
+                ['Dual boiler', 'Brew and steam at the same time.', '#e11d48'],
+                ['Lever machines', 'No pump, all by hand.', '#881337'],
+            ]],
+            ['Cups and mugs', 'Something to drink it from.', '#c2410c', [
+                ['Ceramic mugs', 'Thrown by potters near the roastery.', '#ea580c'],
+                ['Glassware', 'Double-walled glasses for espresso and milk drinks.', '#fb923c'],
+                ['Travel cups', 'Leak-proof and keeps it hot.', '#9a3412'],
+            ]],
+            ['Filters and papers', 'Paper and cloth filters for every brewer.', '#d6d3d1'],
+            ['Storage', 'Keep beans fresh after opening.', '#0f766e', [
+                ['Canisters', 'Airtight tins with a one-way valve.', '#14b8a6'],
+                ['Vacuum jars', 'Pump the air out for longer freshness.', '#115e59'],
+            ]],
+            ['Cleaning and care', 'Keep machines and grinders working.', '#0891b2', [
+                ['Descalers', 'For kettles and espresso machines.', '#06b6d4'],
+                ['Brushes and tools', 'Group head brushes and grinder cleaners.', '#155e75'],
+            ]],
+            ['Water', 'Mineral packets and filters for better brewing water.', '#2563eb'],
+            ['Milk and alternatives', 'For lattes and flat whites.', '#f5f5f4', [
+                ['Oat drinks', 'Barista editions that steam well.', '#d6d3d1'],
+                ['Barista milk', 'Whole milk from a local dairy.', '#e7e5e4'],
+            ]],
+            ['Syrups and sauces', 'Vanilla, caramel and chocolate.', '#b45309'],
+            ['Chocolate and snacks', 'Something sweet with your coffee.', '#7c2d12', [
+                ['Chocolate bars', 'Bean to bar, from makers we know.', '#451a03'],
+                ['Biscuits', 'Baked for dunking.', '#d97706'],
+            ]],
+            ['Books', 'On coffee, from farm to cup.', '#6d28d9'],
+            ['Apparel', 'Wear the roastery.', '#18181b', [
+                ['T-shirts', 'Organic cotton, printed locally.', '#27272a'],
+                ['Hoodies', 'For early roasting shifts.', '#3f3f46'],
+                ['Caps and beanies', 'One size fits most.', '#52525b'],
+            ]],
+            ['Gift cards', 'Let them choose.', '#db2777'],
+            ['Subscriptions', 'Fresh coffee on a schedule.', '#7e22ce', [
+                ['Monthly coffee', 'A new single origin every month.', '#9333ea'],
+                ['Office plans', 'Enough coffee for the whole team.', '#6b21a8'],
+            ]],
+            ['Wholesale', 'Coffee for businesses.', '#1e3a8a', [
+                ['Cafés', 'Espresso blends and training for coffee shops.', '#1e40af'],
+                ['Restaurants', 'After-dinner espresso and filter.', '#1d4ed8'],
+                ['Offices', 'Bulk bags and machine service.', '#3b82f6'],
+            ]],
+            ['Classes and events', 'Learn at the roastery.', '#be185d', [
+                ['Cupping sessions', 'Taste this season\'s coffees with the roasters.', '#db2777'],
+                ['Barista courses', 'From the first shot to latte art.', '#9d174d', [
+                    ['Beginner courses', 'Grinding, dosing and pulling a shot.', '#ec4899'],
+                    ['Latte art', 'Hearts, tulips and rosettas.', '#f472b6'],
+                ]],
+                ['Roastery tours', 'See where it all happens.', '#831843'],
+            ]],
+            ['Seasonal', 'Here for a few weeks a year.', '#ca8a04', [
+                ['Winter specials', 'Spiced blends and festive gift boxes.', '#a16207'],
+                ['Summer cold brew', 'Ready-to-drink and concentrates.', '#eab308'],
+            ]],
+            ['Limited releases', 'Small lots, gone when they are gone.', '#dc2626'],
+            ['Samplers', 'Three or four coffees in small bags.', '#f97316'],
+            ['Instant and cold brew', 'Coffee with no brewing.', '#0d9488', [
+                ['Cold brew concentrate', 'Mix with water or milk.', '#14b8a6'],
+                ['Instant coffee', 'Freeze-dried specialty coffee for travel.', '#2dd4bf'],
+            ]],
+            ['Accessories', 'The small things on the bar.', '#525252', [
+                ['Tampers', 'Flat and convex, in every basket size.', '#737373'],
+                ['Milk jugs', 'Steel pitchers for steaming.', '#a3a3a3'],
+                ['Knock boxes', 'For the spent pucks.', '#404040'],
+            ]],
+            ['Spare parts', 'Gaskets, shower screens and baskets.', '#71717a'],
+            ['Clearance', 'Last pieces and older models.', '#ef4444'],
+        ], null, 40);
+    }
+
+    /**
+     * Create categories under one parent, each followed by its own children.
+     *
+     * @param  list<array{0: string, 1: string, 2: string, 3?: list<mixed>}>  $rows
+     */
+    private function categoryTree(array $rows, ?int $parentId, int $firstPosition = 10): void
+    {
+        foreach ($rows as $index => $row) {
+            $category = Category::create([
+                'parent_id' => $parentId,
+                'name' => $row[0],
+                'slug' => Str::slug($row[0]),
+                'description' => $row[1],
+                'color' => $row[2],
+                'sort_order' => $firstPosition + $index * 10,
+            ]);
+
+            $this->categoryTree($row[3] ?? [], $category->id);
+        }
     }
 
     /**

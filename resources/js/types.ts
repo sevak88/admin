@@ -169,6 +169,8 @@ export interface AdminConfig {
     dashboard: boolean;
     /** The log files screen, or null when admin.logs is off or the user may not open it. */
     logs: { delete: boolean } | null;
+    /** The backups screen, or null when admin.backups is off, spatie/laravel-backup is missing, or the user may not open it. */
+    backups?: { create: boolean; delete: boolean } | null;
     /** Whether the top bar has the system information button, which every admin gets while roles are off, and only super admins while they are on. */
     systemInfo?: boolean;
     /** The sidebar's groups, in order. The sidebar leaves out those holding nothing the user may open. */
@@ -251,6 +253,26 @@ export interface LogFile {
     name: string;
     size: number;
     modified_at: string;
+}
+
+/** What a new backup holds. */
+export type BackupContents = 'full' | 'database' | 'files';
+
+/** A backup on the backups screen, found by its disk and file name. */
+export interface Backup {
+    disk: string;
+    name: string;
+    size: number;
+    date: string;
+}
+
+/** The backups screen: every backup newest first, each disk, the run in progress and the last failure. */
+export interface BackupListing {
+    data: Backup[];
+    disks: { name: string; reachable: boolean }[];
+    running: { contents: BackupContents; started_by: string; started_at: string } | null;
+    failure: { contents: BackupContents; failed_at: string } | null;
+    abilities: { create: boolean; delete: boolean };
 }
 
 /** One entry of a log file. Text outside Laravel's entry format comes with a null level. */

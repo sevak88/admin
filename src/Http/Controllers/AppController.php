@@ -6,6 +6,7 @@ use Illuminate\Contracts\View\Factory as ViewFactory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Sevak88\Admin\Admin;
+use Sevak88\Admin\Backups\Backups;
 use Sevak88\Admin\Logs\LogFiles;
 use Sevak88\Admin\Support\Assets;
 use Sevak88\Admin\Support\FrontendConfig;
@@ -46,6 +47,7 @@ class AppController
                 ],
                 $user === null ? [] : $admin->sidebarNavigationGroups(),
                 SystemInfo::isVisibleTo($user),
+                $user === null ? null : Backups::abilitiesFor($user),
             ),
         ]);
     }

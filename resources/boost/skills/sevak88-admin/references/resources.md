@@ -153,7 +153,7 @@ public function group(): ?string
 - `icon()` takes any Lucide name and throws for an unknown one. The default is `folder`.
 - `collapsed()` starts the group closed. Admins open and close groups, and each browser remembers them. The group holding the current page always opens.
 - A key that is not declared still makes a group, after the declared ones. Declared groups with no resource the admin may list are hidden.
-- The sidebar shows the dashboard, then resources outside every group, then the groups in declared order, then Logs. `navigationOrder()` sorts within each, lower first.
+- The sidebar shows the dashboard, then resources outside every group, then the groups in declared order, then Backups and Logs. `navigationOrder()` sorts within each, lower first.
 - The built-in Admin users and Roles screens are outside every group. To group them, set `admin.users.resource` or `admin.roles.resource` to your own class extending the built-in one and override `group()`.
 - In the collapsed sidebar, a group is its icon, and clicking it opens a menu of its resources.
 

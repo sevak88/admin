@@ -30,7 +30,7 @@ Before changing an existing resource, run `php artisan admin:inspect {resource}`
 | Buttons that run code, bulk actions, action forms, inline editing, exports, duplicating, reordering and nesting, history, recycle bin, global search | [references/actions.md](references/actions.md) |
 | List filters | [references/filters.md](references/filters.md) |
 | Dashboard widgets: metrics, charts, record lists, progress, tables, notes, shortcuts | [references/dashboard.md](references/dashboard.md) |
-| Admin logins, the `viewAdmin` gate, roles and permissions, permission names, seeding roles in code, admin users, two-factor login, Cloudflare Turnstile on the login pages, log files | [references/access.md](references/access.md) |
+| Admin logins, the `viewAdmin` gate, roles and permissions, permission names, seeding roles in code, admin users, two-factor login, Cloudflare Turnstile on the login pages, log files, backups | [references/access.md](references/access.md) |
 | Config, commands, publishing views and components, custom field types and their Vue components, the `window.Admin` API, whole screens of your own in Vue or Blade, screen parts and slots, languages, branding | [references/customising.md](references/customising.md) |
 | What the package does not do, and the workaround for each | [references/limits.md](references/limits.md) |
 
