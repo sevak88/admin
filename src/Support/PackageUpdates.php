@@ -17,6 +17,9 @@ final class PackageUpdates
     /** The packages checked, by the key of their row in SystemInfo. */
     public const array PACKAGES = ['admin' => 'sevak88/admin', 'laravel' => 'laravel/framework'];
 
+    /** The package's changelog on the documentation site, with one heading per release, such as #0-42-0. */
+    public const string CHANGELOG_URL = 'https://admin.webtop.us/docs/reference/changelog.html';
+
     private const int CACHE_SECONDS = 43_200;
 
     /** A failed check is remembered for a shorter time, so a server without internet does not wait on every opening. */
@@ -29,8 +32,9 @@ final class PackageUpdates
 
     /**
      * What to show under each package's version. The status is `update`, `major`, `current`, `latest` or `unknown`.
+     * A release of this package links to its changes in the changelog, and Laravel's releases link to nothing.
      *
-     * @return list<array{key: string, status: string, version: ?string}>
+     * @return list<array{key: string, status: string, version: ?string, notes_url: ?string}>
      */
     public static function describe(): array
     {
@@ -39,11 +43,19 @@ final class PackageUpdates
 
         foreach (self::PACKAGES as $key => $package) {
             foreach (self::compare($installed[$key], self::newestPerMajor($package)) as $update) {
-                $updates[] = ['key' => $key, ...$update];
+                $updates[] = ['key' => $key, ...$update, 'notes_url' => $key === 'admin' ? self::notesUrl($update['version']) : null];
             }
         }
 
         return $updates;
+    }
+
+    /**
+     * The changelog's heading for a release, whose id the documentation makes from the version: 0.42.0 becomes 0-42-0.
+     */
+    public static function notesUrl(?string $version): ?string
+    {
+        return $version === null ? null : self::CHANGELOG_URL.'#'.str_replace('.', '-', $version);
     }
 
     /**

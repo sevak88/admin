@@ -332,6 +332,17 @@ onBeforeUnmount(() => closePanel(false));
                                 >
                                     <CircleArrowUp v-if="isNewer(update)" class="size-3.5 flex-none" aria-hidden="true" />
                                     {{ updateText(update) }}
+                                    <template v-if="update.notes_url && update.version">
+                                        <span aria-hidden="true">·</span>
+                                        <a
+                                            :href="update.notes_url"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="underline decoration-current/40 underline-offset-2 hover:decoration-current"
+                                            :aria-label="t('system_info_updates_notes_label', { version: update.version })"
+                                            data-release-notes
+                                        >{{ t('system_info_updates_notes') }}</a>
+                                    </template>
                                 </dd>
                                 <dd v-if="item.warning" class="mt-1 flex items-start gap-1.5 text-xs text-warning">
                                     <TriangleAlert class="mt-0.5 size-3.5 flex-none" aria-hidden="true" />

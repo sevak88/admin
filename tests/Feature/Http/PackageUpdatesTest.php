@@ -63,6 +63,16 @@ it('gives the latest release for a development version', function () {
     expect($compare->invoke(null, 'dev-main', [0 => '0.10.0']))->toBe([['status' => 'latest', 'version' => '0.10.0']]);
 });
 
+it('links a newer release of the package to its changes in the changelog, and Laravel\'s to nothing', function () {
+    fakePackagist(['v'.((int) app()->version() + 1).'.0.0']);
+
+    $updates = collect(getJson(route('admin.api.system-info.updates'))->assertOk()->json('data'))->keyBy('key');
+
+    expect($updates['admin']['version'])->toBe('0.10.0')
+        ->and($updates['admin']['notes_url'])->toBe('https://admin.webtop.us/docs/reference/changelog.html#0-10-0')
+        ->and($updates['laravel']['notes_url'])->toBeNull();
+});
+
 it('answers unknown when Packagist fails, and caches every answer', function (mixed $response) {
     Http::fake(['repo.packagist.org/*' => $response]);
 

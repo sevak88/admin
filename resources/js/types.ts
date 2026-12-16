@@ -221,6 +221,8 @@ export interface PackageUpdate {
     /** `update` is within the installed major version and `major` beyond it. `latest` is for development versions, which cannot be compared. */
     status: 'update' | 'major' | 'current' | 'latest' | 'unknown';
     version: string | null;
+    /** The release's changes in the documentation's changelog, for this package only. Left out by servers that have none. */
+    notes_url?: string | null;
 }
 
 /** Known vulnerabilities in the installed Composer packages, the most severe package and advisory first. */

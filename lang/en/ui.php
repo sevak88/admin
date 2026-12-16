@@ -640,6 +640,8 @@ return [
     'system_info_updates_current' => 'Up to date',
     'system_info_updates_latest' => 'Latest release :version',
     'system_info_updates_unknown' => 'Could not check for updates',
+    'system_info_updates_notes' => 'What\'s new',
+    'system_info_updates_notes_label' => 'What\'s new in :version, in the changelog',
     'system_info_security' => 'Security',
     'system_info_security_checking' => 'Checking for known vulnerabilities',
     'system_info_security_safe' => 'No known vulnerabilities in :checked packages',

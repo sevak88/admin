@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.43.0
+
+### Added
+
+- The system information panel links a newer release of the admin to its changes: What's new, next to the release, opens it in the [changelog](https://admin.webtop.us/docs/reference/changelog.html) on the documentation site, in a new tab. `GET system-info/updates` adds `notes_url` to the package's rows for it. A published `topbar` part shows it too, because it draws the admin's own `AppSystemInfo`.
+
 ## 0.42.0
 
 ### Added
