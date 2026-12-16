@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Sevak88\Admin\Actions\ActionResult;
 use Sevak88\Admin\Actions\BulkAction;
+use Sevak88\Admin\Fields\BelongsTo;
 use Sevak88\Admin\Fields\Boolean;
 use Sevak88\Admin\Fields\Color;
 use Sevak88\Admin\Fields\HasMany;
@@ -40,11 +41,11 @@ class CategoryResource extends Resource
     }
 
     /**
-     * Categories are dragged into the order of the shop menu.
+     * Categories are dragged into the order of the shop menu, and nested up to three levels: Coffee, Single origin, Africa.
      */
     public function reorder(): ?Reorder
     {
-        return Reorder::make('sort_order');
+        return Reorder::make('sort_order')->nested('parent_id')->maxDepth(3);
     }
 
     public function bulkActions(): array
@@ -73,11 +74,13 @@ class CategoryResource extends Resource
         return [
             Text::make('Name')->rules(['required', 'string', 'max:255'])->sortable()->searchable(),
             Slug::make('Slug')->from('name')->unique()->rules(['required', 'max:255'])->hideFromIndex(),
+            BelongsTo::make('Parent')->resource(self::class)->hideFromIndex()
+                ->help('The category this one is listed under in the shop menu. Leave it empty for the top level.'),
             Textarea::make('Description')->rows(3)->rules(['nullable', 'string', 'max:1000'])
                 ->help('Shown at the top of the category page in the shop.'),
             Color::make('Color')->help('Used for the category badge and its products.'),
             Number::make('Position', 'sort_order')->min(0)->step(10)->sortable()
-                ->help('Lower numbers come first in the shop menu. Drag categories on the list to change it.'),
+                ->help('Lower numbers come first among the categories with the same parent. Drag categories on the list to change it.'),
             Boolean::make('Visible in shop', 'is_visible')->default(true)->inlineEditable(),
             HasMany::make('Products')->resource(ProductResource::class)->perPage(5),
         ];

@@ -261,7 +261,50 @@ class ShopSeeder extends Seeder
             ]);
         }
 
+        $this->nestCategories($categories);
+
         return $categories;
+    }
+
+    /**
+     * Group the shop menu three levels deep: Coffee holds the four coffee categories, and Single origin its regions.
+     * The products stay in the seeded six, which keep their ids.
+     *
+     * @param  array<string, Category>  $categories
+     */
+    private function nestCategories(array $categories): void
+    {
+        $coffee = Category::create([
+            'name' => 'Coffee',
+            'slug' => 'coffee',
+            'description' => 'Every coffee we roast, whole bean or ground to order.',
+            'color' => '#92400e',
+            'sort_order' => 10,
+        ]);
+
+        $regions = [
+            ['Africa', 'Ethiopia, Kenya and Rwanda: bright, floral and fruity.', '#c2410c'],
+            ['Latin America', 'Colombia, Brazil and Honduras: sweet, round and chocolatey.', '#a16207'],
+            ['Asia Pacific', 'Sumatra and beyond: earthy, spicy and heavy.', '#15803d'],
+        ];
+
+        foreach ($regions as $order => [$name, $description, $color]) {
+            Category::create([
+                'parent_id' => $categories['Single origin']->id,
+                'name' => $name,
+                'slug' => Str::slug($name),
+                'description' => $description,
+                'color' => $color,
+                'sort_order' => ($order + 1) * 10,
+            ]);
+        }
+
+        foreach (['Single origin', 'House blends', 'Espresso', 'Decaf'] as $order => $name) {
+            $categories[$name]->update(['parent_id' => $coffee->id, 'sort_order' => ($order + 1) * 10]);
+        }
+
+        $categories['Brewing gear']->update(['sort_order' => 20]);
+        $categories['Gift sets']->update(['sort_order' => 30]);
     }
 
     /**

@@ -13,7 +13,7 @@ What the package does not do. Check here before promising a feature, and build t
 | Bulk actions | Only the rows of one page, with no select all matching. Selection is lost on page change | A standalone action working on a query |
 | Inline editing | Only on the main list. Tab does not move to the next cell. Rules comparing fields see only the edited value | |
 | Exports | Run during the request, with no queue, so large exports stop at `maxRows()`. XLSX has one sheet with no widths, number formats or date cells. Not of selected rows | A standalone or bulk action returning your own download |
-| Reordering | One order per resource: no order per parent, no trees. Moves one page at a time, with no sending to the top. A unique index on the column breaks it | |
+| Reordering | No order per group by another column, such as per menu, only per parent with `nested()`. Moves one page at a time, with no sending to the top. A unique index on the column breaks it. A nested list loads everything under each top level record of a page | |
 | Filters | No saved filter sets. Relationship filters choose one record. No trashed filter: the recycle bin is separate | |
 | Duplicates | One record at a time. The form copy leaves out uploads and `HasMany` records | `Duplicate::handle()` |
 | Soft deletes | No bulk restore of selected records, no deleted-at column in the bin, no automatic purge | Schedule your own prune |

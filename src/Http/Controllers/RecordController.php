@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Sevak88\Admin\Audit\AuditEvent;
 use Sevak88\Admin\Audit\AuditRecorder;
 use Sevak88\Admin\Fields\FieldContext;
@@ -14,6 +15,7 @@ use Sevak88\Admin\Http\Requests\IndexRecordsRequest;
 use Sevak88\Admin\Http\Requests\StoreRecordRequest;
 use Sevak88\Admin\Http\Requests\UpdateRecordRequest;
 use Sevak88\Admin\Http\Resources\RecordResource;
+use Sevak88\Admin\Http\Resources\TreeRecordCollection;
 use Sevak88\Admin\RecordAction;
 use Sevak88\Admin\Resource;
 
@@ -21,18 +23,39 @@ class RecordController
 {
     /**
      * List records with search, sorting, and pagination.
+     *
+     * A nested resource asked for its tree pages through its top level records, and
+     * sends everything under each of them after it, with its place in the tree.
      */
     public function index(IndexRecordsRequest $request, Resource $adminResource): AnonymousResourceCollection
     {
-        $query = $adminResource->query()->with($adminResource->relationshipsFor(FieldContext::Index));
+        $with = $adminResource->relationshipsFor(FieldContext::Index);
+        $query = $adminResource->query()->with($with);
         $activeFilters = $request->applyListing($query);
+        $tree = $request->listsTree($activeFilters) ? $adminResource->tree() : null;
+
+        $tree?->limitToTopLevel($query);
 
         $records = $query
             ->paginate($request->integer('per_page', $adminResource->perPage()))
-            ->withQueryString()
-            ->through(fn (Model $record): RecordResource => new RecordResource($record, $adminResource, FieldContext::Index));
+            ->withQueryString();
 
-        return RecordResource::collection($records)->additional(['filters' => (object) $activeFilters]);
+        $additional = ['filters' => (object) $activeFilters, 'tree' => $tree !== null];
+
+        if ($tree !== null) {
+            $from = $records->firstItem();
+            $to = $records->lastItem();
+
+            $records->setCollection(collect($tree->listing($records->getCollection(), $with))->map(
+                fn (array $row): RecordResource => new RecordResource($row[0], $adminResource, FieldContext::Index, $row[1]),
+            ));
+
+            return (new TreeRecordCollection($records, $from, $to))->additional($additional);
+        }
+
+        $records->through(fn (Model $record): RecordResource => new RecordResource($record, $adminResource, FieldContext::Index));
+
+        return RecordResource::collection($records)->additional($additional);
     }
 
     public function store(StoreRecordRequest $request, Resource $adminResource): JsonResponse
@@ -84,7 +107,10 @@ class RecordController
 
         $before = AuditRecorder::snapshot($adminResource, $adminRecord);
 
-        $adminRecord->delete();
+        DB::transaction(function () use ($adminResource, $adminRecord): void {
+            $adminResource->beforeRecordDeleted($adminRecord);
+            $adminRecord->delete();
+        });
 
         AuditRecorder::record($adminResource, $adminRecord, AuditEvent::Deleted, $before, null);
 

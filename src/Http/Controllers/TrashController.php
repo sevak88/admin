@@ -7,6 +7,7 @@ use Illuminate\Contracts\Routing\UrlRoutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Sevak88\Admin\Audit\AuditEvent;
 use Sevak88\Admin\Audit\AuditRecorder;
@@ -34,7 +35,10 @@ class TrashController
 
         $before = AuditRecorder::snapshot($adminResource, $adminRecord);
 
-        Trash::restore($adminRecord);
+        DB::transaction(function () use ($adminResource, $adminRecord): void {
+            Trash::restore($adminRecord);
+            $adminResource->tree()?->placeRestored($adminRecord);
+        });
         $adminRecord->refresh();
 
         AuditRecorder::record($adminResource, $adminRecord, AuditEvent::Restored, $before, AuditRecorder::snapshot($adminResource, $adminRecord));
@@ -56,7 +60,10 @@ class TrashController
 
         $before = AuditRecorder::snapshot($adminResource, $adminRecord);
 
-        Trash::forceDelete($adminRecord);
+        DB::transaction(function () use ($adminResource, $adminRecord): void {
+            $adminResource->beforeRecordDeleted($adminRecord);
+            Trash::forceDelete($adminRecord);
+        });
 
         AuditRecorder::record($adminResource, $adminRecord, AuditEvent::ForceDeleted, $before, null);
 
@@ -95,7 +102,10 @@ class TrashController
 
             $before = AuditRecorder::snapshot($adminResource, $record);
 
-            Trash::forceDelete($record);
+            DB::transaction(function () use ($adminResource, $record): void {
+                $adminResource->beforeRecordDeleted($record);
+                Trash::forceDelete($record);
+            });
 
             AuditRecorder::record($adminResource, $record, AuditEvent::ForceDeleted, $before, null, meta: ['empty_bin' => true]);
 

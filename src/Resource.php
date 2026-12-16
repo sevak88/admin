@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use LogicException;
 use Sevak88\Admin\Actions\Action;
@@ -24,6 +25,7 @@ use Sevak88\Admin\Fields\LayoutElement;
 use Sevak88\Admin\Fields\Tab;
 use Sevak88\Admin\Filters\Filter;
 use Sevak88\Admin\Ordering\Reorder;
+use Sevak88\Admin\Ordering\Tree;
 use Sevak88\Admin\Roles\Roles;
 use Sevak88\Admin\Screens\Screen;
 use Sevak88\Admin\Screens\ScreenView;
@@ -466,6 +468,43 @@ abstract class Resource
         }
 
         return $this->permits('viewAny') ? $reorder : null;
+    }
+
+    /**
+     * The records as a tree, when reorder() is nested(), or null.
+     */
+    public function tree(): ?Tree
+    {
+        $reorder = $this->reorder();
+
+        return $reorder !== null && $reorder->isNested() ? new Tree($this, $reorder) : null;
+    }
+
+    /**
+     * Give a record a form is saving its place in the order: last among its siblings when it is new,
+     * or when a nested record changed parent.
+     *
+     * @throws ValidationException When a nested record's parent would make a loop or nest too deep.
+     */
+    public function placeInOrder(Model $record): void
+    {
+        $tree = $this->tree();
+
+        if ($tree !== null) {
+            $tree->place($record);
+
+            return;
+        }
+
+        $this->reorder()?->placeNewRecord($this->query(), $record);
+    }
+
+    /**
+     * Prepare a record for deletion. A nested record's children move up to its parent, so they are kept.
+     */
+    public function beforeRecordDeleted(Model $record): void
+    {
+        $this->tree()?->releaseChildren($record);
     }
 
     /**

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.41.0
+
+### Added
+
+- Nested records. `Reorder::make('position')->nested('parent_id')` lets records hold other records, such as menu items or categories, with an order per parent. The list shows a tree whose rows open and close, and each browser remembers them. A dragged row takes the level of where it lands, shown as you drag, and dragging sideways nests it under the row above or moves it out. The arrow keys on its handle work too. Nested rows have Move to top level in their menu. `maxDepth(3)` limits the levels. A `BelongsTo` to the resource itself picks the parent on forms. A record can never go under itself or something under it.
+- Deleting a nested record keeps its children: they move up into its place, even when the parent key's foreign key cascades. A restored record goes last under its parent, or at the top level when its parent is gone.
+- `POST resources/{resource}/move` moves one nested record, and the list request takes `tree=1`.
+
 ## 0.40.0
 
 ### Added

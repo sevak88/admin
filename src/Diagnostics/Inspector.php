@@ -125,6 +125,7 @@ class Inspector
                 'duplicate' => $resource->duplicate() !== null,
                 'audit' => $resource->audit() !== null,
                 'reorder' => $reorder?->column,
+                'reorder_parent' => $reorder?->parentColumn(),
                 'global_search' => $resource->globalSearch() !== null,
                 'soft_deletes' => $resource->showsTrashedRecords(),
             ],

@@ -50,6 +50,7 @@ class InlineEditController
         $before = AuditRecorder::snapshot($adminResource, $adminRecord);
 
         $field->fill($adminRecord, $validated[$field->attribute] ?? null);
+        $adminResource->placeInOrder($adminRecord);
         $adminRecord->save();
         $field->afterSave($adminRecord);
         $adminRecord->refresh();

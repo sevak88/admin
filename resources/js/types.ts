@@ -349,6 +349,8 @@ export interface ResourceDefinition {
     soft_deletes?: boolean;
     /** Rows can be dragged into order, from Resource::reorder(). */
     reorder?: boolean;
+    /** Records nest under each other, from Reorder::nested(), with the levels maxDepth() allows, or null. */
+    tree?: { max_depth: number | null } | null;
     fields: FieldDefinition[];
     columns: FieldDefinition[];
     tabs: ResourceTab[];
@@ -460,6 +462,14 @@ export interface AdminRecord {
     deleted_at?: string | null;
     /** Custom actions offered for this record. Sent on list and detail records, empty on the edit form. */
     actions?: ActionDefinition[];
+    /** The record's place in a nested list: its parent's key, null at the top, its depth from 0, and its number of children. */
+    tree?: TreePlace;
+}
+
+export interface TreePlace {
+    parent: string | number | null;
+    depth: number;
+    children: number;
 }
 
 /**
@@ -517,6 +527,8 @@ export interface PaginatedRecords {
     };
     /** The filters applied to this page, including defaults, keyed by filter key. */
     filters?: Record<string, ActiveFilter>;
+    /** Whether the page is a nested resource's tree: its top level records, each followed by everything under it. */
+    tree?: boolean;
 }
 
 export interface WidgetDefinition {

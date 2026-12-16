@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -258,7 +259,10 @@ class ActionController
         foreach ($records as $record) {
             $before = AuditRecorder::snapshot($adminResource, $record);
 
-            $record->delete();
+            DB::transaction(function () use ($adminResource, $record): void {
+                $adminResource->beforeRecordDeleted($record);
+                $record->delete();
+            });
 
             AuditRecorder::record($adminResource, $record, AuditEvent::Deleted, $before, null, meta: ['bulk' => true]);
 

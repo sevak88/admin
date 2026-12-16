@@ -600,6 +600,14 @@ export const api = {
         return request<void>(`/resources/${encodeURIComponent(uriKey)}/reorder`, { method: 'POST', body: JSON.stringify({ ids }) });
     },
 
+    /**
+     * Move one record of a nested resource under a parent, or to the top level for null, after or before one of its new siblings.
+     * Without a sibling it goes last under the parent.
+     */
+    moveRecord(uriKey: string, move: { id: string | number; parent: string | number | null; after?: string | number; before?: string | number }): Promise<void> {
+        return request<void>(`/resources/${encodeURIComponent(uriKey)}/move`, { method: 'POST', body: JSON.stringify(move) });
+    },
+
     forceDeleteRecord(uriKey: string, id: string | number): Promise<void> {
         return request<void>(`${recordPath(uriKey, id)}/force`, { method: 'DELETE' });
     },

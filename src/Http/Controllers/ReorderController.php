@@ -34,7 +34,8 @@ class ReorderController
     {
         $reorder = $adminResource->reorder();
 
-        abort_if($reorder === null || ! $reorder->isAvailableTo($request->user()), 404);
+        // Nested records keep an order per parent, so they move one at a time through MoveController.
+        abort_if($reorder === null || $reorder->isNested() || ! $reorder->isAvailableTo($request->user()), 404);
 
         $adminResource->authorizeAbility('viewAny');
 

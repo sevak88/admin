@@ -19,10 +19,14 @@ class RecordResource extends JsonResource
     /** @var string|null */
     public static $wrap = 'data';
 
+    /**
+     * @param  array{parent: mixed, depth: int, children: int}|null  $tree  The record's place in a nested list, or null.
+     */
     public function __construct(
         Model $record,
         private readonly Resource $adminResource,
         private readonly FieldContext $context,
+        private readonly ?array $tree = null,
     ) {
         parent::__construct($record);
     }
@@ -62,6 +66,7 @@ class RecordResource extends JsonResource
 
         return [
             'id' => $this->resource->getRouteKey(),
+            ...($this->tree === null ? [] : ['tree' => $this->tree]),
             'title' => $this->adminResource->title($this->resource),
             'fields' => $fields,
             'labels' => $labels,

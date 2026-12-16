@@ -186,7 +186,29 @@ public function reorder(): ?Reorder
 
 - Drag handles on the list, and Move to next or previous page in the row menu. The manual order becomes the default order everywhere.
 - Moving a row needs `update` on every row that changes place.
-- New records go last. One order per resource: no grouping per parent, no trees. A unique index on the column breaks it.
+- New records go last. A unique index on the column breaks it.
+
+### Nested records
+
+```php
+public function reorder(): ?Reorder
+{
+    return Reorder::make('position')->nested('parent_id')->maxDepth(3); // parent_id: nullable key of the same table
+}
+
+public function fields(): array
+{
+    return [
+        Text::make('Title'),
+        BelongsTo::make('Parent')->resource(self::class), // the model needs a parent() BelongsTo on parent_id
+    ];
+}
+```
+
+- The list shows a tree: rows open and close, a dragged row takes the level of where it lands and dragging sideways nests it, and the arrow keys on a handle move it (up and down among siblings, right under the row above, left out). Nested rows have Move to top level in their menu.
+- Positions count per parent. Pages count top level records, each followed by everything under it. Searching, sorting and filtering show a flat list without handles.
+- `maxDepth()` counts the top level as 1. Without it, 32 levels. Moves, forms and inline edits refuse a parent that is the record itself, something under it, or too deep.
+- Deleting a record moves its children up into its place, so they are kept, even with a foreign key that cascades. A restored record goes last under its parent, or at the top level when the parent is gone.
 
 ## History
 

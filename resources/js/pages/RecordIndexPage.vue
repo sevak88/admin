@@ -19,6 +19,7 @@ import { t } from '@/lib/i18n';
 import { pageNumbers, rememberedPerPage, rememberPerPage } from '@/lib/pagination';
 import { resolvePart } from '@/lib/parts';
 import { useRowReorder } from '@/lib/reorder';
+import { hiddenKeys, rememberCollapsed, rememberedCollapsed, TREE_INDENT_REM, useTreeReorder } from '@/lib/tree';
 import { showNotice, useResource } from '@/lib/state';
 import NotFoundPage from '@/pages/NotFoundPage.vue';
 import IndexHeaderPart from '@/parts/IndexHeaderPart.vue';
@@ -108,8 +109,9 @@ function rowActions(record: AdminRecord): ActionDefinition[] {
         ...(onPhone && record.abilities.view ? [item('__view', t('view'), 'eye', () => void router.push({ name: 'records.show', params: { resource: uriKey.value, id: record.id } }))] : []),
         ...(onPhone && record.abilities.update ? [item('__edit', t('edit'), 'pencil', () => void router.push({ name: 'records.edit', params: { resource: uriKey.value, id: record.id } }))] : []),
         ...(record.actions ?? []),
-        ...(reorder.canMoveToPage(record, -1) ? [item('__previous_page', t('reorder_previous_page'), 'arrow-up', () => void reorder.moveToPage(record, -1))] : []),
-        ...(reorder.canMoveToPage(record, 1) ? [item('__next_page', t('reorder_next_page'), 'arrow-down', () => void reorder.moveToPage(record, 1))] : []),
+        ...(rowMover.value.canMoveToPage(record, -1) ? [item('__previous_page', t('reorder_previous_page'), 'arrow-up', () => void rowMover.value.moveToPage(record, -1))] : []),
+        ...(rowMover.value.canMoveToPage(record, 1) ? [item('__next_page', t('reorder_next_page'), 'arrow-down', () => void rowMover.value.moveToPage(record, 1))] : []),
+        ...(isTree.value && treeReorder.canMoveToTop(record) ? [item('__top_level', t('reorder_top_level'), 'arrow-left-to-line', () => void treeReorder.moveToTop(record))] : []),
         ...(record.abilities.audit ? [item('__history', t('audit_heading'), 'history', () => void router.push({ name: 'records.history', params: { resource: uriKey.value, id: record.id } }))] : []),
         ...(record.abilities.duplicate ? [item('__duplicate', t('duplicate'), 'copy', () => duplicating.start(record))] : []),
         ...(onPhone && record.abilities.delete ? [item('__delete', t('delete'), 'trash', () => (recordToDelete.value = record), true)] : []),
@@ -163,19 +165,70 @@ const pages = computed(() => (records.value ? pageNumbers(records.value.meta.cur
 const showsReorder = computed(() => resource.value?.reorder === true && !isRecycleBin.value);
 /** The list shows the manual order: no sort, search or filter. */
 const showsManualOrder = computed(() => showsReorder.value && !sortAttribute.value && !hasSearch.value && activeFilterKeys.value.length === 0);
-const canReorder = computed(() => showsManualOrder.value && (records.value?.data.length ?? 0) > 1);
+/** The page shows a nested resource's tree: its top level records, each followed by everything under it. */
+const isTree = computed(() => records.value?.tree === true);
+/** A nested resource asks for its tree whenever the list may show the manual order. The server checks the filters, including defaults. */
+const requestsTree = computed(() => Boolean(resource.value?.tree) && !isRecycleBin.value && !sortAttribute.value && !hasSearch.value);
+/** The keys of the tree's rows collapsed in this browser. */
+const collapsedIds = ref<Set<string>>(new Set());
+const hiddenIds = computed(() => (isTree.value ? hiddenKeys(records.value?.data ?? [], collapsedIds.value) : new Set<string>()));
+/** The rows the table draws: every row, less those under a collapsed row of the tree. */
+const visibleRecords = computed(() => (records.value?.data ?? []).filter((record) => !hiddenIds.value.has(String(record.id))));
+/** A nested resource is dragged only as its tree, never as a flat page. */
+const canReorder = computed(() => showsManualOrder.value && (isTree.value || !resource.value?.tree) && (records.value?.data.length ?? 0) > 1);
+const reorderPaging = {
+    canMove: (record: AdminRecord) => showsManualOrder.value && record.abilities.update,
+    current: () => records.value?.meta.current_page ?? 1,
+    last: () => records.value?.meta.last_page ?? 1,
+    query: () => recordsQuery.value,
+    show: showPage,
+};
 const reorder = useRowReorder(
     () => uriKey.value,
     computed(() => records.value?.data),
     (record) => canReorder.value && record.abilities.update,
-    {
-        canMove: (record) => showsManualOrder.value && record.abilities.update,
-        current: () => records.value?.meta.current_page ?? 1,
-        last: () => records.value?.meta.last_page ?? 1,
-        query: () => listQuery.value,
-        show: showPage,
-    },
+    reorderPaging,
 );
+const treeReorder = useTreeReorder(
+    () => uriKey.value,
+    computed(() => records.value?.data),
+    () => visibleRecords.value,
+    (record) => canReorder.value && record.abilities.update,
+    () => resource.value?.tree?.max_depth ?? null,
+    (parent) => setCollapsed(parent, false),
+    reorderPaging,
+);
+/** Whichever moves this page's rows: the tree's, or the flat list's. */
+const rowMover = computed(() => (isTree.value ? treeReorder : reorder));
+
+function setCollapsed(id: string | number, isCollapsed: boolean): void {
+    const next = new Set(collapsedIds.value);
+
+    if (isCollapsed) {
+        next.add(String(id));
+    } else {
+        next.delete(String(id));
+    }
+
+    collapsedIds.value = next;
+    rememberCollapsed(uriKey.value, next);
+}
+
+/**
+ * A tree row's handle and checkbox are indented with its name, so a row's level shows at its start too. While it is
+ * dragged they move left or right with the name, to the level a drop would give it. A transform keeps the columns'
+ * widths, and the name is indented by the same amount, so they never overlap.
+ */
+function treeHandleStyle(record: AdminRecord): Record<string, string> | undefined {
+    const depth = treeReorder.displayDepth(record);
+
+    return depth === 0 ? undefined : { transform: `translateX(${depth * TREE_INDENT_REM}rem)` };
+}
+
+/** The first column of a tree row: indented by its depth, with room for the button that opens and closes it. */
+function treeCellStyle(record: AdminRecord): Record<string, string> {
+    return { paddingLeft: `${2.5 + treeReorder.displayDepth(record) * TREE_INDENT_REM}rem` };
+}
 /** The list's request from the URL: search, sort, page, page size and filters. An export repeats it. */
 const listQuery = computed(() => {
     const query = new URLSearchParams();
@@ -200,6 +253,16 @@ const listQuery = computed(() => {
 
     return query;
 });
+/** The list's own request: the list's query, and the tree for a nested resource. */
+const recordsQuery = computed(() => {
+    const query = new URLSearchParams(listQuery.value);
+
+    if (requestsTree.value) {
+        query.set('tree', '1');
+    }
+
+    return query;
+});
 
 async function loadRecords(): Promise<void> {
     if (!resource.value) {
@@ -217,6 +280,7 @@ async function loadRecords(): Promise<void> {
         records.value = null;
         // Keys of different resources can match, so a selection never carries over.
         selectedIds.value = [];
+        collapsedIds.value = rememberedCollapsed(uriKey.value);
     }
 
     // Existing rows stay briefly, so a fast change does not flash the skeleton.
@@ -231,7 +295,7 @@ async function loadRecords(): Promise<void> {
     }
 
     try {
-        const response = await api.records(uriKey.value, listQuery.value);
+        const response = await api.records(uriKey.value, recordsQuery.value);
 
         if (requestNumber === latestRequest) {
             records.value = response;
@@ -708,12 +772,12 @@ onBeforeUnmount(() => {
 
         <div v-else ref="tableBox" class="relative mt-4 overflow-x-auto rounded-lg bg-surface shadow-card" @scroll.passive="updateActionsShadow">
             <div
-                v-if="reorder.dropPages.value?.previous"
+                v-if="rowMover.dropPages.value?.previous"
                 class="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-9 items-center justify-center gap-1.5 border-2 border-dashed text-xs font-medium"
-                :class="reorder.pageTarget.value === -1 ? 'border-accent bg-accent text-accent-ink' : 'border-accent/60 bg-accent-soft text-accent'"
+                :class="rowMover.pageTarget.value === -1 ? 'border-accent bg-accent text-accent-ink' : 'border-accent/60 bg-accent-soft text-accent'"
                 aria-hidden="true"
             >
-                <ArrowUp class="size-3.5" />{{ t('reorder_drop_page', { page: String(reorder.dropPages.value.previous) }) }}
+                <ArrowUp class="size-3.5" />{{ t('reorder_drop_page', { page: String(rowMover.dropPages.value.previous) }) }}
             </div>
             <table class="w-full text-left text-sm" :aria-busy="isLoading">
                 <thead class="border-b border-line bg-raised text-[0.6875rem] font-semibold tracking-wider text-muted uppercase">
@@ -757,23 +821,25 @@ onBeforeUnmount(() => {
                 </tbody>
                 <tbody v-else-if="records?.data.length" class="divide-y divide-line-soft">
                     <tr
-                        v-for="record in records.data"
+                        v-for="record in visibleRecords"
                         :key="record.id"
                         class="group hover:bg-raised"
-                        :class="{ 'bg-accent-soft/40': selectedIds.includes(record.id), 'bg-surface shadow-overlay': reorder.draggingId.value === record.id }"
-                        :style="reorder.rowStyle(record)"
+                        :class="{ 'bg-accent-soft/40': selectedIds.includes(record.id), 'bg-surface shadow-overlay': rowMover.draggingId.value === record.id }"
+                        :style="rowMover.rowStyle(record)"
+                        :data-tree-depth="isTree ? (record.tree?.depth ?? 0) : undefined"
                     >
                         <td v-if="showsReorder" class="py-2.5 pr-0 pl-3">
                             <button
                                 type="button"
                                 class="flex touch-none rounded p-1 text-muted aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
+                                :style="isTree ? treeHandleStyle(record) : undefined"
                                 :class="canReorder && record.abilities.update ? 'cursor-grab hover:bg-line hover:text-ink active:cursor-grabbing' : ''"
                                 :data-reorder-handle="record.id"
-                                :aria-disabled="!canReorder || !record.abilities.update || reorder.isSaving.value"
+                                :aria-disabled="!canReorder || !record.abilities.update || rowMover.isSaving.value"
                                 :aria-label="t('reorder_handle', { title: record.title })"
-                                :title="canReorder ? t('reorder_hint') : t('reorder_unavailable')"
-                                @pointerdown="reorder.startDrag(record, $event)"
-                                @keydown="reorder.onHandleKey(record, $event)"
+                                :title="canReorder ? t(isTree ? 'reorder_tree_hint' : 'reorder_hint') : t('reorder_unavailable')"
+                                @pointerdown="rowMover.startDrag(record, $event)"
+                                @keydown="rowMover.onHandleKey(record, $event)"
                             >
                                 <GripVertical class="size-4" aria-hidden="true" />
                             </button>
@@ -781,12 +847,32 @@ onBeforeUnmount(() => {
                         <td v-if="selectsRows" class="py-2.5 pr-1 pl-4">
                             <AppCheckbox
                                 class="align-middle"
+                                :style="isTree ? treeHandleStyle(record) : undefined"
                                 :model-value="selectedIds.includes(record.id)"
                                 :aria-label="t('select_record', { title: record.title })"
                                 @update:model-value="toggleSelected(record)"
                             />
                         </td>
-                        <td v-for="(field, columnIndex) in columns" :key="field.attribute" class="max-w-xs truncate px-4 py-2.5">
+                        <td
+                            v-for="(field, columnIndex) in columns"
+                            :key="field.attribute"
+                            class="max-w-xs truncate px-4 py-2.5"
+                            :class="{ relative: isTree && columnIndex === 0 }"
+                            :style="isTree && columnIndex === 0 ? treeCellStyle(record) : undefined"
+                        >
+                            <button
+                                v-if="isTree && columnIndex === 0 && (record.tree?.children ?? 0) > 0"
+                                type="button"
+                                class="absolute top-1/2 inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-muted hover:bg-line hover:text-ink"
+                                :style="{ left: `${0.75 + treeReorder.displayDepth(record) * TREE_INDENT_REM}rem` }"
+                                :aria-expanded="!collapsedIds.has(String(record.id))"
+                                :aria-label="t(collapsedIds.has(String(record.id)) ? 'tree_expand' : 'tree_collapse', { title: record.title })"
+                                :title="t(collapsedIds.has(String(record.id)) ? 'tree_expand' : 'tree_collapse', { title: record.title })"
+                                :data-tree-toggle="record.id"
+                                @click="setCollapsed(record.id, !collapsedIds.has(String(record.id)))"
+                            >
+                                <ChevronRight class="size-4 transition-transform motion-reduce:transition-none" :class="{ 'rotate-90': !collapsedIds.has(String(record.id)) }" aria-hidden="true" />
+                            </button>
                             <div v-if="columnIndex === 0 && record.abilities.view" class="flex min-w-0 items-center gap-1">
                                 <RouterLink :to="{ name: 'records.show', params: { resource: uriKey, id: record.id } }" class="min-w-0 truncate font-medium text-ink hover:text-accent">
                                     <component :is="resolveField(field.component)" :field="field" mode="index" :model-value="displayedValue(field, record.fields[field.attribute])" :display-value="record.labels[field.attribute]" />
@@ -914,12 +1000,12 @@ onBeforeUnmount(() => {
 
         <nav v-if="records && records.meta.total > 0" class="relative mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted" :aria-label="t('pagination')">
             <div
-                v-if="reorder.dropPages.value?.next"
+                v-if="rowMover.dropPages.value?.next"
                 class="pointer-events-none absolute inset-x-0 -top-3 bottom-0 z-20 flex items-center justify-center gap-1.5 rounded-lg border-2 border-dashed text-xs font-medium"
-                :class="reorder.pageTarget.value === 1 ? 'border-accent bg-accent text-accent-ink' : 'border-accent/60 bg-accent-soft text-accent'"
+                :class="rowMover.pageTarget.value === 1 ? 'border-accent bg-accent text-accent-ink' : 'border-accent/60 bg-accent-soft text-accent'"
                 aria-hidden="true"
             >
-                <ArrowDown class="size-3.5" />{{ t('reorder_drop_page', { page: String(reorder.dropPages.value.next) }) }}
+                <ArrowDown class="size-3.5" />{{ t('reorder_drop_page', { page: String(rowMover.dropPages.value.next) }) }}
             </div>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <p>{{ t('showing', { from: records.meta.from, to: records.meta.to, total: records.meta.total }) }}</p>

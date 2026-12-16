@@ -30,6 +30,7 @@ class IndexRecordsRequest extends FormRequest
             'direction' => ['nullable', Rule::in(['asc', 'desc'])],
             'per_page' => ['nullable', 'integer', Rule::in($this->adminResource()->pageSizes())],
             'trashed' => $this->adminResource()->showsTrashedRecords() ? ['nullable', 'boolean'] : ['prohibited'],
+            'tree' => $this->adminResource()->tree() !== null ? ['nullable', 'boolean'] : ['prohibited'],
             ...$this->filterRules(),
         ];
     }
@@ -62,6 +63,21 @@ class IndexRecordsRequest extends FormRequest
         );
 
         return $activeFilters;
+    }
+
+    /**
+     * Whether the list asked for the tree and shows the manual order it needs: outside the recycle bin, with no search, sort or active filter.
+     *
+     * @param  array<string, mixed>  $activeFilters  The filters applyListing() applied, defaults included.
+     */
+    public function listsTree(array $activeFilters): bool
+    {
+        return $this->boolean('tree')
+            && $this->adminResource()->tree() !== null
+            && ! $this->boolean('trashed')
+            && ! $this->filled('search')
+            && ! $this->filled('sort')
+            && $activeFilters === [];
     }
 
     /**

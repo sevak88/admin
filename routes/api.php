@@ -21,6 +21,7 @@ use Sevak88\Admin\Http\Controllers\InlineEditController;
 use Sevak88\Admin\Http\Controllers\LogController;
 use Sevak88\Admin\Http\Controllers\MarkdownPreviewController;
 use Sevak88\Admin\Http\Controllers\MediaController;
+use Sevak88\Admin\Http\Controllers\MoveController;
 use Sevak88\Admin\Http\Controllers\RecordController;
 use Sevak88\Admin\Http\Controllers\RelatedRecordController;
 use Sevak88\Admin\Http\Controllers\ReorderController;
@@ -108,6 +109,10 @@ Route::get('resources/{adminResource}/bulk-actions/{action}/fields/{attribute}/o
 Route::post('resources/{adminResource}/reorder', ReorderController::class)
     ->middleware('throttle:120,1')
     ->name('reorder');
+
+Route::post('resources/{adminResource}/move', MoveController::class)
+    ->middleware('throttle:120,1')
+    ->name('move');
 
 Route::delete('resources/{adminResource}/trash', [TrashController::class, 'empty'])
     ->middleware('throttle:6,1')
