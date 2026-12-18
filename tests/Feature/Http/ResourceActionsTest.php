@@ -1,10 +1,10 @@
 <?php
 
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\RestrictedPostResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\RestrictedPostResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseCount;

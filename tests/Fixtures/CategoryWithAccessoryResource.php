@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\HasOne;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\HasOne;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Resource;
 
 /**
  * Categories with one accessory, and their newest accessory through a scoped resource.

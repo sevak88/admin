@@ -1,6 +1,6 @@
 <img src=".github/logo.svg" alt="" width="72" height="72">
 
-# sevak88/admin
+# webtop-us/admin
 
 A CRUD admin for Laravel models. Point it at a model and get a searchable list, forms and a detail page, with its own login that stays separate from your application's users.
 
@@ -24,7 +24,7 @@ It needs PHP 8.4 or later and Laravel 12 or 13. Hosts do not need Node.
 ## Installation
 
 ```bash
-composer require sevak88/admin
+composer require webtop-us/admin
 php artisan admin:install
 ```
 
@@ -105,7 +105,7 @@ The form gets a language switcher, and the first language is the main one: it is
 Admins land on a dashboard after logging in. List widgets in `app/Admin/Dashboard.php` to show your own numbers on it:
 
 ```php
-class Dashboard extends \Sevak88\Admin\Dashboard
+class Dashboard extends \WebtopUs\Admin\Dashboard
 {
     public function widgets(): array
     {
@@ -218,7 +218,7 @@ The package ships guidelines and a skill that teach AI coding agents how to buil
 php artisan admin:ai
 ```
 
-It asks which agents the project uses, such as Claude Code, Codex, Copilot or Cursor, then adds a section to `AGENTS.md` or `CLAUDE.md` and copies the `sevak88-admin` skill into the agent's skills folder. Run it again after updating the package. It only replaces what it wrote. See [AI coding agents](https://admin.webtop.us/docs/ai-agents.html).
+It asks which agents the project uses, such as Claude Code, Codex, Copilot or Cursor, then adds a section to `AGENTS.md` or `CLAUDE.md` and copies the `webtop-us-admin` skill into the agent's skills folder. Run it again after updating the package. It only replaces what it wrote. See [AI coding agents](https://admin.webtop.us/docs/ai-agents.html).
 
 Two commands let agents, and you, check the admin as the app really has it:
 
@@ -230,11 +230,15 @@ php artisan admin:doctor          # finds set-up problems and explains each one;
 ## Updating
 
 ```bash
-composer update sevak88/admin
+composer update webtop-us/admin
 php artisan admin:install
 ```
 
 The install command is safe to run again. It refreshes the compiled assets and the AI agent files, adds new migrations and keeps your edited files.
+
+### Moving from sevak88/admin
+
+This package was called `sevak88/admin`, with the namespace `Sevak88\Admin`, until version 0.43, and is `webtop-us/admin` from 1.0. The old name is abandoned and gets no more releases. In `composer.json`, replace `sevak88/admin` with `webtop-us/admin`, run `composer update sevak88/admin webtop-us/admin` and `php artisan admin:install`, then replace `Sevak88\Admin` with `WebtopUs\Admin` in your code. The old class names keep working until then, with deprecation notices, and `php artisan admin:doctor` lists the files that still use them. The [changelog](CHANGELOG.md) has the details.
 
 ## Documentation
 

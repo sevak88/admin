@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Console;
+namespace WebtopUs\Admin\Console;
 
 use Illuminate\Console\Command;
-use Sevak88\Admin\Diagnostics\CheckResult;
-use Sevak88\Admin\Diagnostics\Doctor;
-use Sevak88\Admin\Diagnostics\Finding;
-use Sevak88\Admin\Diagnostics\Severity;
+use WebtopUs\Admin\Diagnostics\CheckResult;
+use WebtopUs\Admin\Diagnostics\Doctor;
+use WebtopUs\Admin\Diagnostics\Finding;
+use WebtopUs\Admin\Diagnostics\Severity;
 
 /**
  * Check the admin's set-up in this application and explain what is wrong.

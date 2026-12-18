@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use Sevak88\Admin\Http\Middleware\SetAdminLocale;
+use WebtopUs\Admin\Http\Middleware\SetAdminLocale;
 
 class LocaleController
 {

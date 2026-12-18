@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Fields\Concerns;
+namespace WebtopUs\Admin\Fields\Concerns;
 
 /**
  * Fixed text before and after a value, such as a currency sign or a unit.

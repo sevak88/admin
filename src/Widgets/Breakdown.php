@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Widgets;
+namespace WebtopUs\Admin\Widgets;
 
 use BackedEnum;
 use Closure;
@@ -8,9 +8,9 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use LogicException;
-use Sevak88\Admin\Widgets\Concerns\AggregatesResource;
-use Sevak88\Admin\Widgets\Concerns\FormatsNumbers;
-use Sevak88\Admin\Widgets\Concerns\HasRanges;
+use WebtopUs\Admin\Widgets\Concerns\AggregatesResource;
+use WebtopUs\Admin\Widgets\Concerns\FormatsNumbers;
+use WebtopUs\Admin\Widgets\Concerns\HasRanges;
 
 /**
  * A donut or bar chart of one number split by a column's values, such as orders by status.

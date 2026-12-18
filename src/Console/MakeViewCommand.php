@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Console;
+namespace WebtopUs\Admin\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
-use Sevak88\Admin\Console\Concerns\RegistersCustomComponents;
-use Sevak88\Admin\Screens\Screen;
-use Sevak88\Admin\Screens\ScreenView;
+use WebtopUs\Admin\Console\Concerns\RegistersCustomComponents;
+use WebtopUs\Admin\Screens\Screen;
+use WebtopUs\Admin\Screens\ScreenView;
 
 /**
  * Create a starter view for a resource's screen: a Vue component in the shared build, or a Blade view.

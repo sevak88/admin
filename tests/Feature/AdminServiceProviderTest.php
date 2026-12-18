@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Reflector;
 use Illuminate\Support\ServiceProvider;
-use Sevak88\Admin\AdminServiceProvider;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\AdminServiceProvider;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\artisan;
 

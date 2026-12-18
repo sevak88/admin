@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Support;
+namespace WebtopUs\Admin\Support;
 
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Crypt;
-use Sevak88\Admin\Fields\UploadField;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\UploadField;
+use WebtopUs\Admin\Resource;
 
 /**
  * Proof that the current admin uploaded a temporary file for one field.

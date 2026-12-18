@@ -23,8 +23,8 @@ Use a fresh Laravel app with the admin installed, because the demo creates table
 `examples/` is left out of the package Composer installs, so copy it from the public repository:
 
 ```bash
-git clone --depth 1 https://github.com/sevak88/admin.git /tmp/sevak88-admin
-cp -rn /tmp/sevak88-admin/examples/ember-roasters/{app,database,lang,public,resources} .
+git clone --depth 1 https://github.com/webtop-us/admin.git /tmp/webtop-us-admin
+cp -rn /tmp/webtop-us-admin/examples/ember-roasters/{app,database,lang,public,resources} .
 php artisan migrate
 php artisan db:seed --class=ShopSeeder
 npx vite build --config resources/admin/vite.config.js

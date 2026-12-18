@@ -4,10 +4,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Notification;
-use Sevak88\Admin\Http\Middleware\SetAdminLocale;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Notifications\VerifyAdminEmail;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Http\Middleware\SetAdminLocale;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Notifications\VerifyAdminEmail;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertGuest;

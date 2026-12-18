@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Auth;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertGuest;

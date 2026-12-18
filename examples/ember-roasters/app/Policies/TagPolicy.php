@@ -3,7 +3,7 @@
 namespace App\Policies;
 
 use App\Models\Tag;
-use Sevak88\Admin\Models\AdminUser;
+use WebtopUs\Admin\Models\AdminUser;
 
 class TagPolicy
 {

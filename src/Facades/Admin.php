@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Facades;
+namespace WebtopUs\Admin\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use Sevak88\Admin\Admin as AdminManager;
-use Sevak88\Admin\Navigation\NavigationGroup;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Admin as AdminManager;
+use WebtopUs\Admin\Navigation\NavigationGroup;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * @method static AdminManager resources(array<int, class-string<AdminResource>> $resources)

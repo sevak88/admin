@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\BelongsToMany;
-use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\BelongsToMany;
+use WebtopUs\Admin\Fields\Boolean;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Resource;
 
 class CategorizedProductResource extends Resource
 {

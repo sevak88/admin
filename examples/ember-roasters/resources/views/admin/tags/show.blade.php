@@ -8,7 +8,7 @@
         <h1>{{ $record->name }}</h1>
         <p>{{ $products->count() }} {{ Str::plural('product', $products->count()) }}, {{ number_format($products->sum('units_sold')) }} sold</p>
     </div>
-    @if ($resource->allows(\Sevak88\Admin\RecordAction::Update, $record))
+    @if ($resource->allows(\WebtopUs\Admin\RecordAction::Update, $record))
         <a class="tag-page__edit" href="{{ route('admin.app', 'resources/tags/records/'.$record->getKey().'/edit') }}">Edit tag</a>
     @endif
 </header>

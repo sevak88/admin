@@ -1,16 +1,16 @@
 <?php
 
-namespace Sevak88\Admin\Http\Requests;
+namespace WebtopUs\Admin\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Sevak88\Admin\Filters\Filter;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Support\Trash;
+use WebtopUs\Admin\Filters\Filter;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Support\Trash;
 
 class IndexRecordsRequest extends FormRequest
 {

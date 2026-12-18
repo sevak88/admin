@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\Text;
 
 /**
  * Marks a column inline editable that fields() only lists as read-only.

@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Filters\BooleanFilter;
+use WebtopUs\Admin\Filters\BooleanFilter;
 
 /**
  * Declares two filters with the same key, which admin:doctor reports.

@@ -3,17 +3,17 @@
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Tests\Fixtures\Product;
-use Sevak88\Admin\Tests\Fixtures\ProductResource;
-use Sevak88\Admin\Tests\Fixtures\ProductStatus;
-use Sevak88\Admin\Tests\Fixtures\User;
-use Sevak88\Admin\Widgets\Breakdown;
-use Sevak88\Admin\Widgets\DateRange;
-use Sevak88\Admin\Widgets\Period;
-use Sevak88\Admin\Widgets\Trend;
-use Sevak88\Admin\Widgets\TrendUnit;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Tests\Fixtures\Product;
+use WebtopUs\Admin\Tests\Fixtures\ProductResource;
+use WebtopUs\Admin\Tests\Fixtures\ProductStatus;
+use WebtopUs\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Widgets\Breakdown;
+use WebtopUs\Admin\Widgets\DateRange;
+use WebtopUs\Admin\Widgets\Period;
+use WebtopUs\Admin\Widgets\Trend;
+use WebtopUs\Admin\Widgets\TrendUnit;
 
 beforeEach(function () {
     configureCatalog();

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Contracts\View\Factory as ViewFactory;

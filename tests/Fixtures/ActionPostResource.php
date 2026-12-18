@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Actions\Action;
-use Sevak88\Admin\Actions\ActionResult;
-use Sevak88\Admin\RecordAction;
+use WebtopUs\Admin\Actions\Action;
+use WebtopUs\Admin\Actions\ActionResult;
+use WebtopUs\Admin\RecordAction;
 
 /**
  * Posts with one action of every kind. $ran records what the handlers received.

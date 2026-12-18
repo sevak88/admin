@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\Price;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Fields\Time;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\Price;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\Time;
+use WebtopUs\Admin\Resource;
 
 class ServiceResource extends Resource
 {

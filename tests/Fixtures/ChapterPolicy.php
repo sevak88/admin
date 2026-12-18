@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 /**
  * Everyone reads chapters. Editors change them, except a chapter titled Pinned.

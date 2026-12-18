@@ -1,16 +1,16 @@
 <?php
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Tests\Fixtures\Discovery\WidgetResource;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Tests\Fixtures\Discovery\WidgetResource;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
 
 function configureDiscovery(): void
 {
     config()->set('admin.resources.path', __DIR__.'/../Fixtures/Discovery');
-    config()->set('admin.resources.namespace', 'Sevak88\\Admin\\Tests\\Fixtures\\Discovery');
+    config()->set('admin.resources.namespace', 'WebtopUs\\Admin\\Tests\\Fixtures\\Discovery');
 }
 
 it('finds a registered resource by its URI key', function () {

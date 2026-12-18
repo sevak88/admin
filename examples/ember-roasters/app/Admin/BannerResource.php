@@ -4,13 +4,13 @@ namespace App\Admin;
 
 use App\Models\Banner;
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\DateRange;
-use Sevak88\Admin\Fields\FileManager;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Fields\Url;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\Boolean;
+use WebtopUs\Admin\Fields\DateRange;
+use WebtopUs\Admin\Fields\FileManager;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\Url;
+use WebtopUs\Admin\Resource;
 
 class BannerResource extends Resource
 {

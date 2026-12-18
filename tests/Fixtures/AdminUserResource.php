@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\Password;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\Password;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Resource;
 
 class AdminUserResource extends Resource
 {

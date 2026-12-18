@@ -1,17 +1,17 @@
 {{-- The Cloudflare Turnstile check of an auth form, with its error. Nothing while admin.turnstile does not cover the page. --}}
 @props(['page'])
 
-@if (\Sevak88\Admin\Support\Turnstile::protects($page))
+@if (\WebtopUs\Admin\Support\Turnstile::protects($page))
     <div>
         {{-- The height is kept free, so the button does not move when the widget appears. --}}
         <div
             data-admin-turnstile
-            data-site-key="{{ \Sevak88\Admin\Support\Turnstile::siteKey() }}"
-            data-page-action="{{ \Sevak88\Admin\Support\Turnstile::action($page) }}"
+            data-site-key="{{ \WebtopUs\Admin\Support\Turnstile::siteKey() }}"
+            data-page-action="{{ \WebtopUs\Admin\Support\Turnstile::action($page) }}"
             style="min-height: 65px"
         ></div>
         <noscript><p class="text-sm text-danger">{{ __('admin::auth.turnstile_needs_javascript') }}</p></noscript>
-        @error(\Sevak88\Admin\Support\Turnstile::FIELD)
+        @error(\WebtopUs\Admin\Support\Turnstile::FIELD)
             <p role="alert" class="mt-1 text-sm text-danger">{{ $message }}</p>
         @enderror
     </div>

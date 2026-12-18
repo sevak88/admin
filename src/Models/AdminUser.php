@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Models;
+namespace WebtopUs\Admin\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Sevak88\Admin\Models\Concerns\HasAdminRoles;
-use Sevak88\Admin\Notifications\VerifyAdminEmail;
-use Sevak88\Admin\Roles\HoldsAdminRoles;
+use WebtopUs\Admin\Models\Concerns\HasAdminRoles;
+use WebtopUs\Admin\Notifications\VerifyAdminEmail;
+use WebtopUs\Admin\Roles\HoldsAdminRoles;
 
 class AdminUser extends Authenticatable implements HoldsAdminRoles, MustVerifyEmail
 {

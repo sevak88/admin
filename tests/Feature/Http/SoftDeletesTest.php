@@ -2,16 +2,16 @@
 
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Filters\BooleanFilter;
-use Sevak88\Admin\Models\AdminAuditLog;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Tests\Fixtures\Note;
-use Sevak88\Admin\Tests\Fixtures\NotePolicy;
-use Sevak88\Admin\Tests\Fixtures\NoteResource;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Filters\BooleanFilter;
+use WebtopUs\Admin\Models\AdminAuditLog;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Tests\Fixtures\Note;
+use WebtopUs\Admin\Tests\Fixtures\NotePolicy;
+use WebtopUs\Admin\Tests\Fixtures\NoteResource;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseHas;

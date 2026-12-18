@@ -1,8 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Sevak88\Admin\Http\Controllers\AppController;
-use Sevak88\Admin\Http\Controllers\PluginAssetController;
+use WebtopUs\Admin\Http\Controllers\AppController;
+use WebtopUs\Admin\Http\Controllers\PluginAssetController;
 
 Route::get('plugins/{type}/{name}', PluginAssetController::class)
     ->whereIn('type', ['scripts', 'styles'])

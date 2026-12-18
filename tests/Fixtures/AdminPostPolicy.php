@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Models\AdminUser;
+use WebtopUs\Admin\Models\AdminUser;
 
 /**
  * A policy for admin users that refuses to edit posts titled Locked, to show policies still apply with roles.

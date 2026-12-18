@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Http\Requests;
+namespace WebtopUs\Admin\Http\Requests;
 
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\RecordAction;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\RecordAction;
 
 class UpdateRecordRequest extends RecordRequest
 {

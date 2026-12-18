@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 /**
  * Everyone reads menu items. Editors change, delete, restore and permanently delete them, except that an item titled Pinned cannot be changed.

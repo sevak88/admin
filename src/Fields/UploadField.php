@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Closure;
 use Illuminate\Contracts\Filesystem\Filesystem;
@@ -9,8 +9,8 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Support\UploadToken;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Support\UploadToken;
 
 /**
  * The upload side of a field that stores files on a Laravel disk: where they go, the rules an upload

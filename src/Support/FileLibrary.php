@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Support;
+namespace WebtopUs\Admin\Support;
 
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\UploadedFile;
@@ -9,8 +9,8 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use League\Flysystem\FileAttributes;
 use League\Flysystem\StorageAttributes;
-use Sevak88\Admin\Fields\File;
-use Sevak88\Admin\Fields\FileManager;
+use WebtopUs\Admin\Fields\File;
+use WebtopUs\Admin\Fields\FileManager;
 
 /**
  * Reads and changes one file manager field's folder on its disk.

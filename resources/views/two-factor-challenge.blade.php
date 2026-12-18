@@ -13,7 +13,7 @@
             <x-admin::auth.input name="recovery_code" :label="__('admin::auth.two_factor_recovery_code')" autocomplete="off" autofocus />
         @else
             <p>
-                @if ($method === \Sevak88\Admin\TwoFactor\TwoFactorMethod::Email)
+                @if ($method === \WebtopUs\Admin\TwoFactor\TwoFactorMethod::Email)
                     {{ __('admin::auth.two_factor_email_notice', ['email' => $email]) }}
                 @else
                     {{ __('admin::auth.two_factor_authenticator_notice') }}
@@ -26,7 +26,7 @@
         <x-admin::auth.button>{{ __('admin::auth.two_factor_verify') }}</x-admin::auth.button>
     </x-admin::auth.card>
 
-    @if (! $usesRecoveryCode && $method === \Sevak88\Admin\TwoFactor\TwoFactorMethod::Email)
+    @if (! $usesRecoveryCode && $method === \WebtopUs\Admin\TwoFactor\TwoFactorMethod::Email)
         <form method="POST" action="{{ route('admin.two-factor.resend') }}" class="mt-4 text-center text-sm">
             @csrf
             <button type="submit" class="cursor-pointer text-accent hover:underline">{{ __('admin::auth.two_factor_resend') }}</button>

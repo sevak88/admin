@@ -6,11 +6,11 @@ Full guides: [Filters](https://admin.webtop.us/docs/records/filters.html), [Your
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
-use Sevak88\Admin\Filters\BelongsToFilter;
-use Sevak88\Admin\Filters\BooleanFilter;
-use Sevak88\Admin\Filters\DateRangeFilter;
-use Sevak88\Admin\Filters\NumberRangeFilter;
-use Sevak88\Admin\Filters\SelectFilter;
+use WebtopUs\Admin\Filters\BelongsToFilter;
+use WebtopUs\Admin\Filters\BooleanFilter;
+use WebtopUs\Admin\Filters\DateRangeFilter;
+use WebtopUs\Admin\Filters\NumberRangeFilter;
+use WebtopUs\Admin\Filters\SelectFilter;
 
 public function filters(): array
 {
@@ -52,4 +52,4 @@ Every filter also has:
 
 ## A filter type of your own
 
-Extend `Sevak88\Admin\Filters\Filter` with `component()`, `rules()` for every part of the value, `apply(Builder $query, $value)` and `valueLabel($value)` for the chip text. Register a Vue control with `window.Admin.filter('name', Component)` in the shared build described in [customising.md](customising.md#publishing-and-the-shared-build). Most needs are covered by a core filter with `query()`, so try that first.
+Extend `WebtopUs\Admin\Filters\Filter` with `component()`, `rules()` for every part of the value, `apply(Builder $query, $value)` and `valueLabel($value)` for the chip text. Register a Vue control with `window.Admin.filter('name', Component)` in the shared build described in [customising.md](customising.md#publishing-and-the-shared-build). Most needs are covered by a core filter with `query()`, so try that first.

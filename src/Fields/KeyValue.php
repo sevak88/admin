@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use ArrayObject;
 use Illuminate\Contracts\Support\Arrayable;

@@ -3,19 +3,19 @@
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Models\AdminRole;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Tests\Fixtures\Category;
-use Sevak88\Admin\Tests\Fixtures\CategoryResource;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostPolicy;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Tests\Fixtures\Product;
-use Sevak88\Admin\Tests\Fixtures\ProductResource;
-use Sevak88\Admin\Tests\Fixtures\User;
-use Sevak88\Admin\Tests\TestCase;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Models\AdminRole;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Tests\Fixtures\Category;
+use WebtopUs\Admin\Tests\Fixtures\CategoryResource;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostPolicy;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Tests\Fixtures\Product;
+use WebtopUs\Admin\Tests\Fixtures\ProductResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)

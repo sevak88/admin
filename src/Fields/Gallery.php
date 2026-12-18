@@ -1,14 +1,14 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\URL;
 use InvalidArgumentException;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Support\Trash;
-use Sevak88\Admin\Support\UploadToken;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Support\Trash;
+use WebtopUs\Admin\Support\UploadToken;
 
 /**
  * An ordered list of uploaded images, or with files() any allowed files, stored as JSON in one column.

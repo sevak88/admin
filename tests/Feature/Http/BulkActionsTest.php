@@ -2,13 +2,13 @@
 
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Testing\TestResponse;
-use Sevak88\Admin\Actions\BulkAction;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Tests\Fixtures\BulkPostResource;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Actions\BulkAction;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Tests\Fixtures\BulkPostResource;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseCount;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Widgets;
+namespace WebtopUs\Admin\Widgets;
 
 /**
  * The percentage change between two numbers, as widgets report it.

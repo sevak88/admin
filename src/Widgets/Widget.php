@@ -1,16 +1,16 @@
 <?php
 
-namespace Sevak88\Admin\Widgets;
+namespace WebtopUs\Admin\Widgets;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Roles\Roles;
-use Sevak88\Admin\Support\IconNames;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Roles\Roles;
+use WebtopUs\Admin\Support\IconNames;
 
 /**
  * One element of the dashboard, such as a metric card.

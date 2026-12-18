@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Console;
+namespace WebtopUs\Admin\Console;
 
 use Illuminate\Console\Command;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\Diagnostics\Inspector;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\Diagnostics\Inspector;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * Describe the admin as this application set it up: resources, fields, features and the dashboard.
@@ -88,7 +88,7 @@ class InspectCommand extends Command
         /** @var array{class: string, widgets?: list<array<string, mixed>>, error?: string} $dashboard */
         $dashboard = $description['dashboard'];
 
-        $this->components->twoColumnDetail('<fg=green;options=bold>sevak88/admin</>', (string) ($package['version'] ?? ''));
+        $this->components->twoColumnDetail('<fg=green;options=bold>webtop-us/admin</>', (string) ($package['version'] ?? ''));
         $this->components->twoColumnDetail('Path', '/'.ltrim((string) $config['path'], '/'));
 
         foreach (['roles', 'users', 'registration', 'turnstile', 'two_factor', 'impersonation', 'logs', 'backups', 'system_info'] as $setting) {

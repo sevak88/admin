@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Console;
+namespace WebtopUs\Admin\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
-use Sevak88\Admin\Console\Concerns\RegistersCustomComponents;
+use WebtopUs\Admin\Console\Concerns\RegistersCustomComponents;
 
 use function Laravel\Prompts\multisearch;
 

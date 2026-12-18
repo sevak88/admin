@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Users;
+namespace WebtopUs\Admin\Users;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -10,18 +10,18 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password as PasswordRule;
 use LogicException;
-use Sevak88\Admin\Actions\Action;
-use Sevak88\Admin\Actions\ActionResult;
-use Sevak88\Admin\Audit\Audit;
-use Sevak88\Admin\Fields\BelongsToMany;
-use Sevak88\Admin\Fields\Email;
-use Sevak88\Admin\Fields\Password;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Models\AdminRole;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Roles\AdminRoleResource;
-use Sevak88\Admin\Roles\Roles;
+use WebtopUs\Admin\Actions\Action;
+use WebtopUs\Admin\Actions\ActionResult;
+use WebtopUs\Admin\Audit\Audit;
+use WebtopUs\Admin\Fields\BelongsToMany;
+use WebtopUs\Admin\Fields\Email;
+use WebtopUs\Admin\Fields\Password;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Models\AdminRole;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Roles\AdminRoleResource;
+use WebtopUs\Admin\Roles\Roles;
 
 /**
  * The Admin users screen, registered while admin.users or admin.roles is on, from admin.users.resource.

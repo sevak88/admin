@@ -3,14 +3,14 @@
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Fields\Price;
-use Sevak88\Admin\Fields\Time;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\Service;
-use Sevak88\Admin\Tests\Fixtures\ServiceResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\Price;
+use WebtopUs\Admin\Fields\Time;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\Service;
+use WebtopUs\Admin\Tests\Fixtures\ServiceResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

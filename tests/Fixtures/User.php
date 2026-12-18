@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 

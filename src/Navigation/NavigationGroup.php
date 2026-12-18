@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Navigation;
+namespace WebtopUs\Admin\Navigation;
 
 use Closure;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
-use Sevak88\Admin\Support\IconNames;
+use WebtopUs\Admin\Support\IconNames;
 
 /**
  * A heading in the sidebar that opens and closes to show the resources returning its key from Resource::group().

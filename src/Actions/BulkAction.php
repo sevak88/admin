@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Actions;
+namespace WebtopUs\Admin\Actions;
 
 use Closure;
 use Illuminate\Database\Eloquent\Collection;
@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use LogicException;
-use Sevak88\Admin\Actions\Concerns\ConfiguresAction;
-use Sevak88\Admin\RecordAction;
+use WebtopUs\Admin\Actions\Concerns\ConfiguresAction;
+use WebtopUs\Admin\RecordAction;
 
 /**
  * A button that runs host code for the records selected on a list page.

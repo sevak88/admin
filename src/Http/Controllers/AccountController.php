@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Auth\SessionGuard;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
-use Sevak88\Admin\Roles\Roles;
+use WebtopUs\Admin\Roles\Roles;
 
 /**
  * The logged-in admin's own account: profile, password, other browsers and deletion.

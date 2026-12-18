@@ -1,10 +1,10 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
-use Sevak88\Admin\Support\MarkdownRenderer;
+use WebtopUs\Admin\Support\MarkdownRenderer;
 
 /**
  * Text written as Markdown, with a toolbar and a preview, and shown formatted.

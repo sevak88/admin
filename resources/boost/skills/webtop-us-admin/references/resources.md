@@ -2,10 +2,10 @@
 
 Full guides: [Generate a resource](https://admin.webtop.us/docs/crud/generate.html), [Shape the resource](https://admin.webtop.us/docs/crud/refine.html), [Lists, pages and forms](https://admin.webtop.us/docs/crud/screens.html), [Who can do what](https://admin.webtop.us/docs/crud/access.html).
 
-A resource is a class in `app/Admin` that extends `Sevak88\Admin\Resource` and describes one model. Classes there are registered automatically. Subfolders are not scanned, and abstract classes are skipped. Register others in a service provider's `boot()`:
+A resource is a class in `app/Admin` that extends `WebtopUs\Admin\Resource` and describes one model. Classes there are registered automatically. Subfolders are not scanned, and abstract classes are skipped. Register others in a service provider's `boot()`:
 
 ```php
-use Sevak88\Admin\Facades\Admin;
+use WebtopUs\Admin\Facades\Admin;
 
 Admin::resources([\App\Billing\Admin\InvoiceResource::class]);
 ```
@@ -46,12 +46,12 @@ use App\Models\Article;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Rule;
-use Sevak88\Admin\Fields\BelongsTo;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Fields\Slug;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\BelongsTo;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Fields\Slug;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource;
 
 class ArticleResource extends Resource
 {
@@ -131,8 +131,8 @@ Related records follow the related resource's `query()`, so a `BelongsTo` can on
 Group resources in the sidebar under headings that open and close. Each resource returns a group key, and the groups are named, drawn and ordered once, in `boot()` of `app/Providers/AdminServiceProvider.php`:
 
 ```php
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Navigation\NavigationGroup;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Navigation\NavigationGroup;
 
 Admin::navigationGroups([
     NavigationGroup::make('shop')->label(fn () => __('Shop'))->icon('store'),
@@ -175,7 +175,7 @@ public function deniedActions(): array
 Policy methods the admin calls: `viewAny`, `view`, `create`, `update`, `delete`, and `restore` and `forceDelete` for soft deleted models. A missing method refuses.
 
 ```php
-use Sevak88\Admin\Models\AdminUser;
+use WebtopUs\Admin\Models\AdminUser;
 
 class ArticlePolicy
 {

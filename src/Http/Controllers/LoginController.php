@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Auth\SessionGuard;
 use Illuminate\Contracts\View\Factory as ViewFactory;
@@ -12,9 +12,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Sevak88\Admin\Support\Turnstile;
-use Sevak88\Admin\TwoFactor\TwoFactor;
-use Sevak88\Admin\Users\Impersonation;
+use WebtopUs\Admin\Support\Turnstile;
+use WebtopUs\Admin\TwoFactor\TwoFactor;
+use WebtopUs\Admin\Users\Impersonation;
 
 class LoginController
 {

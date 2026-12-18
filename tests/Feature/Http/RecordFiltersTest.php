@@ -1,14 +1,14 @@
 <?php
 
 use Illuminate\Database\Eloquent\Builder;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Filters\BooleanFilter;
-use Sevak88\Admin\Filters\Filter;
-use Sevak88\Admin\Filters\SelectFilter;
-use Sevak88\Admin\Tests\Fixtures\Category;
-use Sevak88\Admin\Tests\Fixtures\FilteredProductResource;
-use Sevak88\Admin\Tests\Fixtures\Product;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Filters\BooleanFilter;
+use WebtopUs\Admin\Filters\Filter;
+use WebtopUs\Admin\Filters\SelectFilter;
+use WebtopUs\Admin\Tests\Fixtures\Category;
+use WebtopUs\Admin\Tests\Fixtures\FilteredProductResource;
+use WebtopUs\Admin\Tests\Fixtures\Product;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

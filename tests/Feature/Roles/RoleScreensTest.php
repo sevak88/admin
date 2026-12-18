@@ -1,11 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\DB;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Models\AdminAuditLog;
-use Sevak88\Admin\Models\AdminRole;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Models\AdminAuditLog;
+use WebtopUs\Admin\Models\AdminRole;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\deleteJson;

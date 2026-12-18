@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Logs\LogFiles;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use WebtopUs\Admin\Logs\LogFiles;
 
 class LogController
 {

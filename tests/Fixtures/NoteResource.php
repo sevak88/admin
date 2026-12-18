@@ -1,18 +1,18 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Actions\Action;
-use Sevak88\Admin\Actions\BulkAction;
-use Sevak88\Admin\Audit\Audit;
-use Sevak88\Admin\Exports\Export;
-use Sevak88\Admin\Fields\File;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Filters\Filter;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Actions\Action;
+use WebtopUs\Admin\Actions\BulkAction;
+use WebtopUs\Admin\Audit\Audit;
+use WebtopUs\Admin\Exports\Export;
+use WebtopUs\Admin\Fields\File;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Filters\Filter;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource;
 
 /**
  * Soft deleted notes with a file, an audit log, a record action, bulk delete and an optional export.

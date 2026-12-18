@@ -1,12 +1,12 @@
 <?php
 
 use Illuminate\Testing\TestResponse;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Fields\Secret;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\SecretPostResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\Secret;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\SecretPostResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseHas;

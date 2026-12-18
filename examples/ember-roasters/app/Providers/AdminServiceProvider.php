@@ -3,8 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Navigation\NavigationGroup;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Navigation\NavigationGroup;
 
 class AdminServiceProvider extends ServiceProvider
 {

@@ -1,9 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Http;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Support\PackageUpdates;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Support\PackageUpdates;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;
@@ -23,7 +23,7 @@ function fakePackagist(array $laravel): void
 
     Http::fake([
         'repo.packagist.org/p2/laravel/framework.json' => Http::response(['packages' => ['laravel/framework' => $releases($laravel)]]),
-        'repo.packagist.org/p2/sevak88/admin.json' => Http::response(['packages' => ['sevak88/admin' => $releases(['v0.10.0', 'v0.9.0'])]]),
+        'repo.packagist.org/p2/webtop-us/admin.json' => Http::response(['packages' => ['webtop-us/admin' => $releases(['v0.10.0', 'v0.9.0'])]]),
     ]);
 }
 

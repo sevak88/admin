@@ -2,15 +2,15 @@
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Fields\RichText;
-use Sevak88\Admin\Tests\Fixtures\Article;
-use Sevak88\Admin\Tests\Fixtures\ImageRichTextProductResource;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\Product;
-use Sevak88\Admin\Tests\Fixtures\RichTextProductResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\RichText;
+use WebtopUs\Admin\Tests\Fixtures\Article;
+use WebtopUs\Admin\Tests\Fixtures\ImageRichTextProductResource;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\Product;
+use WebtopUs\Admin\Tests\Fixtures\RichTextProductResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

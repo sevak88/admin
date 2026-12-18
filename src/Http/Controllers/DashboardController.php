@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\Widgets\Widget;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\Widgets\Widget;
 
 class DashboardController
 {

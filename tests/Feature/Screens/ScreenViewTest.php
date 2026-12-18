@@ -2,14 +2,14 @@
 
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Screens\ScreenView;
-use Sevak88\Admin\Tests\Fixtures\Note;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\User;
-use Sevak88\Admin\Tests\Fixtures\ViewedNoteResource;
-use Sevak88\Admin\Tests\Fixtures\ViewedPostResource;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Screens\ScreenView;
+use WebtopUs\Admin\Tests\Fixtures\Note;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Tests\Fixtures\ViewedNoteResource;
+use WebtopUs\Admin\Tests\Fixtures\ViewedPostResource;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

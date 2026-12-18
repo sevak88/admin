@@ -2,9 +2,9 @@
 
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Support\SecurityAudit;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Support\SecurityAudit;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

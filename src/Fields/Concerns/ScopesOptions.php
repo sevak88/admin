@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Fields\Concerns;
+namespace WebtopUs\Admin\Fields\Concerns;
 
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\FieldContext;
 
 /**
  * Narrows the records a relationship field offers and accepts, inside the related resource's query().

@@ -2,21 +2,21 @@
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\BelongsTo;
-use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\Date;
-use Sevak88\Admin\Fields\DateTime;
-use Sevak88\Admin\Fields\Number;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Support\ContentLocales;
-use Sevak88\Admin\Tests\Fixtures\Article;
-use Sevak88\Admin\Tests\Fixtures\ArticleResource;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\SpatieArticle;
-use Sevak88\Admin\Tests\Fixtures\SpatieArticleResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\BelongsTo;
+use WebtopUs\Admin\Fields\Boolean;
+use WebtopUs\Admin\Fields\Date;
+use WebtopUs\Admin\Fields\DateTime;
+use WebtopUs\Admin\Fields\Number;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Support\ContentLocales;
+use WebtopUs\Admin\Tests\Fixtures\Article;
+use WebtopUs\Admin\Tests\Fixtures\ArticleResource;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\SpatieArticle;
+use WebtopUs\Admin\Tests\Fixtures\SpatieArticleResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

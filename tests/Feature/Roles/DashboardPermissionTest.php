@@ -1,9 +1,9 @@
 <?php
 
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Roles\Roles;
-use Sevak88\Admin\Tests\Fixtures\MetricsDashboard;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Roles\Roles;
+use WebtopUs\Admin\Tests\Fixtures\MetricsDashboard;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;

@@ -7,12 +7,12 @@ Admins land on the dashboard after logging in. List its widgets in `app/Admin/Da
 ```php
 namespace App\Admin;
 
-use Sevak88\Admin\Dashboard as AdminDashboard;
-use Sevak88\Admin\Widgets\Breakdown;
-use Sevak88\Admin\Widgets\DateRange;
-use Sevak88\Admin\Widgets\Metric;
-use Sevak88\Admin\Widgets\RecordList;
-use Sevak88\Admin\Widgets\Trend;
+use WebtopUs\Admin\Dashboard as AdminDashboard;
+use WebtopUs\Admin\Widgets\Breakdown;
+use WebtopUs\Admin\Widgets\DateRange;
+use WebtopUs\Admin\Widgets\Metric;
+use WebtopUs\Admin\Widgets\RecordList;
+use WebtopUs\Admin\Widgets\Trend;
 
 class Dashboard extends AdminDashboard
 {
@@ -68,8 +68,8 @@ Widgets over a resource read through its `query()`, so scoping applies, and show
 - Colours: `gray`, `blue`, `green`, `red`, `amber`, `purple`.
 - `Table` rows and `value()` callbacks run your own queries with no policy check, so limit those widgets with `canSee()` or `permission()` when needed.
 - `RecordList` columns must be list columns of the resource.
-- `Sevak88\Admin\Widgets\Note` is not the form's `Sevak88\Admin\Fields\Note`.
+- `WebtopUs\Admin\Widgets\Note` is not the form's `WebtopUs\Admin\Fields\Note`.
 
 ## A widget type of your own
 
-Extend `Sevak88\Admin\Widgets\Widget` with `component()`, `data(array $parameters)`, `dataRules()` for every query parameter the data reads, and `meta()`. Register its Vue component with `window.Admin.widget('name', Component)` in the shared build, see [customising.md](customising.md#publishing-and-the-shared-build). A widget that reads a resource must read through its `query()` and check access in `isVisibleTo()`, calling the parent.
+Extend `WebtopUs\Admin\Widgets\Widget` with `component()`, `data(array $parameters)`, `dataRules()` for every query parameter the data reads, and `meta()`. Register its Vue component with `window.Admin.widget('name', Component)` in the shared build, see [customising.md](customising.md#publishing-and-the-shared-build). A widget that reads a resource must read through its `query()` and check access in `isVisibleTo()`, calling the parent.

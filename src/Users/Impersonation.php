@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Users;
+namespace WebtopUs\Admin\Users;
 
 use Illuminate\Auth\SessionGuard;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use LogicException;
-use Sevak88\Admin\Roles\Roles;
+use WebtopUs\Admin\Roles\Roles;
 
 /**
  * Super admins logging in as another admin from the Admin users screen, and returning to their own account.

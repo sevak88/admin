@@ -1,14 +1,14 @@
 <?php
 
-namespace Sevak88\Admin\Widgets;
+namespace WebtopUs\Admin\Widgets;
 
 use BackedEnum;
 use Closure;
 use Illuminate\Contracts\Support\Arrayable;
 use InvalidArgumentException;
 use LogicException;
-use Sevak88\Admin\Widgets\Concerns\FormatsNumbers;
-use Sevak88\Admin\Widgets\Concerns\HasRanges;
+use WebtopUs\Admin\Widgets\Concerns\FormatsNumbers;
+use WebtopUs\Admin\Widgets\Concerns\HasRanges;
 
 /**
  * A small table of any rows the host returns, such as top products or figures from another system.

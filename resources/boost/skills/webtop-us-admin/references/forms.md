@@ -41,7 +41,7 @@ Heading::make('Totals')->description('With VAT.'),
 - Sections cannot be nested. Elements can take `showWhen()` like fields, which hides every field inside them.
 - Sections also show on the detail page. Columns, headings and notes are for the form only. Lists ignore layout.
 - An attribute may appear only once in the whole form.
-- `Sevak88\Admin\Fields\Note` is not the dashboard's `Sevak88\Admin\Widgets\Note`.
+- `WebtopUs\Admin\Fields\Note` is not the dashboard's `WebtopUs\Admin\Widgets\Note`.
 
 ## Conditional fields
 
@@ -103,7 +103,7 @@ RichText::make('Body')->translatable(),
 - In `title()`, read the value with `ContentLocales::translate($record, 'title')`, because the attribute holds a map:
 
 ```php
-use Sevak88\Admin\Support\ContentLocales;
+use WebtopUs\Admin\Support\ContentLocales;
 
 public function title(Model $record): string
 {

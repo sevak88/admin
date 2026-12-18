@@ -2,8 +2,8 @@
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Sevak88\Admin\Console\PublishCommand;
-use Sevak88\Admin\Facades\Admin;
+use WebtopUs\Admin\Console\PublishCommand;
+use WebtopUs\Admin\Facades\Admin;
 
 use function Pest\Laravel\artisan;
 

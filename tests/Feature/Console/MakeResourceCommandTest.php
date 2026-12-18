@@ -3,17 +3,17 @@
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Testing\PendingCommand;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Fields\Textarea;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Tests\Fixtures\Article;
-use Sevak88\Admin\Tests\Fixtures\Contact;
-use Sevak88\Admin\Tests\Fixtures\HiddenPost;
-use Sevak88\Admin\Tests\Fixtures\HostAdmin\AdminUser as HostAdminUser;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\Product;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\Textarea;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Tests\Fixtures\Article;
+use WebtopUs\Admin\Tests\Fixtures\Contact;
+use WebtopUs\Admin\Tests\Fixtures\HiddenPost;
+use WebtopUs\Admin\Tests\Fixtures\HostAdmin\AdminUser as HostAdminUser;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\Product;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\artisan;
 
@@ -160,7 +160,7 @@ it('creates a policy that accepts admin users', function () {
     generateFor(Product::class)->assertSuccessful();
 
     expect(File::get(app_path('Policies/ProductPolicy.php')))
-        ->toContain('use Sevak88\Admin\Tests\Fixtures\Product;')
+        ->toContain('use WebtopUs\Admin\Tests\Fixtures\Product;')
         ->toContain('public function update(AdminUser $user, Product $product): bool');
 });
 
@@ -171,7 +171,7 @@ it('imports AdminUser once in a policy for the AdminUser model', function () {
 
     $policyPath = app_path('Policies/AdminUserPolicy.php');
 
-    expect(substr_count(File::get($policyPath), 'use Sevak88\Admin\Models\AdminUser;'))->toBe(1)
+    expect(substr_count(File::get($policyPath), 'use WebtopUs\Admin\Models\AdminUser;'))->toBe(1)
         ->and(File::get($policyPath))->toContain('public function update(AdminUser $user, AdminUser $adminUser): bool')
         ->and(exec('php -l '.escapeshellarg($policyPath).' 2>&1', result_code: $exitCode))->toContain('No syntax errors')
         ->and($exitCode)->toBe(0);
@@ -183,8 +183,8 @@ it('types a policy with the host model when it extends AdminUser', function () {
     $policyPath = app_path('Policies/AdminUserPolicy.php');
     $policy = File::get($policyPath);
 
-    expect($policy)->toContain('use Sevak88\Admin\Tests\Fixtures\HostAdmin\AdminUser;')
-        ->not->toContain('use Sevak88\Admin\Models\AdminUser;')
+    expect($policy)->toContain('use WebtopUs\Admin\Tests\Fixtures\HostAdmin\AdminUser;')
+        ->not->toContain('use WebtopUs\Admin\Models\AdminUser;')
         ->toContain('public function update(AdminUser $user, AdminUser $adminUser): bool')
         ->and(exec('php -l '.escapeshellarg($policyPath).' 2>&1', result_code: $exitCode))->toContain('No syntax errors')
         ->and($exitCode)->toBe(0);

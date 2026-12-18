@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\RecordAction;
+use WebtopUs\Admin\RecordAction;
 
 class RestrictedPostResource extends PostResource
 {

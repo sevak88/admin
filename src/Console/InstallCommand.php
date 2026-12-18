@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Console;
+namespace WebtopUs\Admin\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
-use Sevak88\Admin\Roles\Roles;
+use WebtopUs\Admin\Roles\Roles;
 
 class InstallCommand extends Command
 {

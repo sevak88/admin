@@ -2,7 +2,7 @@
 
 namespace App\Admin\Fields;
 
-use Sevak88\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\Field;
 
 /**
  * A rating from one star up to max(), shown as stars on lists, record pages and forms.

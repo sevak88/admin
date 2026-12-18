@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Audit;
+namespace WebtopUs\Admin\Audit;
 
 /**
  * What an admin did to a record.

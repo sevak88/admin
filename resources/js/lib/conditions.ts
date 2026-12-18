@@ -6,7 +6,7 @@ type ConditionValue = string | number | boolean;
 const NUMBER_PATTERN = /^\s*[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?\s*$/;
 
 /**
- * Compare exactly as `Sevak88\Admin\Fields\Condition` does on the server, which tests the same definition when saving.
+ * Compare exactly as `WebtopUs\Admin\Fields\Condition` does on the server, which tests the same definition when saving.
  */
 function isNumber(value: unknown): boolean {
     return (typeof value === 'number' && Number.isFinite(value)) || (typeof value === 'string' && NUMBER_PATTERN.test(value));

@@ -1,15 +1,15 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Audit\Audit;
-use Sevak88\Admin\Fields\BelongsTo;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Filters\SelectFilter;
-use Sevak88\Admin\Ordering\Reorder;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Audit\Audit;
+use WebtopUs\Admin\Fields\BelongsTo;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Filters\SelectFilter;
+use WebtopUs\Admin\Ordering\Reorder;
+use WebtopUs\Admin\Resource;
 
 /**
  * Menu items nested by parent_id and put in order by hand. Hidden items are outside the query. $reorder and $perPage replace the ordering and page size in a test.

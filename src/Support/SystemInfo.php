@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Support;
+namespace WebtopUs\Admin\Support;
 
 use Composer\InstalledVersions;
 use Illuminate\Support\Facades\DB;
-use Sevak88\Admin\Roles\Roles;
 use Throwable;
+use WebtopUs\Admin\Roles\Roles;
 
 /**
  * The system information menu in the top bar: who may open it, and what it shows.
@@ -105,7 +105,7 @@ final class SystemInfo
 
     public static function packageVersion(): ?string
     {
-        return InstalledVersions::isInstalled('sevak88/admin') ? InstalledVersions::getPrettyVersion('sevak88/admin') : null;
+        return InstalledVersions::isInstalled('webtop-us/admin') ? InstalledVersions::getPrettyVersion('webtop-us/admin') : null;
     }
 
     /**

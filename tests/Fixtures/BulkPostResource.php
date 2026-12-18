@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Sevak88\Admin\Actions\ActionResult;
-use Sevak88\Admin\Actions\BulkAction;
-use Sevak88\Admin\RecordAction;
+use WebtopUs\Admin\Actions\ActionResult;
+use WebtopUs\Admin\Actions\BulkAction;
+use WebtopUs\Admin\RecordAction;
 
 /**
  * Posts with bulk actions. Posts titled Hidden are outside its query, and $ran records the keys handlers received.

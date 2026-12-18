@@ -1,10 +1,10 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough as HasOneThroughRelation;
-use Sevak88\Admin\Fields\Concerns\ReadsThroughRecords;
+use WebtopUs\Admin\Fields\Concerns\ReadsThroughRecords;
 
 /**
  * The one record related through another model, such as a mechanic's car owner through the car.

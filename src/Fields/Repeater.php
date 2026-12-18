@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
 use LogicException;
-use Sevak88\Admin\Fields\Concerns\HoldsSubFields;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Support\ContentLocales;
+use WebtopUs\Admin\Fields\Concerns\HoldsSubFields;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Support\ContentLocales;
 
 /**
  * A list of items stored as JSON in one column, where each item holds the same sub-fields.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Console;
+namespace WebtopUs\Admin\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
-use Sevak88\Admin\Roles\HoldsAdminRoles;
-use Sevak88\Admin\Roles\Roles;
+use WebtopUs\Admin\Roles\HoldsAdminRoles;
+use WebtopUs\Admin\Roles\Roles;
 
 class MakeUserCommand extends Command
 {

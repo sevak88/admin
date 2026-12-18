@@ -1,14 +1,14 @@
 <?php
 
-namespace Sevak88\Admin\Actions;
+namespace WebtopUs\Admin\Actions;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use LogicException;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * Turns on the Duplicate button for a resource's records, and sets how a copy is made.

@@ -1,9 +1,9 @@
 <?php
 
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Tests\Fixtures\ColumnsPostResource;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Tests\Fixtures\ColumnsPostResource;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseHas;

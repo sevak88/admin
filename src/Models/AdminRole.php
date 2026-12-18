@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Models;
+namespace WebtopUs\Admin\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;

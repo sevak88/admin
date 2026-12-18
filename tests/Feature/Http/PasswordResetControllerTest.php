@@ -5,9 +5,9 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
-use Sevak88\Admin\AdminServiceProvider;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Notifications\ResetAdminPassword;
+use WebtopUs\Admin\AdminServiceProvider;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Notifications\ResetAdminPassword;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseHas;

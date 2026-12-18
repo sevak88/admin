@@ -2,11 +2,11 @@
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Sevak88\Admin\Console\AiCommand;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\Fields\Permissions;
-use Sevak88\Admin\Filters\Filter;
-use Sevak88\Admin\Widgets\Widget;
+use WebtopUs\Admin\Console\AiCommand;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\Permissions;
+use WebtopUs\Admin\Filters\Filter;
+use WebtopUs\Admin\Widgets\Widget;
 
 /**
  * Every file the package ships for AI agents, keyed by its path inside resources/boost.
@@ -127,9 +127,9 @@ it('covers every field, filter and widget class', function () {
     $skill = implode("\n", array_filter(agentFiles(), fn (string $path): bool => str_starts_with($path, 'skills/'), ARRAY_FILTER_USE_KEY));
 
     $classes = [
-        ...array_diff(concreteClassesIn('Fields', 'Sevak88\Admin\Fields', Field::class), [class_basename(Permissions::class)]),
-        ...concreteClassesIn('Filters', 'Sevak88\Admin\Filters', Filter::class),
-        ...concreteClassesIn('Widgets', 'Sevak88\Admin\Widgets', Widget::class),
+        ...array_diff(concreteClassesIn('Fields', 'WebtopUs\Admin\Fields', Field::class), [class_basename(Permissions::class)]),
+        ...concreteClassesIn('Filters', 'WebtopUs\Admin\Filters', Filter::class),
+        ...concreteClassesIn('Widgets', 'WebtopUs\Admin\Widgets', Widget::class),
     ];
 
     expect($classes)->not->toBeEmpty();

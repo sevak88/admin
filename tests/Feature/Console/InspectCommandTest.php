@@ -2,11 +2,11 @@
 
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostPolicy;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Tests\Fixtures\RepeatedFilterResource;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostPolicy;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Tests\Fixtures\RepeatedFilterResource;
 
 use function Pest\Laravel\artisan;
 
@@ -26,7 +26,7 @@ it('describes every resource, the dashboard and the config as JSON', function ()
     $description = inspectJson();
     $posts = collect($description['resources'])->firstWhere('uri_key', 'posts');
 
-    expect($description['package']['name'])->toBe('sevak88/admin')
+    expect($description['package']['name'])->toBe('webtop-us/admin')
         ->and($description['config']['path'])->toBe(config('admin.path'))
         ->and(array_column($description['resources'], 'uri_key'))->toContain('posts', 'products', 'categories')
         ->and($posts['policy'])->toBe(PostPolicy::class)

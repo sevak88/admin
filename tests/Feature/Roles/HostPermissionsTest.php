@@ -1,14 +1,14 @@
 <?php
 
-use Sevak88\Admin\Dashboard;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Models\AdminRole;
-use Sevak88\Admin\Roles\Roles;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Tests\Fixtures\User;
-use Sevak88\Admin\Widgets\Metric;
-use Sevak88\Admin\Widgets\RecordList;
+use WebtopUs\Admin\Dashboard;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Models\AdminRole;
+use WebtopUs\Admin\Roles\Roles;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Widgets\Metric;
+use WebtopUs\Admin\Widgets\RecordList;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

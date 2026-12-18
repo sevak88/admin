@@ -2,7 +2,7 @@
 
 namespace {{ namespace }};
 
-use Sevak88\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\Field;
 
 /**
  * Use it in a resource like any field: {{ class }}::make('Label').

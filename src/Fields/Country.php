@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
-use Sevak88\Admin\Support\Countries;
+use WebtopUs\Admin\Support\Countries;
 
 /**
  * A country, stored as its two-letter ISO 3166-1 code, such as AM.

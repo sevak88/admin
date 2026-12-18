@@ -1,19 +1,19 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Audit\Audit;
-use Sevak88\Admin\Fields\BelongsToMany;
-use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\Date;
-use Sevak88\Admin\Fields\HasManyThrough;
-use Sevak88\Admin\Fields\HasOneThrough;
-use Sevak88\Admin\Fields\MorphOne;
-use Sevak88\Admin\Fields\Number;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Audit\Audit;
+use WebtopUs\Admin\Fields\BelongsToMany;
+use WebtopUs\Admin\Fields\Boolean;
+use WebtopUs\Admin\Fields\Date;
+use WebtopUs\Admin\Fields\HasManyThrough;
+use WebtopUs\Admin\Fields\HasOneThrough;
+use WebtopUs\Admin\Fields\MorphOne;
+use WebtopUs\Admin\Fields\Number;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Resource;
 
 class CrewResource extends Resource
 {

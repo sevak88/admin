@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Support;
+namespace WebtopUs\Admin\Support;
 
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;

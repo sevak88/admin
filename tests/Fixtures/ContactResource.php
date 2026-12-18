@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\Email;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Fields\Url;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\Email;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\Url;
+use WebtopUs\Admin\Resource;
 
 class ContactResource extends Resource
 {

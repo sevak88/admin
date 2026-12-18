@@ -1,14 +1,14 @@
 <?php
 
-namespace Sevak88\Admin\Actions\Concerns;
+namespace WebtopUs\Admin\Actions\Concerns;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
 use InvalidArgumentException;
 use LogicException;
-use Sevak88\Admin\Actions\ActionResult;
-use Sevak88\Admin\Support\IconNames;
 use Symfony\Component\HttpFoundation\Response;
+use WebtopUs\Admin\Actions\ActionResult;
+use WebtopUs\Admin\Support\IconNames;
 
 /**
  * Options shared by record, standalone and bulk actions: the button's look,

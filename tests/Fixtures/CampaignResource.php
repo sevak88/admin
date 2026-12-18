@@ -1,15 +1,15 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Audit\Audit;
-use Sevak88\Admin\Fields\Code;
-use Sevak88\Admin\Fields\DateRange;
-use Sevak88\Admin\Fields\Icon;
-use Sevak88\Admin\Fields\Markdown;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Audit\Audit;
+use WebtopUs\Admin\Fields\Code;
+use WebtopUs\Admin\Fields\DateRange;
+use WebtopUs\Admin\Fields\Icon;
+use WebtopUs\Admin\Fields\Markdown;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Resource;
 
 class CampaignResource extends Resource
 {

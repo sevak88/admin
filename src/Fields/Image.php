@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 /**
  * A file field that only accepts images, and shows a preview.

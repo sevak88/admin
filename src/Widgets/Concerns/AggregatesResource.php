@@ -1,16 +1,16 @@
 <?php
 
-namespace Sevak88\Admin\Widgets\Concerns;
+namespace WebtopUs\Admin\Widgets\Concerns;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Query\Builder;
 use InvalidArgumentException;
 use LogicException;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Widgets\DateRange;
-use Sevak88\Admin\Widgets\Period;
-use Sevak88\Admin\Widgets\Sql\Aggregate;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Widgets\DateRange;
+use WebtopUs\Admin\Widgets\Period;
+use WebtopUs\Admin\Widgets\Sql\Aggregate;
 
 /**
  * Computes a widget's numbers with an aggregate over a resource, or with the host's own callback.

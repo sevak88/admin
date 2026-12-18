@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Backups;
+namespace WebtopUs\Admin\Backups;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Resources;
+namespace WebtopUs\Admin\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;

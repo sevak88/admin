@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Support;
+namespace WebtopUs\Admin\Support;
 
 use Composer\InstalledVersions;
 use Composer\Semver\Constraint\Constraint;

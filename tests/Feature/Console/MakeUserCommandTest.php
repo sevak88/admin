@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Hash;
-use Sevak88\Admin\Models\AdminUser;
+use WebtopUs\Admin\Models\AdminUser;
 
 use function Pest\Laravel\artisan;
 use function Pest\Laravel\assertDatabaseCount;

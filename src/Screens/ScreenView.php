@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Screens;
+namespace WebtopUs\Admin\Screens;
 
 use Illuminate\Support\Str;
 use InvalidArgumentException;

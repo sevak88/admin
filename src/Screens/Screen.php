@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Screens;
+namespace WebtopUs\Admin\Screens;
 
 /**
  * A resource's screens, as Resource::views() names them.

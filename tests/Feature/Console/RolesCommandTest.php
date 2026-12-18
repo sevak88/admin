@@ -1,7 +1,7 @@
 <?php
 
-use Sevak88\Admin\Models\AdminRole;
-use Sevak88\Admin\Roles\Roles;
+use WebtopUs\Admin\Models\AdminRole;
+use WebtopUs\Admin\Roles\Roles;
 
 use function Pest\Laravel\artisan;
 

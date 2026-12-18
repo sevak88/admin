@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
-use Sevak88\Admin\Roles\Roles;
+use WebtopUs\Admin\Roles\Roles;
 
 /**
  * A role's permissions, as a grid of every resource's abilities and the global permissions.

@@ -1,2 +1,2 @@
 providers:
-  - Sevak88\Admin\AdminServiceProvider
+  - WebtopUs\Admin\AdminServiceProvider

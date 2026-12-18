@@ -3,8 +3,8 @@
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
-use Sevak88\Admin\AdminServiceProvider;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\AdminServiceProvider;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;

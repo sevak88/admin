@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Http\Requests;
+namespace WebtopUs\Admin\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
-use Sevak88\Admin\Exports\Export;
-use Sevak88\Admin\Exports\ExportFormat;
+use WebtopUs\Admin\Exports\Export;
+use WebtopUs\Admin\Exports\ExportFormat;
 
 /**
  * Exports the list as the page shows it: the same search, filters and sort,

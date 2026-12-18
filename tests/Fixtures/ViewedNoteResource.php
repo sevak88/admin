@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 /**
  * Notes, which are soft deleted, with Blade views for the record's page and edit screen.

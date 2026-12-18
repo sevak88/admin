@@ -1,10 +1,10 @@
 <?php
 
-namespace Sevak88\Admin\Widgets\Concerns;
+namespace WebtopUs\Admin\Widgets\Concerns;
 
 use Illuminate\Validation\Rule;
 use InvalidArgumentException;
-use Sevak88\Admin\Widgets\DateRange;
+use WebtopUs\Admin\Widgets\DateRange;
 
 /**
  * Lets the viewer choose the period a widget shows, from the ranges the host offers.

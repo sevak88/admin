@@ -1,11 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Notification;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Notifications\TwoFactorCode;
-use Sevak88\Admin\TwoFactor\Totp;
-use Sevak88\Admin\TwoFactor\TwoFactor;
-use Sevak88\Admin\TwoFactor\TwoFactorMethod;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Notifications\TwoFactorCode;
+use WebtopUs\Admin\TwoFactor\Totp;
+use WebtopUs\Admin\TwoFactor\TwoFactor;
+use WebtopUs\Admin\TwoFactor\TwoFactorMethod;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertAuthenticatedAs;

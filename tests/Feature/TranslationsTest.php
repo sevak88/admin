@@ -2,9 +2,9 @@
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Lang;
-use Sevak88\Admin\Notifications\VerifyAdminEmail;
-use Sevak88\Admin\Support\Translations;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Notifications\VerifyAdminEmail;
+use WebtopUs\Admin\Support\Translations;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;

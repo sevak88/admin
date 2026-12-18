@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Support;
+namespace WebtopUs\Admin\Support;
 
 /**
  * The host's logo images from `admin.brand`, resolved to URLs.

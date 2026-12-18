@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Models\Concerns;
+namespace WebtopUs\Admin\Models\Concerns;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Sevak88\Admin\Models\AdminRole;
+use WebtopUs\Admin\Models\AdminRole;
 
 /**
  * Roles for an admin user model. AdminUser uses it, and a swapped admin.user_model must too while admin.roles is on.

@@ -1,14 +1,14 @@
 <?php
 
-namespace Sevak88\Admin\Support;
+namespace WebtopUs\Admin\Support;
 
 use Closure;
 use Illuminate\Support\Str;
-use Sevak88\Admin\Fields\Condition;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\Fields\LayoutElement;
-use Sevak88\Admin\Fields\Section;
-use Sevak88\Admin\Fields\Tab;
+use WebtopUs\Admin\Fields\Condition;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\LayoutElement;
+use WebtopUs\Admin\Fields\Section;
+use WebtopUs\Admin\Fields\Tab;
 
 /**
  * Walks the tabs, sections and other layout of a resource's fields().

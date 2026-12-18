@@ -1,21 +1,21 @@
 <?php
 
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\Gallery;
-use Sevak88\Admin\Fields\Password;
-use Sevak88\Admin\Fields\RichText;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Tests\Fixtures\Article;
-use Sevak88\Admin\Tests\Fixtures\Category;
-use Sevak88\Admin\Tests\Fixtures\InlineArticleResource;
-use Sevak88\Admin\Tests\Fixtures\InlinePostResource;
-use Sevak88\Admin\Tests\Fixtures\InlineProductResource;
-use Sevak88\Admin\Tests\Fixtures\MisconfiguredInlineResource;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\Product;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\Gallery;
+use WebtopUs\Admin\Fields\Password;
+use WebtopUs\Admin\Fields\RichText;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Tests\Fixtures\Article;
+use WebtopUs\Admin\Tests\Fixtures\Category;
+use WebtopUs\Admin\Tests\Fixtures\InlineArticleResource;
+use WebtopUs\Admin\Tests\Fixtures\InlinePostResource;
+use WebtopUs\Admin\Tests\Fixtures\InlineProductResource;
+use WebtopUs\Admin\Tests\Fixtures\MisconfiguredInlineResource;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\Product;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseHas;

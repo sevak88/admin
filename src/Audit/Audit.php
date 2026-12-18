@@ -1,14 +1,14 @@
 <?php
 
-namespace Sevak88\Admin\Audit;
+namespace WebtopUs\Admin\Audit;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use LogicException;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * Turns on the audit log for a resource's records, and sets what it records and who reads it.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
@@ -8,9 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
-use Sevak88\Admin\TwoFactor\Totp;
-use Sevak88\Admin\TwoFactor\TwoFactor;
-use Sevak88\Admin\TwoFactor\TwoFactorMethod;
+use WebtopUs\Admin\TwoFactor\Totp;
+use WebtopUs\Admin\TwoFactor\TwoFactor;
+use WebtopUs\Admin\TwoFactor\TwoFactorMethod;
 
 /**
  * Turning the second login step on and off from the account page, with the method set in the config.

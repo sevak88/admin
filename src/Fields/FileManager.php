@@ -1,10 +1,10 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Support\FileLibrary;
+use WebtopUs\Admin\Support\FileLibrary;
 
 /**
  * Picks one file from a shared folder on a Laravel disk, the file library.

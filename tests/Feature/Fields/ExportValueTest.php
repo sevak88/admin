@@ -1,27 +1,27 @@
 <?php
 
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Fields\BelongsToMany;
-use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\Date;
-use Sevak88\Admin\Fields\Gallery;
-use Sevak88\Admin\Fields\Number;
-use Sevak88\Admin\Fields\Password;
-use Sevak88\Admin\Fields\Price;
-use Sevak88\Admin\Fields\Repeater;
-use Sevak88\Admin\Fields\RichText;
-use Sevak88\Admin\Fields\Secret;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Tests\Fixtures\Article;
-use Sevak88\Admin\Tests\Fixtures\Category;
-use Sevak88\Admin\Tests\Fixtures\CategoryResource;
-use Sevak88\Admin\Tests\Fixtures\Document;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\Priority;
-use Sevak88\Admin\Tests\Fixtures\Product;
-use Sevak88\Admin\Tests\Fixtures\ProductStatus;
+use WebtopUs\Admin\Fields\BelongsToMany;
+use WebtopUs\Admin\Fields\Boolean;
+use WebtopUs\Admin\Fields\Date;
+use WebtopUs\Admin\Fields\Gallery;
+use WebtopUs\Admin\Fields\Number;
+use WebtopUs\Admin\Fields\Password;
+use WebtopUs\Admin\Fields\Price;
+use WebtopUs\Admin\Fields\Repeater;
+use WebtopUs\Admin\Fields\RichText;
+use WebtopUs\Admin\Fields\Secret;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Tests\Fixtures\Article;
+use WebtopUs\Admin\Tests\Fixtures\Category;
+use WebtopUs\Admin\Tests\Fixtures\CategoryResource;
+use WebtopUs\Admin\Tests\Fixtures\Document;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\Priority;
+use WebtopUs\Admin\Tests\Fixtures\Product;
+use WebtopUs\Admin\Tests\Fixtures\ProductStatus;
 
 /**
  * @param  array<string, mixed>  $attributes

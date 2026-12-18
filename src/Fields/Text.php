@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
-use Sevak88\Admin\Fields\Concerns\HasAffixes;
+use WebtopUs\Admin\Fields\Concerns\HasAffixes;
 
 class Text extends Field
 {

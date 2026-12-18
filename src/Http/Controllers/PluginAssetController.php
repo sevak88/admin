@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
-use Sevak88\Admin\Admin;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use WebtopUs\Admin\Admin;
 
 class PluginAssetController
 {

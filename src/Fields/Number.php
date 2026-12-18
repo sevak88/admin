@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\Concerns\HasAffixes;
+use WebtopUs\Admin\Fields\Concerns\HasAffixes;
 
 class Number extends Field
 {

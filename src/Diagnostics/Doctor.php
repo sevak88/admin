@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Diagnostics;
+namespace WebtopUs\Admin\Diagnostics;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -10,24 +10,25 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use ReflectionClass;
-use Sevak88\Admin\Actions\Action;
-use Sevak88\Admin\Actions\BulkAction;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\Backups\Backups;
-use Sevak88\Admin\Console\AiCommand;
-use Sevak88\Admin\Console\PublishCommand;
-use Sevak88\Admin\Fields\ChoosesRelatedRecords;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Fields\ShowsRelatedRecords;
-use Sevak88\Admin\Filters\Filter;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Roles\HoldsAdminRoles;
-use Sevak88\Admin\Roles\Roles;
-use Sevak88\Admin\Support\Turnstile;
-use Sevak88\Admin\Widgets\Widget;
 use Throwable;
+use WebtopUs\Admin\Actions\Action;
+use WebtopUs\Admin\Actions\BulkAction;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\Backups\Backups;
+use WebtopUs\Admin\Console\AiCommand;
+use WebtopUs\Admin\Console\PublishCommand;
+use WebtopUs\Admin\Fields\ChoosesRelatedRecords;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\ShowsRelatedRecords;
+use WebtopUs\Admin\Filters\Filter;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Roles\HoldsAdminRoles;
+use WebtopUs\Admin\Roles\Roles;
+use WebtopUs\Admin\Support\LegacyNamespace;
+use WebtopUs\Admin\Support\Turnstile;
+use WebtopUs\Admin\Widgets\Widget;
 
 /**
  * Checks a host's admin set-up and explains what is wrong, for admin:doctor.
@@ -55,6 +56,7 @@ class Doctor
             $this->check('roles', 'Setup', 'Roles are set up, or off', fn (): array => $this->checkRoles()),
             $this->check('turnstile', 'Setup', 'Cloudflare Turnstile is set up, or off', fn (): array => $this->checkTurnstile()),
             $this->check('backups', 'Setup', 'Backups are set up, or off', fn (): array => $this->checkBackups()),
+            $this->check('namespace', 'Setup', "Your code uses the package's current class names", fn (): array => $this->checkLegacyNamespace()),
             $this->check('discovery', 'Resources', 'Every resource class is registered', fn (): array => $this->checkDiscovery($resources['resources'])),
         ];
 
@@ -160,7 +162,7 @@ class Doctor
         $userModel = config('admin.user_model');
 
         if (! is_string($userModel) || ! is_subclass_of($userModel, Model::class)) {
-            return [Finding::error('admin.user_model is not an Eloquent model class.', 'Set it to Sevak88\Admin\Models\AdminUser, or your own model, in config/admin.php.')];
+            return [Finding::error('admin.user_model is not an Eloquent model class.', 'Set it to WebtopUs\Admin\Models\AdminUser, or your own model, in config/admin.php.')];
         }
 
         $model = new $userModel;
@@ -408,7 +410,7 @@ class Doctor
         if ($policy === null) {
             return Roles::isEnabled() ? [] : [Finding::error(
                 "{$model} has no policy, so every admin is refused this resource.",
-                'Add app/Policies/'.class_basename($model).'Policy.php with viewAny, view, create, update and delete methods that type-hint Sevak88\Admin\Models\AdminUser, or register yours with Gate::policy(). Do not re-run admin:resource --force for this: it overwrites the resource.',
+                'Add app/Policies/'.class_basename($model).'Policy.php with viewAny, view, create, update and delete methods that type-hint WebtopUs\Admin\Models\AdminUser, or register yours with Gate::policy(). Do not re-run admin:resource --force for this: it overwrites the resource.',
                 $resource::class,
             )];
         }
@@ -594,6 +596,36 @@ class Doctor
         return $outdated === [] ? [] : [Finding::warning(
             'The package changed '.implode(', ', $outdated).' since you published '.(count($outdated) === 1 ? 'it' : 'them').'.',
             'Compare your copy with the package, then run php artisan admin:publish {item} --force or update it by hand. admin:publish --list shows every status.',
+        )];
+    }
+
+    /**
+     * Files of the host that still name classes under Sevak88\Admin, which resolve only through deprecated aliases.
+     *
+     * @return list<Finding>
+     */
+    private function checkLegacyNamespace(): array
+    {
+        $legacy = rtrim(LegacyNamespace::OLD, '\\');
+        $found = [];
+
+        foreach ([app_path(), config_path(), base_path('routes'), database_path(), base_path('bootstrap'), resource_path('views'), base_path('tests')] as $folder) {
+            if (! $this->files->isDirectory($folder)) {
+                continue;
+            }
+
+            foreach ($this->files->allFiles($folder) as $file) {
+                if (str_ends_with($file->getFilename(), '.php') && str_contains($file->getContents(), $legacy.'\\')) {
+                    $found[] = $this->relativePath($file->getPathname());
+                }
+            }
+        }
+
+        sort($found);
+
+        return $found === [] ? [] : [Finding::warning(
+            count($found).' '.(count($found) === 1 ? 'file names' : 'files name').' the old Sevak88\\Admin classes, which work only through deprecated aliases: '.implode(', ', array_slice($found, 0, 10)).(count($found) > 10 ? ', and '.(count($found) - 10).' more' : '').'.',
+            'Replace Sevak88\\Admin with WebtopUs\\Admin in them. The aliases are removed in 2.0.',
         )];
     }
 

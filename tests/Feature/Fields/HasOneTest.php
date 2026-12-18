@@ -2,16 +2,16 @@
 
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Testing\TestResponse;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Fields\HasOne;
-use Sevak88\Admin\Tests\Fixtures\Accessory;
-use Sevak88\Admin\Tests\Fixtures\AccessoryResource;
-use Sevak88\Admin\Tests\Fixtures\Category;
-use Sevak88\Admin\Tests\Fixtures\CategoryWithAccessoryResource;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\ScopedAccessoryResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\HasOne;
+use WebtopUs\Admin\Tests\Fixtures\Accessory;
+use WebtopUs\Admin\Tests\Fixtures\AccessoryResource;
+use WebtopUs\Admin\Tests\Fixtures\Category;
+use WebtopUs\Admin\Tests\Fixtures\CategoryWithAccessoryResource;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\ScopedAccessoryResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

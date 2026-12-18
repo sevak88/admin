@@ -1,22 +1,22 @@
 <?php
 
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\BelongsTo;
-use Sevak88\Admin\Fields\BelongsToMany;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\Fields\File;
-use Sevak88\Admin\Fields\FileManager;
-use Sevak88\Admin\Fields\HasMany;
-use Sevak88\Admin\Fields\Image;
-use Sevak88\Admin\Fields\Password;
-use Sevak88\Admin\Fields\Repeater;
-use Sevak88\Admin\Fields\Slug;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Tests\Fixtures\Guide;
-use Sevak88\Admin\Tests\Fixtures\GuideResource;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\BelongsTo;
+use WebtopUs\Admin\Fields\BelongsToMany;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\File;
+use WebtopUs\Admin\Fields\FileManager;
+use WebtopUs\Admin\Fields\HasMany;
+use WebtopUs\Admin\Fields\Image;
+use WebtopUs\Admin\Fields\Password;
+use WebtopUs\Admin\Fields\Repeater;
+use WebtopUs\Admin\Fields\Slug;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Tests\Fixtures\Guide;
+use WebtopUs\Admin\Tests\Fixtures\GuideResource;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

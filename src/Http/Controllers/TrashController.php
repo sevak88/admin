@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Routing\UrlRoutable;
@@ -9,13 +9,13 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Sevak88\Admin\Audit\AuditEvent;
-use Sevak88\Admin\Audit\AuditRecorder;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Http\Resources\RecordResource;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Support\Trash;
+use WebtopUs\Admin\Audit\AuditEvent;
+use WebtopUs\Admin\Audit\AuditRecorder;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Http\Resources\RecordResource;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Support\Trash;
 
 /**
  * Restores soft deleted records, and deletes them for good, one at a time or the whole recycle bin.

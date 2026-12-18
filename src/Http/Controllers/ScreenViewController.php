@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Routing\UrlRoutable;
@@ -8,10 +8,10 @@ use Illuminate\Contracts\View\Factory as ViewFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Screens\Screen;
-use Sevak88\Admin\Support\Trash;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Screens\Screen;
+use WebtopUs\Admin\Support\Trash;
 
 /**
  * Renders the Blade views a resource names in views(), behind the same checks as the screens they replace.

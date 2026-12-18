@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\URL;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Support\Trash;
-use Sevak88\Admin\Support\UploadToken;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Support\Trash;
+use WebtopUs\Admin\Support\UploadToken;
 
 /**
  * Stores one uploaded file on a Laravel disk, and keeps its path in the attribute.

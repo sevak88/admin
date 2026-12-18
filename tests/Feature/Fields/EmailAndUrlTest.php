@@ -1,13 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\Email;
-use Sevak88\Admin\Fields\Url;
-use Sevak88\Admin\Tests\Fixtures\Contact;
-use Sevak88\Admin\Tests\Fixtures\ContactResource;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\Email;
+use WebtopUs\Admin\Fields\Url;
+use WebtopUs\Admin\Tests\Fixtures\Contact;
+use WebtopUs\Admin\Tests\Fixtures\ContactResource;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseHas;

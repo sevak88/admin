@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Sevak88\Admin\Filters\BelongsToFilter;
-use Sevak88\Admin\Filters\Filter;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Filters\BelongsToFilter;
+use WebtopUs\Admin\Filters\Filter;
+use WebtopUs\Admin\Resource;
 
 class FilterOptionsController
 {

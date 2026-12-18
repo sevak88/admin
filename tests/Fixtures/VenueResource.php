@@ -1,17 +1,17 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\Country;
-use Sevak88\Admin\Fields\Locale;
-use Sevak88\Admin\Fields\Month;
-use Sevak88\Admin\Fields\Rating;
-use Sevak88\Admin\Fields\Slider;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Fields\Timezone;
-use Sevak88\Admin\Fields\Year;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\Country;
+use WebtopUs\Admin\Fields\Locale;
+use WebtopUs\Admin\Fields\Month;
+use WebtopUs\Admin\Fields\Rating;
+use WebtopUs\Admin\Fields\Slider;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\Timezone;
+use WebtopUs\Admin\Fields\Year;
+use WebtopUs\Admin\Resource;
 
 class VenueResource extends Resource
 {

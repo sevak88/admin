@@ -4,10 +4,10 @@ namespace App\Admin;
 
 use App\Models\Tag;
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\Icon;
-use Sevak88\Admin\Fields\Slug;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\Icon;
+use WebtopUs\Admin\Fields\Slug;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Resource;
 
 class TagResource extends Resource
 {

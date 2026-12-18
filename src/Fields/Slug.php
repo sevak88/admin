@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use LogicException;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Support\ContentLocales;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Support\ContentLocales;
 
 class Slug extends Field
 {

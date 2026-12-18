@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
-use Sevak88\Admin\AdminServiceProvider;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Support\Turnstile;
+use WebtopUs\Admin\AdminServiceProvider;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Support\Turnstile;
 
 use function Pest\Laravel\assertAuthenticated;
 use function Pest\Laravel\assertGuest;

@@ -2,7 +2,7 @@
 
 Full guides: [Configuration](https://admin.webtop.us/docs/reference/configuration.html), [Commands](https://admin.webtop.us/docs/reference/commands.html), [Publishing](https://admin.webtop.us/docs/extend/publishing.html), [Your own field types](https://admin.webtop.us/docs/extend/custom-fields.html), [Screens of your own](https://admin.webtop.us/docs/extend/screens.html), [Screen parts and slots](https://admin.webtop.us/docs/extend/parts-and-slots.html), [Languages](https://admin.webtop.us/docs/panel/languages.html), [Branding](https://admin.webtop.us/docs/panel/branding.html).
 
-Change behaviour in this order, and stop at the first that works: the resource class, `config/admin.php` or `.env`, a published view or language file, a slot, a published screen part or field, a screen of your own. Never edit `vendor/sevak88/admin` or `public/vendor/admin`.
+Change behaviour in this order, and stop at the first that works: the resource class, `config/admin.php` or `.env`, a published view or language file, a slot, a published screen part or field, a screen of your own. Never edit `vendor/webtop-us/admin` or `public/vendor/admin`.
 
 ## Config
 
@@ -81,7 +81,7 @@ This writes `app/Admin/Fields/StarRating.php` and `resources/admin/fields/StarRa
 
 ### The PHP class
 
-It extends `Sevak88\Admin\Fields\Field`. Override only what the field needs, and keep each method's visibility and signature:
+It extends `WebtopUs\Admin\Fields\Field`. Override only what the field needs, and keep each method's visibility and signature:
 
 | Method | Purpose | Default |
 | --- | --- | --- |
@@ -106,7 +106,7 @@ It extends `Sevak88\Admin\Fields\Field`. Override only what the field needs, and
 | `public supportsInlineEditing(): bool` | Return false when its editor does not fit a list cell | `true` |
 | `public relationship(): ?string` | A relationship to eager load on lists | `null` |
 
-- In `afterDelete()`, return early while `Sevak88\Admin\Support\Trash::isRestorable($record)` is true. The record was only soft deleted, and restoring it must bring its files and rows back.
+- In `afterDelete()`, return early while `WebtopUs\Admin\Support\Trash::isRestorable($record)` is true. The record was only soft deleted, and restoring it must bring its files and rows back.
 - `meta()` with `'hidden_input' => true` draws no label or input, and still sends the value.
 - A field that stores a list can read the column with the protected `storedList($value)`, which accepts an array cast, a collection cast or JSON text.
 - Conditions and `dependsOn()` work on your field with no code of its own. When `dependsOn()` runs, the form replaces the field's definition, `meta` included, so a component that caches anything built from `meta` should watch `field`.
@@ -267,7 +267,7 @@ Everything a field, part, widget, filter or slot component may use is on `window
 A field, filter or widget shipped as a package registers a prebuilt script instead of using the shared build:
 
 ```php
-use Sevak88\Admin\Facades\Admin;
+use WebtopUs\Admin\Facades\Admin;
 
 Admin::script('color-picker', __DIR__.'/../dist/color-picker.js');
 Admin::style('color-picker', __DIR__.'/../dist/color-picker.css');

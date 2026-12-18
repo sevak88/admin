@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Ordering;
+namespace WebtopUs\Admin\Ordering;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;

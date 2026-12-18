@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Widgets;
+namespace WebtopUs\Admin\Widgets;
 
 use Carbon\CarbonImmutable;
 

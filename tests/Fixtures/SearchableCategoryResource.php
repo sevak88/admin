@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Search\GlobalSearch;
+use WebtopUs\Admin\Search\GlobalSearch;
 
 /**
  * Categories in the global search. Hidden categories are outside its query.

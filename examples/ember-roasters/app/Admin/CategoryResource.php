@@ -5,18 +5,18 @@ namespace App\Admin;
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Actions\ActionResult;
-use Sevak88\Admin\Actions\BulkAction;
-use Sevak88\Admin\Fields\BelongsTo;
-use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\Color;
-use Sevak88\Admin\Fields\HasMany;
-use Sevak88\Admin\Fields\Number;
-use Sevak88\Admin\Fields\Slug;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Fields\Textarea;
-use Sevak88\Admin\Ordering\Reorder;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Actions\ActionResult;
+use WebtopUs\Admin\Actions\BulkAction;
+use WebtopUs\Admin\Fields\BelongsTo;
+use WebtopUs\Admin\Fields\Boolean;
+use WebtopUs\Admin\Fields\Color;
+use WebtopUs\Admin\Fields\HasMany;
+use WebtopUs\Admin\Fields\Number;
+use WebtopUs\Admin\Fields\Slug;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\Textarea;
+use WebtopUs\Admin\Ordering\Reorder;
+use WebtopUs\Admin\Resource;
 
 class CategoryResource extends Resource
 {

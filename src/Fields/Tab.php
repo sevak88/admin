@@ -1,10 +1,10 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Illuminate\Support\Str;
 use InvalidArgumentException;
-use Sevak88\Admin\Support\FormLayout;
+use WebtopUs\Admin\Support\FormLayout;
 
 /**
  * Groups fields under a tab on the form, and a heading on the detail page.

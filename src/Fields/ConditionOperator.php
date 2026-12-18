@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 /**
  * How a condition compares another field's value. The frontend's `lib/conditions.ts` must compare the same way.

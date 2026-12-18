@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource;
 
 class GlobalSearchController
 {

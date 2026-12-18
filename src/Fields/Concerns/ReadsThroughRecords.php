@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Fields\Concerns;
+namespace WebtopUs\Admin\Fields\Concerns;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOneOrManyThrough;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use LogicException;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * What HasManyThrough and HasOneThrough share: related records reached through another model, which are only ever read.

@@ -1,17 +1,17 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Audit\Audit;
-use Sevak88\Admin\Fields\Computed;
-use Sevak88\Admin\Fields\Hidden;
-use Sevak88\Admin\Fields\KeyValue;
-use Sevak88\Admin\Fields\Number;
-use Sevak88\Admin\Fields\Phone;
-use Sevak88\Admin\Fields\Tags;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Audit\Audit;
+use WebtopUs\Admin\Fields\Computed;
+use WebtopUs\Admin\Fields\Hidden;
+use WebtopUs\Admin\Fields\KeyValue;
+use WebtopUs\Admin\Fields\Number;
+use WebtopUs\Admin\Fields\Phone;
+use WebtopUs\Admin\Fields\Tags;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Resource;
 
 class DeviceResource extends Resource
 {

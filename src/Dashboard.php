@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin;
+namespace WebtopUs\Admin;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use LogicException;
-use Sevak88\Admin\Roles\Roles;
-use Sevak88\Admin\Widgets\Widget;
+use WebtopUs\Admin\Roles\Roles;
+use WebtopUs\Admin\Widgets\Widget;
 
 /**
  * The admin's home page. Hosts extend it in app/Admin/Dashboard.php and list their widgets.

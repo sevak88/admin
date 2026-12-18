@@ -1,35 +1,35 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Sevak88\Admin\Http\Controllers\AccountController;
-use Sevak88\Admin\Http\Controllers\AccountTwoFactorController;
-use Sevak88\Admin\Http\Controllers\ActionController;
-use Sevak88\Admin\Http\Controllers\AuditController;
-use Sevak88\Admin\Http\Controllers\BackupController;
-use Sevak88\Admin\Http\Controllers\DashboardController;
-use Sevak88\Admin\Http\Controllers\DuplicateController;
-use Sevak88\Admin\Http\Controllers\ExportController;
-use Sevak88\Admin\Http\Controllers\FieldOptionsController;
-use Sevak88\Admin\Http\Controllers\FieldRefreshController;
-use Sevak88\Admin\Http\Controllers\FieldSlugController;
-use Sevak88\Admin\Http\Controllers\FieldUploadController;
-use Sevak88\Admin\Http\Controllers\FileController;
-use Sevak88\Admin\Http\Controllers\FileLibraryController;
-use Sevak88\Admin\Http\Controllers\FilterOptionsController;
-use Sevak88\Admin\Http\Controllers\GlobalSearchController;
-use Sevak88\Admin\Http\Controllers\ImpersonationController;
-use Sevak88\Admin\Http\Controllers\InlineEditController;
-use Sevak88\Admin\Http\Controllers\LogController;
-use Sevak88\Admin\Http\Controllers\MarkdownPreviewController;
-use Sevak88\Admin\Http\Controllers\MediaController;
-use Sevak88\Admin\Http\Controllers\MoveController;
-use Sevak88\Admin\Http\Controllers\RecordController;
-use Sevak88\Admin\Http\Controllers\RelatedRecordController;
-use Sevak88\Admin\Http\Controllers\ReorderController;
-use Sevak88\Admin\Http\Controllers\ResourceController;
-use Sevak88\Admin\Http\Controllers\ScreenViewController;
-use Sevak88\Admin\Http\Controllers\SystemInfoController;
-use Sevak88\Admin\Http\Controllers\TrashController;
+use WebtopUs\Admin\Http\Controllers\AccountController;
+use WebtopUs\Admin\Http\Controllers\AccountTwoFactorController;
+use WebtopUs\Admin\Http\Controllers\ActionController;
+use WebtopUs\Admin\Http\Controllers\AuditController;
+use WebtopUs\Admin\Http\Controllers\BackupController;
+use WebtopUs\Admin\Http\Controllers\DashboardController;
+use WebtopUs\Admin\Http\Controllers\DuplicateController;
+use WebtopUs\Admin\Http\Controllers\ExportController;
+use WebtopUs\Admin\Http\Controllers\FieldOptionsController;
+use WebtopUs\Admin\Http\Controllers\FieldRefreshController;
+use WebtopUs\Admin\Http\Controllers\FieldSlugController;
+use WebtopUs\Admin\Http\Controllers\FieldUploadController;
+use WebtopUs\Admin\Http\Controllers\FileController;
+use WebtopUs\Admin\Http\Controllers\FileLibraryController;
+use WebtopUs\Admin\Http\Controllers\FilterOptionsController;
+use WebtopUs\Admin\Http\Controllers\GlobalSearchController;
+use WebtopUs\Admin\Http\Controllers\ImpersonationController;
+use WebtopUs\Admin\Http\Controllers\InlineEditController;
+use WebtopUs\Admin\Http\Controllers\LogController;
+use WebtopUs\Admin\Http\Controllers\MarkdownPreviewController;
+use WebtopUs\Admin\Http\Controllers\MediaController;
+use WebtopUs\Admin\Http\Controllers\MoveController;
+use WebtopUs\Admin\Http\Controllers\RecordController;
+use WebtopUs\Admin\Http\Controllers\RelatedRecordController;
+use WebtopUs\Admin\Http\Controllers\ReorderController;
+use WebtopUs\Admin\Http\Controllers\ResourceController;
+use WebtopUs\Admin\Http\Controllers\ScreenViewController;
+use WebtopUs\Admin\Http\Controllers\SystemInfoController;
+use WebtopUs\Admin\Http\Controllers\TrashController;
 
 Route::controller(AccountController::class)
     ->prefix('account')

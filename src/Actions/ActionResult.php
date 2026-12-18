@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Actions;
+namespace WebtopUs\Admin\Actions;
 
 use Symfony\Component\HttpFoundation\Response;
 

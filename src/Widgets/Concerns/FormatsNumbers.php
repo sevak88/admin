@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Widgets\Concerns;
+namespace WebtopUs\Admin\Widgets\Concerns;
 
 use InvalidArgumentException;
 

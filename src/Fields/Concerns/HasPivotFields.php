@@ -1,14 +1,14 @@
 <?php
 
-namespace Sevak88\Admin\Fields\Concerns;
+namespace WebtopUs\Admin\Fields\Concerns;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany as BelongsToManyRelation;
 use Illuminate\Database\Eloquent\Relations\MorphToMany as MorphToManyRelation;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use LogicException;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\FieldContext;
 
 /**
  * Edits columns of the pivot row with each record of a BelongsToMany, such as a quantity.

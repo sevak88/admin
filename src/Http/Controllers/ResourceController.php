@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\Http\Resources\ResourceDefinitionResource;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\Http\Resources\ResourceDefinitionResource;
+use WebtopUs\Admin\Resource;
 
 class ResourceController
 {

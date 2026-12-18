@@ -2,14 +2,14 @@
 
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Testing\TestResponse;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Search\GlobalSearch;
-use Sevak88\Admin\Tests\Fixtures\Category;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\SearchableCategoryResource;
-use Sevak88\Admin\Tests\Fixtures\SearchablePostResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Search\GlobalSearch;
+use WebtopUs\Admin\Tests\Fixtures\Category;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\SearchableCategoryResource;
+use WebtopUs\Admin\Tests\Fixtures\SearchablePostResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

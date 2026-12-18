@@ -1,12 +1,12 @@
 <?php
 
 use Illuminate\Testing\TestResponse;
-use Sevak88\Admin\Actions\Action;
-use Sevak88\Admin\Actions\ActionResult;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Tests\Fixtures\ActionPostResource;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Actions\Action;
+use WebtopUs\Admin\Actions\ActionResult;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Tests\Fixtures\ActionPostResource;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseHas;

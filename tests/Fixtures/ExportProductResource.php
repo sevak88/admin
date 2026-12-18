@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Exports\Export;
-use Sevak88\Admin\Fields\Text;
+use WebtopUs\Admin\Exports\Export;
+use WebtopUs\Admin\Fields\Text;
 
 /**
  * Products with filters and an export. Set $export to change it, or to null to turn it off.

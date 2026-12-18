@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.0.0
+
+### Changed
+
+- The package is now `webtop-us/admin`, with the namespace `WebtopUs\Admin`, from `github.com/webtop-us/admin`. `sevak88/admin` is abandoned on Packagist and gets no more releases. Nothing else changed: the config, routes, tables, views, language files and the `/admin` address stay the same.
+- The old `Sevak88\Admin` class names keep working through aliases. The first time your code uses one, every class of the package is aliased at once, so old names in type declarations, such as a policy's `Sevak88\Admin\Models\AdminUser $user`, work too. That raises one deprecation notice, which Laravel writes to its deprecations log channel, and costs about 10 ms per request until your code uses the new names. The aliases are removed in 2.0.
+- The AI agent skill is now `webtop-us-admin`. `php artisan admin:ai` replaces the old `sevak88-admin` folder and the old section in `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`.
+- `admin:doctor` lists your files that still name `Sevak88\Admin` classes.
+
+### Upgrading from sevak88/admin
+
+1. In your `composer.json`, replace `"sevak88/admin": "^0.43"` with `"webtop-us/admin": "^1.0"`, then run `composer update sevak88/admin webtop-us/admin`.
+2. Run `php artisan admin:install`. It refreshes the assets and the AI agent files and runs a new migration, which renames the package's classes in `admin_audit_logs`, so the history of admin users and roles stays visible. Deployments that skip it run `php artisan migrate --force`.
+3. Replace `Sevak88\Admin` with `WebtopUs\Admin` in your code. On Linux: `grep -rlE 'Sevak88\\{1,2}Admin' app config routes database tests resources/views | xargs sed -i -E 's/Sevak88(\\{1,2})Admin/WebtopUs\1Admin/g'`. On macOS, use `sed -i '' -E`. Rename them all at once: a file that names an old class only in a type declaration fails once no other file uses an old name. Then `php artisan admin:doctor` shows what is left.
+4. With Laravel Boost, run `php artisan boost:update` and delete the old `sevak88-admin` skill folders it leaves behind.
+
+Plugins that require `sevak88/admin` keep installing, because `webtop-us/admin` replaces it.
+
 ## 0.43.0
 
 ### Added
@@ -85,7 +103,7 @@
 ### Added
 
 - Guidelines and a skill for AI coding agents, in `resources/boost`. Projects using Laravel Boost get them with `php artisan boost:update`.
-- `php artisan admin:ai` writes them for other agents: a marked section in `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`, and the `sevak88-admin` skill in the agent's skills folder, for Claude Code, Codex, Copilot, Cursor, Gemini CLI, Junie, Kiro and other `AGENTS.md` agents. Running it again replaces only that section and that folder.
+- `php artisan admin:ai` writes them for other agents: a marked section in `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`, and the `webtop-us-admin` skill in the agent's skills folder, for Claude Code, Codex, Copilot, Cursor, Gemini CLI, Junie, Kiro and other `AGENTS.md` agents. Running it again replaces only that section and that folder.
 - `admin:install` offers it on projects without Boost, and refreshes the files on later runs. `--without-ai` skips both.
 - `php artisan admin:inspect` describes the registered resources, or one in full, with their fields, rules, columns, filters, actions, features and policy, and the dashboard and config. `--json` prints every detail.
 - `php artisan admin:doctor` checks the admin's set-up and explains each problem: unpublished or outdated assets, pending migrations, no admin or a gate that refuses them, roles with no super admin, missing policies and policy methods, resources that fail to build, sorted or searched columns the table lacks, missing relationships, outdated published copies, an outdated custom build and outdated AI agent files. It exits with an error code on errors, or on warnings too with `--strict`, so it can run in CI.
@@ -221,7 +239,7 @@
 
 ### Changed
 
-- The package is published on Packagist as `sevak88/admin`, from the public repository `github.com/sevak88/admin`: install it with `composer require sevak88/admin`.
+- The package is published on Packagist as `webtop-us/admin`, from the public repository `github.com/webtop-us/admin`: install it with `composer require webtop-us/admin`.
 - Tagged archives, which Composer installs, no longer include `ai-docs/` and `docs/`.
 
 ### Added
@@ -352,7 +370,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets. Nothing else is needed.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets. Nothing else is needed.
 - A host that published the `topbar` part keeps its full-width bar inside the new floating frame until it publishes it again or removes `sticky`, the bottom border and its margins from its copy.
 - Hosts that override `--admin-*` colours for the dark theme or the sidebar should check them against the new values.
 
@@ -371,7 +389,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets. Nothing changes until a host uses the new options.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets. Nothing changes until a host uses the new options.
 - A published `config/admin.php` keeps working. Copy `roles.dashboard_permission` from the package's file to change it there, or use `ADMIN_DASHBOARD_PERMISSION`.
 - A published `sidebar` part needs no change, because it receives its items from the layout, which leaves the dashboard out when the admin may not open it.
 
@@ -385,9 +403,9 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets and run the new migration, which adds the `admin_roles` and `admin_role_user` tables. Deployments that skip it run `php artisan migrate --force`. Nothing changes until roles are turned on.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets and run the new migration, which adds the `admin_roles` and `admin_role_user` tables. Deployments that skip it run `php artisan migrate --force`. Nothing changes until roles are turned on.
 - A published `config/admin.php` keeps working. Copy the `users` and `roles` sections from the package's file to change them there, or use the `.env` keys.
-- To turn roles on, run `php artisan admin:roles`, which gives every current admin the new Super admin role, then set `ADMIN_ROLES=true`. A host that swaps `user_model` must implement `Sevak88\Admin\Roles\HoldsAdminRoles` with the `HasAdminRoles` trait on it first.
+- To turn roles on, run `php artisan admin:roles`, which gives every current admin the new Super admin role, then set `ADMIN_ROLES=true`. A host that swaps `user_model` must implement `WebtopUs\Admin\Roles\HoldsAdminRoles` with the `HasAdminRoles` trait on it first.
 - A host calling `Gate` directly for a resource ability should call `$resource->permits()` instead, so roles apply.
 - A host that published the `sidebar` part gets no collapse button until it publishes it again or adds the `collapsed` prop to its copy.
 
@@ -402,7 +420,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets. A host that published the `topbar` part shows the user and Log out in both places until it removes them from its copy. A published `sidebar` part keeps working without the user block.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets. A host that published the `topbar` part shows the user and Log out in both places until it removes them from its copy. A published `sidebar` part keeps working without the user block.
 
 ### Changed
 
@@ -414,7 +432,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 
 ### Added
 
@@ -424,7 +442,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, which installs `bacon/bacon-qr-code`, then `php artisan admin:install` to refresh the assets and run the new migration, which adds the `two_factor_*` columns to `admin_users`. Deployments that skip it run `php artisan migrate --force`.
+- Run `composer update webtop-us/admin`, which installs `bacon/bacon-qr-code`, then `php artisan admin:install` to refresh the assets and run the new migration, which adds the `two_factor_*` columns to `admin_users`. Deployments that skip it run `php artisan migrate --force`.
 - A published `config/admin.php` keeps working. Add the `two_factor` section from the package's file to change its settings there, or use the `.env` keys.
 - A host that swaps `user_model` needs the `two_factor_*` columns on its own table before turning two-factor authentication on.
 
@@ -440,7 +458,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 - Models using `SoftDeletes` get the recycle bin at once. Restoring and deleting permanently need `restore()` and `forceDelete()` in their policies, so without them the buttons stay hidden. Return false from a resource's `softDeletes()` to keep the bin off.
 - Records in the JSON API now carry `trashed`, `deleted_at`, `abilities.restore` and `abilities.force_delete`.
 
@@ -452,7 +470,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 - A published `topbar` part keeps working, but shows no search until you publish it again.
 
 ### Added
@@ -463,7 +481,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 
 ### Added
 
@@ -475,21 +493,21 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets and run the new `admin_audit_logs` migration. Deployments that skip it run `php artisan migrate --force`.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets and run the new `admin_audit_logs` migration. Deployments that skip it run `php artisan migrate --force`.
 - A published `index-header` part keeps working, but shows no Export button until you publish it again. A published `detail-header` part shows no Duplicate button until you publish it again, and duplicating from the row menu still works.
 
 ### Added
 
 - List exports. Return `Export::make()` from a resource's `export()` method, and the list gets an Export button that downloads CSV or Excel. Choose the columns, the formats, the file name and who may export. People pick the format and either the rows on the page or every record matching the search and filters, in the list's order. Exports of all matching records stop at `admin.export.max_rows`, 10,000 by default. Excel needs PHP's `zip` and `xmlwriter` extensions, and no new Composer package.
 - Fields can set how they are exported with `exportValue()`, and refuse it with `isExportable()`.
-- Audit log. Return `Audit::make()` from a resource's `audit()` method to record who created, edited, deleted or ran an action on each record through the admin, with each value before and after, and show it on a History page, opened from a button on the record's page. Passwords, secrets and fields hidden from the page are only noted as changed. Leave attributes out with `except()`, choose events with `events()`, limit readers with `canView()`, and turn off IP addresses with `withoutIpAddress()`. Prune old entries with `admin.audit.keep_days` and `php artisan model:prune --model="Sevak88\Admin\Models\AdminAuditLog"`.
+- Audit log. Return `Audit::make()` from a resource's `audit()` method to record who created, edited, deleted or ran an action on each record through the admin, with each value before and after, and show it on a History page, opened from a button on the record's page. Passwords, secrets and fields hidden from the page are only noted as changed. Leave attributes out with `except()`, choose events with `events()`, limit readers with `canView()`, and turn off IP addresses with `withoutIpAddress()`. Prune old entries with `admin.audit.keep_days` and `php artisan model:prune --model="WebtopUs\Admin\Models\AdminAuditLog"`.
 - Duplicate records. Return `Duplicate::make()` from a resource's `duplicate()` method, and records get a Duplicate button on their page and in the row menu. It opens the create form filled with the record's values, so nothing is saved until the admin saves. Leave attributes out with `except()`, change the values with `using()`, or replace the form with your own copying code with `handle()`, which can ask first with `confirm()`. Uploaded files, passwords, secrets and related lists are never copied, and unique slugs get a free one. Fields can change their copied value with `duplicateValue()`, or refuse with `isDuplicable()`.
 
 ## 0.9.7
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`. No assets changed.
+- Run `composer update webtop-us/admin`. No assets changed.
 
 ### Added
 
@@ -499,7 +517,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 - A published `topbar` part keeps working, but the user's name does not link to the account page until you publish it again. Open it at `/admin-app/account` meanwhile.
 - A published `views/partials/guest/brand` or `sidebar` part keeps working but ignores the new logo settings. Publish it again, or delete it, to use them.
 
@@ -513,7 +531,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 
 ### Fixed
 
@@ -523,7 +541,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets and language files.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets and language files.
 
 ### Added
 
@@ -533,7 +551,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets and language files.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets and language files.
 - A `form-footer` part published before this release keeps working and saves with the remembered option, but has no menu. Publish it again to get the menu.
 
 ### Added
@@ -549,7 +567,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 
 ### Added
 
@@ -563,7 +581,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets and language files.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets and language files.
 
 ### Added
 
@@ -579,7 +597,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets and language files.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets and language files.
 
 ### Added
 
@@ -591,7 +609,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 
 ### Changed
 
@@ -610,7 +628,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 
 ### Added
 
@@ -621,7 +639,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 - The list API now only accepts a `per_page` that is one of the resource's page sizes, instead of any number from 1 to 100. If your own code calls it with another size, add that size to `admin.pagination.per_page_options` or the resource's `perPageOptions()`.
 
 ### Added
@@ -633,7 +651,7 @@
 
 ### Upgrading
 
-- Run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 
 ### Changed
 
@@ -649,7 +667,7 @@
 
 ### Upgrading
 
-- Change the requirement in your `composer.json` to `^0.8`, run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Change the requirement in your `composer.json` to `^0.8`, run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 
 ### Added
 
@@ -660,7 +678,7 @@
 
 ### Upgrading
 
-- Change the requirement in your `composer.json` to `^0.7`, run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Change the requirement in your `composer.json` to `^0.7`, run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 
 ### Added
 
@@ -670,7 +688,7 @@
 
 ### Upgrading
 
-- Change the requirement in your `composer.json` to `^0.6`, run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Change the requirement in your `composer.json` to `^0.6`, run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 - If you published `parts/index-header` or `parts/detail-header`, republish them to show custom actions, or add `AppActions` to your copy.
 
 ### Added
@@ -684,7 +702,7 @@
 
 ### Upgrading
 
-- Change the requirement in your `composer.json` to `^0.5`, run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Change the requirement in your `composer.json` to `^0.5`, run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 - Add a `filters()` method to a resource to give its list filters. Nothing changes for resources without one.
 
 ### Added
@@ -705,7 +723,7 @@
 
 ### Upgrading
 
-- Change the requirement in your `composer.json` to `^0.4`, run `composer update sevak88/admin`, then `php artisan admin:install` to refresh the assets.
+- Change the requirement in your `composer.json` to `^0.4`, run `composer update webtop-us/admin`, then `php artisan admin:install` to refresh the assets.
 - If you published `fields/slug` or `fields/select`, republish them, or read the new `recordId` prop before the route, so they behave as on the edit form inside the list editor.
 
 ### Added
@@ -721,7 +739,7 @@
 
 ### Upgrading
 
-- Change the requirement in your `composer.json` to `^0.3`, run `composer update sevak88/admin`, then `php artisan admin:install`, which publishes the new `admin-charts.js`.
+- Change the requirement in your `composer.json` to `^0.3`, run `composer update webtop-us/admin`, then `php artisan admin:install`, which publishes the new `admin-charts.js`.
 - After login the admin now opens the dashboard. Add `app/Admin/Dashboard.php` to show your own widgets on it.
 
 ### Added

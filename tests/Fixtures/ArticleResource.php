@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Fields\Textarea;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Support\ContentLocales;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\Textarea;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Support\ContentLocales;
 
 class ArticleResource extends Resource
 {

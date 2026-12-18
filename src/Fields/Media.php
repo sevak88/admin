@@ -1,18 +1,18 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use LogicException;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Support\UploadToken;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\MediaCollections\MediaCollection;
 use Spatie\MediaLibrary\MediaCollections\Models\Media as SpatieMedia;
 use WeakMap;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Support\UploadToken;
 
 /**
  * One file in a spatie/laravel-medialibrary collection, such as a featured image.

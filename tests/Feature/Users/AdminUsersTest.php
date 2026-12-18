@@ -1,9 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\deleteJson;

@@ -4,7 +4,7 @@ Full guides: [Who can do what](https://admin.webtop.us/docs/crud/access.html), [
 
 ## Who gets in
 
-1. **A login on the `admin` guard**, from the `admin_users` table and the `Sevak88\Admin\Models\AdminUser` model. App users on the `web` guard cannot log in to the admin, and logging out of one never logs out the other.
+1. **A login on the `admin` guard**, from the `admin_users` table and the `WebtopUs\Admin\Models\AdminUser` model. App users on the `web` guard cannot log in to the admin, and logging out of one never logs out the other.
 2. **A verified email**, while `registration.email_verification` is on.
 3. **The `viewAdmin` gate.** By default it accepts any `AdminUser`. Define your own to narrow it:
 
@@ -70,8 +70,8 @@ The `{uriKey}` is the resource's `uriKey()`, such as `posts`. Choosing roles for
 ### Permissions of your own
 
 ```php
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Roles\Roles;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Roles\Roles;
 
 // In a service provider's boot()
 Admin::permission('reports.export', fn (): string => __('Export reports'));
@@ -94,11 +94,11 @@ On the user model, `isSuperAdmin()`, `hasAdminPermission($name)` and `adminPermi
 
 ### Roles in code
 
-Roles are `Sevak88\Admin\Models\AdminRole` rows with `name`, `is_super` and `permissions`, a list of permission names. To seed them:
+Roles are `WebtopUs\Admin\Models\AdminRole` rows with `name`, `is_super` and `permissions`, a list of permission names. To seed them:
 
 ```php
-use Sevak88\Admin\Models\AdminRole;
-use Sevak88\Admin\Roles\Roles;
+use WebtopUs\Admin\Models\AdminRole;
+use WebtopUs\Admin\Roles\Roles;
 
 $editor = AdminRole::query()->create([
     'name' => 'Editor',

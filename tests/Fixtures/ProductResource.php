@@ -1,17 +1,17 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\BelongsTo;
-use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\Date;
-use Sevak88\Admin\Fields\DateTime;
-use Sevak88\Admin\Fields\Number;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Fields\Textarea;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\BelongsTo;
+use WebtopUs\Admin\Fields\Boolean;
+use WebtopUs\Admin\Fields\Date;
+use WebtopUs\Admin\Fields\DateTime;
+use WebtopUs\Admin\Fields\Number;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\Textarea;
+use WebtopUs\Admin\Resource;
 
 class ProductResource extends Resource
 {

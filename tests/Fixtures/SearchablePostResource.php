@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Search\GlobalSearch;
+use WebtopUs\Admin\Search\GlobalSearch;
 
 /**
  * Posts in the global search. Set $search to change it, or to null to leave posts out.

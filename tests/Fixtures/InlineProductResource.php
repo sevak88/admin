@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Fields\BelongsTo;
-use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\Number;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\BelongsTo;
+use WebtopUs\Admin\Fields\Boolean;
+use WebtopUs\Admin\Fields\Number;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Fields\Text;
 
 /**
  * Inline-editable list columns, written through the fields of ProductResource.

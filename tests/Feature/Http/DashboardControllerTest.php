@@ -2,16 +2,16 @@
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
-use Sevak88\Admin\Dashboard;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Tests\Fixtures\MetricsDashboard;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Tests\Fixtures\User;
-use Sevak88\Admin\Widgets\Breakdown;
-use Sevak88\Admin\Widgets\DateRange;
-use Sevak88\Admin\Widgets\Metric;
-use Sevak88\Admin\Widgets\Trend;
+use WebtopUs\Admin\Dashboard;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Tests\Fixtures\MetricsDashboard;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Widgets\Breakdown;
+use WebtopUs\Admin\Widgets\DateRange;
+use WebtopUs\Admin\Widgets\Metric;
+use WebtopUs\Admin\Widgets\Trend;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;
@@ -199,7 +199,7 @@ it('caches data per user and per range', function () {
 
 it('serves an empty dashboard when the host defines none', function () {
     config()->set('admin.resources.path', null);
-    app()->forgetInstance(Sevak88\Admin\Admin::class);
+    app()->forgetInstance(WebtopUs\Admin\Admin::class);
     Admin::clearResolvedInstances();
 
     actingAs(User::named('viewer'), 'admin');

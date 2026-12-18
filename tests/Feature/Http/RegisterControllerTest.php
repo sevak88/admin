@@ -2,8 +2,8 @@
 
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Notifications\VerifyAdminEmail;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Notifications\VerifyAdminEmail;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertAuthenticatedAs;

@@ -1,10 +1,10 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\RichText;
-use Sevak88\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\Boolean;
+use WebtopUs\Admin\Fields\RichText;
+use WebtopUs\Admin\Fields\Text;
 
 /**
  * Products whose description keeps images and step classes, like a recipe's cooking steps.

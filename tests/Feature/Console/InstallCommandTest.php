@@ -1,8 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\File;
-use Sevak88\Admin\Console\AiCommand;
-use Sevak88\Admin\Models\AdminUser;
+use WebtopUs\Admin\Console\AiCommand;
+use WebtopUs\Admin\Models\AdminUser;
 
 use function Pest\Laravel\artisan;
 use function Pest\Laravel\assertDatabaseCount;
@@ -245,7 +245,7 @@ describe('AI agent files', function () {
             ->assertSuccessful();
 
         expect(base_path('CLAUDE.md'))->toBeFile()
-            ->and(base_path('.claude/skills/sevak88-admin/SKILL.md'))->toBeFile();
+            ->and(base_path('.claude/skills/webtop-us-admin/SKILL.md'))->toBeFile();
     });
 
     it('writes nothing when declined', function () {
@@ -260,12 +260,12 @@ describe('AI agent files', function () {
 
     it('refreshes the files of agents set up before, without asking', function () {
         artisan('admin:ai', ['--agent' => ['cursor', 'gemini']])->assertSuccessful();
-        File::put(base_path('.cursor/skills/sevak88-admin/SKILL.md'), 'old');
+        File::put(base_path('.cursor/skills/webtop-us-admin/SKILL.md'), 'old');
 
         artisan('admin:install', ['--without-roles' => true, '--without-user' => true, '--without-migrations' => true, '--no-interaction' => true])
             ->assertSuccessful();
 
-        expect(File::get(base_path('.cursor/skills/sevak88-admin/SKILL.md')))->toBe(File::get(AiCommand::sourcePath('skills/sevak88-admin/SKILL.md')))
+        expect(File::get(base_path('.cursor/skills/webtop-us-admin/SKILL.md')))->toBe(File::get(AiCommand::sourcePath('skills/webtop-us-admin/SKILL.md')))
             ->and(base_path('.agents'))->not->toBeDirectory()
             ->and(base_path('.claude'))->not->toBeDirectory();
     });

@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Fields\Secret;
-use Sevak88\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\Secret;
+use WebtopUs\Admin\Fields\Text;
 
 /**
  * Posts whose draft token is a clearable secret.

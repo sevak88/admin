@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Diagnostics;
+namespace WebtopUs\Admin\Diagnostics;
 
 /**
  * One problem admin:doctor found, with what to do about it.

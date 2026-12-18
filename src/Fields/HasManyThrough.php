@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough as HasManyThroughRelation;
 use LogicException;
-use Sevak88\Admin\Fields\Concerns\ReadsThroughRecords;
+use WebtopUs\Admin\Fields\Concerns\ReadsThroughRecords;
 
 /**
  * A list of the records related through another model, such as a country's posts through its users.

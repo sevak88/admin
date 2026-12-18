@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
-use Sevak88\Admin\Support\Languages;
+use WebtopUs\Admin\Support\Languages;
 
 /**
  * A language, stored as its two-letter ISO 639-1 code, such as hy. Regional codes can be offered with add().

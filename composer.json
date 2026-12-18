@@ -1,14 +1,14 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "sevak88/admin",
+    "name": "webtop-us/admin",
     "type": "library",
     "description": "A scalable CRUD admin for Laravel models.",
     "license": "MIT",
     "homepage": "https://admin.webtop.us",
     "support": {
         "docs": "https://admin.webtop.us/docs/",
-        "source": "https://github.com/sevak88/admin",
-        "issues": "https://github.com/sevak88/admin/issues"
+        "source": "https://github.com/webtop-us/admin",
+        "issues": "https://github.com/webtop-us/admin/issues"
     },
     "keywords": [
         "laravel",
@@ -22,6 +22,9 @@
         "illuminate/contracts": "^12.0|^13.0",
         "illuminate/support": "^12.0|^13.0",
         "symfony/html-sanitizer": "^7.4|^8.0"
+    },
+    "replace": {
+        "sevak88/admin": "self.version"
     },
     "require-dev": {
         "larastan/larastan": "^3.9",
@@ -41,12 +44,15 @@
     },
     "autoload": {
         "psr-4": {
-            "Sevak88\\Admin\\": "src/"
-        }
+            "WebtopUs\\Admin\\": "src/"
+        },
+        "files": [
+            "src/legacy-namespace.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
-            "Sevak88\\Admin\\Tests\\": "tests/"
+            "WebtopUs\\Admin\\Tests\\": "tests/"
         }
     },
     "scripts": {
@@ -68,7 +74,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Sevak88\\Admin\\AdminServiceProvider"
+                "WebtopUs\\Admin\\AdminServiceProvider"
             ]
         }
     },

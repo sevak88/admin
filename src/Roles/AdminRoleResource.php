@@ -1,18 +1,18 @@
 <?php
 
-namespace Sevak88\Admin\Roles;
+namespace WebtopUs\Admin\Roles;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
-use Sevak88\Admin\Audit\Audit;
-use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\Permissions;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Models\AdminRole;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Audit\Audit;
+use WebtopUs\Admin\Fields\Boolean;
+use WebtopUs\Admin\Fields\Permissions;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Models\AdminRole;
+use WebtopUs\Admin\Resource;
 
 /**
  * The Roles screen, registered while admin.roles is on, from admin.roles.resource.

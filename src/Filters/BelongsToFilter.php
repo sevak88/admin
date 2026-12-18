@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Filters;
+namespace WebtopUs\Admin\Filters;
 
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use LogicException;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * Filters by one related record, chosen from the related resource as the BelongsTo field chooses it.

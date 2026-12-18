@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use InvalidArgumentException;
-use Sevak88\Admin\Fields\Concerns\HasCondition;
+use WebtopUs\Admin\Fields\Concerns\HasCondition;
 
 /**
  * Something on the form that holds or separates fields and stores nothing, such as a section.

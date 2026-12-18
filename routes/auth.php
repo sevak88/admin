@@ -1,15 +1,15 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Sevak88\Admin\Http\Controllers\EmailVerificationController;
-use Sevak88\Admin\Http\Controllers\LocaleController;
-use Sevak88\Admin\Http\Controllers\LoginController;
-use Sevak88\Admin\Http\Controllers\ManifestController;
-use Sevak88\Admin\Http\Controllers\PasswordResetController;
-use Sevak88\Admin\Http\Controllers\RegisterController;
-use Sevak88\Admin\Http\Controllers\TwoFactorChallengeController;
-use Sevak88\Admin\Http\Middleware\AuthenticateAdmin;
-use Sevak88\Admin\Http\Middleware\AuthenticateAdminSession;
+use WebtopUs\Admin\Http\Controllers\EmailVerificationController;
+use WebtopUs\Admin\Http\Controllers\LocaleController;
+use WebtopUs\Admin\Http\Controllers\LoginController;
+use WebtopUs\Admin\Http\Controllers\ManifestController;
+use WebtopUs\Admin\Http\Controllers\PasswordResetController;
+use WebtopUs\Admin\Http\Controllers\RegisterController;
+use WebtopUs\Admin\Http\Controllers\TwoFactorChallengeController;
+use WebtopUs\Admin\Http\Middleware\AuthenticateAdmin;
+use WebtopUs\Admin\Http\Middleware\AuthenticateAdminSession;
 
 Route::post('locale', LocaleController::class)->name('locale.update');
 

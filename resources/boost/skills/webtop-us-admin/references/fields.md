@@ -2,7 +2,7 @@
 
 Full guides: [How fields work](https://admin.webtop.us/docs/fields/), [Text](https://admin.webtop.us/docs/fields/text.html), [Numbers and prices](https://admin.webtop.us/docs/fields/numbers.html), [Choices](https://admin.webtop.us/docs/fields/choices.html), [Dates and times](https://admin.webtop.us/docs/fields/dates.html), [Files and images](https://admin.webtop.us/docs/fields/files.html), [File library and media](https://admin.webtop.us/docs/fields/file-library.html), [Rich text, Markdown and code](https://admin.webtop.us/docs/fields/rich-text.html), [Repeater](https://admin.webtop.us/docs/fields/repeater.html).
 
-Every field is created with `Type::make('Label', 'attribute')`. The attribute defaults to the label in snake case. All field classes are in `Sevak88\Admin\Fields`.
+Every field is created with `Type::make('Label', 'attribute')`. The attribute defaults to the label in snake case. All field classes are in `WebtopUs\Admin\Fields`.
 
 ## Methods every field has
 

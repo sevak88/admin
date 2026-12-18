@@ -1,11 +1,11 @@
 <?php
 
 use Illuminate\Testing\TestResponse;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Models\AdminAuditLog;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Users\Impersonation;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Models\AdminAuditLog;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Users\Impersonation;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertAuthenticatedAs;

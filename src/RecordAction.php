@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin;
+namespace WebtopUs\Admin;
 
 enum RecordAction: string
 {

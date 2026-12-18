@@ -1,14 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Roles\Roles;
-use Sevak88\Admin\Tests\Fixtures\AdminPostPolicy;
-use Sevak88\Admin\Tests\Fixtures\NoteResource;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Roles\Roles;
+use WebtopUs\Admin\Tests\Fixtures\AdminPostPolicy;
+use WebtopUs\Admin\Tests\Fixtures\NoteResource;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\deleteJson;

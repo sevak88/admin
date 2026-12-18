@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Roles;
+namespace WebtopUs\Admin\Roles;
 
 /**
  * An admin user model with roles. AdminUser implements it with the HasAdminRoles trait,

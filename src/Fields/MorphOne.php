@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Illuminate\Database\Eloquent\Relations\MorphOne as MorphOneRelation;
-use Sevak88\Admin\Fields\Concerns\FindsMorphInverse;
+use WebtopUs\Admin\Fields\Concerns\FindsMorphInverse;
 
 /**
  * The one related record of a parent through a polymorphic relationship, such as a post's featured comment.

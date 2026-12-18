@@ -2,14 +2,14 @@
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\BelongsToMany;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Tests\Fixtures\CategorizedProductResource;
-use Sevak88\Admin\Tests\Fixtures\Category;
-use Sevak88\Admin\Tests\Fixtures\CategoryResource;
-use Sevak88\Admin\Tests\Fixtures\Product;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\BelongsToMany;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Tests\Fixtures\CategorizedProductResource;
+use WebtopUs\Admin\Tests\Fixtures\Category;
+use WebtopUs\Admin\Tests\Fixtures\CategoryResource;
+use WebtopUs\Admin\Tests\Fixtures\Product;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\deleteJson;

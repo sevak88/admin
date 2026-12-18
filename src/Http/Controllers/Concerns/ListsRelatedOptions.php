@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers\Concerns;
+namespace WebtopUs\Admin\Http\Controllers\Concerns;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Resource;
 
 /**
  * Answers one page of the records a relationship field can choose from.

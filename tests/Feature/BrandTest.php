@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\File;
-use Sevak88\Admin\Support\Brand;
+use WebtopUs\Admin\Support\Brand;
 
 it('has no logo by default', function () {
     expect(Brand::logoUrl())->toBeNull()

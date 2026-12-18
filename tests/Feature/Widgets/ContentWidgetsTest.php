@@ -2,19 +2,19 @@
 
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Dashboard;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Tests\Fixtures\User;
-use Sevak88\Admin\Widgets\Actions;
-use Sevak88\Admin\Widgets\DateRange;
-use Sevak88\Admin\Widgets\Note;
-use Sevak88\Admin\Widgets\Period;
-use Sevak88\Admin\Widgets\Progress;
-use Sevak88\Admin\Widgets\RecordList;
-use Sevak88\Admin\Widgets\Table;
+use WebtopUs\Admin\Dashboard;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Widgets\Actions;
+use WebtopUs\Admin\Widgets\DateRange;
+use WebtopUs\Admin\Widgets\Note;
+use WebtopUs\Admin\Widgets\Period;
+use WebtopUs\Admin\Widgets\Progress;
+use WebtopUs\Admin\Widgets\RecordList;
+use WebtopUs\Admin\Widgets\Table;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;
@@ -186,10 +186,10 @@ it('offers only the actions the user may take', function () {
 });
 
 it('leaves out create actions a resource denies', function () {
-    app(Sevak88\Admin\Admin::class)->resources([]);
-    $admin = new Sevak88\Admin\Admin(app());
+    app(WebtopUs\Admin\Admin::class)->resources([]);
+    $admin = new WebtopUs\Admin\Admin(app());
     $admin->resources([NoCreatePostResource::class]);
-    app()->instance(Sevak88\Admin\Admin::class, $admin);
+    app()->instance(WebtopUs\Admin\Admin::class, $admin);
 
     expect(Actions::make('Shortcuts')->create(NoCreatePostResource::class)->viewedBy(User::named('editor'))->meta()['items'])->toBe([]);
 });

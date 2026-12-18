@@ -1,6 +1,6 @@
 {{-- The logo above the auth forms. It shows the admin.brand images, or the package's own logo, which is also drawn in the sidebar part. --}}
-@php($logoUrl = \Sevak88\Admin\Support\Brand::logoUrl())
-@php($darkLogoUrl = \Sevak88\Admin\Support\Brand::darkLogoUrl())
+@php($logoUrl = \WebtopUs\Admin\Support\Brand::logoUrl())
+@php($darkLogoUrl = \WebtopUs\Admin\Support\Brand::darkLogoUrl())
 
 @if ($logoUrl !== null && $logoUrl === $darkLogoUrl)
     <img src="{{ $logoUrl }}" alt="" class="h-11 w-auto max-w-48 object-contain">

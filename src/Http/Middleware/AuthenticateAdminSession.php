@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Middleware;
+namespace WebtopUs\Admin\Http\Middleware;
 
 use Closure;
 use Illuminate\Auth\AuthenticationException;

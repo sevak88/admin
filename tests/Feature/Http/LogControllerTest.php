@@ -2,10 +2,10 @@
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Logs\LogFiles;
-use Sevak88\Admin\Roles\Roles;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Logs\LogFiles;
+use WebtopUs\Admin\Roles\Roles;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\deleteJson;

@@ -1,16 +1,16 @@
 <?php
 
-namespace Sevak88\Admin\Widgets;
+namespace WebtopUs\Admin\Widgets;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
 use InvalidArgumentException;
 use LogicException;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Widgets\Concerns\AggregatesResource;
-use Sevak88\Admin\Widgets\Concerns\FormatsNumbers;
-use Sevak88\Admin\Widgets\Concerns\HasRanges;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Widgets\Concerns\AggregatesResource;
+use WebtopUs\Admin\Widgets\Concerns\FormatsNumbers;
+use WebtopUs\Admin\Widgets\Concerns\HasRanges;
 
 /**
  * A card with one number, optionally compared with the previous period.

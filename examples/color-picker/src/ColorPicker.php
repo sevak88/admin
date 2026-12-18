@@ -2,7 +2,7 @@
 
 namespace App\Admin\Fields;
 
-use Sevak88\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\Field;
 
 class ColorPicker extends Field
 {

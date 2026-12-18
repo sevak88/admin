@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Widgets\Sql;
+namespace WebtopUs\Admin\Widgets\Sql;
 
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Grammar;

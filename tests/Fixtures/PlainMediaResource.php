@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Fields\Media;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\Media;
+use WebtopUs\Admin\Resource;
 
 /**
  * A media field on a model without the media library, which must be refused.

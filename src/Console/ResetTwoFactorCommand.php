@@ -1,10 +1,10 @@
 <?php
 
-namespace Sevak88\Admin\Console;
+namespace WebtopUs\Admin\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\TwoFactor\TwoFactor;
+use WebtopUs\Admin\TwoFactor\TwoFactor;
 
 /**
  * Turns off the second login step for an admin who lost their phone and their recovery codes.

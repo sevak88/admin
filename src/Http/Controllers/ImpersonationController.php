@@ -1,10 +1,10 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Sevak88\Admin\Users\Impersonation;
+use WebtopUs\Admin\Users\Impersonation;
 
 class ImpersonationController
 {

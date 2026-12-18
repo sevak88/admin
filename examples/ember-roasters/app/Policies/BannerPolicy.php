@@ -3,7 +3,7 @@
 namespace App\Policies;
 
 use App\Models\Banner;
-use Sevak88\Admin\Models\AdminUser;
+use WebtopUs\Admin\Models\AdminUser;
 
 class BannerPolicy
 {

@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use LogicException;
-use Sevak88\Admin\Fields\Concerns\HasAffixes;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Fields\Concerns\HasAffixes;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * A value worked out from the record, shown on lists and the detail page and never stored.

@@ -9,7 +9,7 @@
     @if ($assetVersion)
         <link rel="stylesheet" href="{{ asset('vendor/admin/admin.css') }}?v={{ $assetVersion }}">
         {{-- admin.brand.color: built from validated hex values only, so it is printed raw. --}}
-        @if ($brandColorStyle = \Sevak88\Admin\Support\Brand::colorStyle())
+        @if ($brandColorStyle = \WebtopUs\Admin\Support\Brand::colorStyle())
             <style>{!! $brandColorStyle !!}</style>
         @endif
         <script>window.AdminConfig = {{ Js::from($config) }};</script>

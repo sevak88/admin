@@ -2,14 +2,14 @@
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Navigation\NavigationGroup;
-use Sevak88\Admin\Tests\Fixtures\ContentPostResource;
-use Sevak88\Admin\Tests\Fixtures\PinnedShopPostResource;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Tests\Fixtures\ShopPostResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Navigation\NavigationGroup;
+use WebtopUs\Admin\Tests\Fixtures\ContentPostResource;
+use WebtopUs\Admin\Tests\Fixtures\PinnedShopPostResource;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Tests\Fixtures\ShopPostResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;

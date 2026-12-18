@@ -1,10 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Validator;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Tests\Fixtures\Priority;
-use Sevak88\Admin\Tests\Fixtures\ProductStatus;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Tests\Fixtures\Priority;
+use WebtopUs\Admin\Tests\Fixtures\ProductStatus;
 
 it('uses the dropdown unless another display is chosen', function () {
     expect(Select::make('Size')->options(['s' => 'Small'])->meta())

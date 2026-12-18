@@ -1,13 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Tests\Fixtures\Contact;
-use Sevak88\Admin\Tests\Fixtures\ContactResource;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Tests\Fixtures\Contact;
+use WebtopUs\Admin\Tests\Fixtures\ContactResource;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

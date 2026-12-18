@@ -2,13 +2,13 @@
 
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Testing\TestResponse;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Models\AdminAuditLog;
-use Sevak88\Admin\Ordering\Reorder;
-use Sevak88\Admin\Tests\Fixtures\Chapter;
-use Sevak88\Admin\Tests\Fixtures\ChapterPolicy;
-use Sevak88\Admin\Tests\Fixtures\ChapterResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Models\AdminAuditLog;
+use WebtopUs\Admin\Ordering\Reorder;
+use WebtopUs\Admin\Tests\Fixtures\Chapter;
+use WebtopUs\Admin\Tests\Fixtures\ChapterPolicy;
+use WebtopUs\Admin\Tests\Fixtures\ChapterResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;

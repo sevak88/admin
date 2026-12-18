@@ -1,15 +1,15 @@
 <?php
 
-namespace Sevak88\Admin\Http\Resources;
+namespace WebtopUs\Admin\Http\Resources;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Sevak88\Admin\Actions\Action;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Support\Trash;
+use WebtopUs\Admin\Actions\Action;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Support\Trash;
 
 /**
  * @property Model $resource

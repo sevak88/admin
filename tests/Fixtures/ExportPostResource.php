@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Exports\Export;
+use WebtopUs\Admin\Exports\Export;
 
 /**
  * Posts exported with the list's columns. Archived posts are outside its query.

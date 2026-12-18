@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Sevak88\Admin\Support\PackageUpdates;
-use Sevak88\Admin\Support\SecurityAudit;
-use Sevak88\Admin\Support\SystemInfo;
+use WebtopUs\Admin\Support\PackageUpdates;
+use WebtopUs\Admin\Support\SecurityAudit;
+use WebtopUs\Admin\Support\SystemInfo;
 
 class SystemInfoController
 {

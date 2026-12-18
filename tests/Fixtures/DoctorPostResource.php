@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Fields\BelongsTo;
-use Sevak88\Admin\Fields\Text;
+use WebtopUs\Admin\Fields\BelongsTo;
+use WebtopUs\Admin\Fields\Text;
 
 /**
  * Sorts by a column the table lacks, and names a relationship the model lacks, for admin:doctor.

@@ -1,10 +1,10 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
-use Sevak88\Admin\Support\Assets;
-use Sevak88\Admin\Support\Brand;
+use WebtopUs\Admin\Support\Assets;
+use WebtopUs\Admin\Support\Brand;
 
 class ManifestController
 {

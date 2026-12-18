@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 /**
  * Posts whose screens are replaced by $views. Its Blade fixtures are in tests/Fixtures/views.

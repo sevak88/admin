@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures\Discovery;
+namespace WebtopUs\Admin\Tests\Fixtures\Discovery;
 
-use Sevak88\Admin\Dashboard as AdminDashboard;
-use Sevak88\Admin\Widgets\Metric;
+use WebtopUs\Admin\Dashboard as AdminDashboard;
+use WebtopUs\Admin\Widgets\Metric;
 
 class Dashboard extends AdminDashboard
 {

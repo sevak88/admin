@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures\Discovery;
+namespace WebtopUs\Admin\Tests\Fixtures\Discovery;
 
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Tests\Fixtures\Post;
 
 class WidgetResource extends Resource
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Support;
+namespace WebtopUs\Admin\Support;
 
 use GuzzleHttp\Psr7\Uri;
 use GuzzleHttp\Psr7\UriResolver;
@@ -94,7 +94,7 @@ final class RemoteFile
                 },
             ])
                 ->timeout(self::TIMEOUT_SECONDS)
-                ->withUserAgent('sevak88-admin')
+                ->withUserAgent('webtop-us-admin')
                 ->get($url);
         } catch (Throwable $exception) {
             throw new RemoteFileException(

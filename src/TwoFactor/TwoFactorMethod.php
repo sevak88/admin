@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\TwoFactor;
+namespace WebtopUs\Admin\TwoFactor;
 
 /**
  * How an admin gets the code for the second login step.

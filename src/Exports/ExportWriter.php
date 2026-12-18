@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Exports;
+namespace WebtopUs\Admin\Exports;
 
 /**
  * Writes an export file one row at a time, so long lists never sit in memory.

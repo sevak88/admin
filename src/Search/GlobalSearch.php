@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Search;
+namespace WebtopUs\Admin\Search;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;

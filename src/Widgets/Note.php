@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Widgets;
+namespace WebtopUs\Admin\Widgets;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
 use LogicException;
-use Sevak88\Admin\Fields\RichText;
+use WebtopUs\Admin\Fields\RichText;
 
 /**
  * A block of text, such as a welcome, team notices or help links.

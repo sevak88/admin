@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * A field whose options are records of another resource.

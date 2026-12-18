@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\File;
-use Sevak88\Admin\Fields\FileManager;
-use Sevak88\Admin\Fields\Image;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\File;
+use WebtopUs\Admin\Fields\FileManager;
+use WebtopUs\Admin\Fields\Image;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Resource;
 
 class DocumentResource extends Resource
 {

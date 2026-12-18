@@ -1,14 +1,14 @@
 <?php
 
 use Carbon\CarbonImmutable;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\Dashboard;
-use Sevak88\Admin\Tests\Fixtures\Discovery\Dashboard as DiscoveredDashboard;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Tests\Fixtures\User;
-use Sevak88\Admin\Widgets\DateRange;
-use Sevak88\Admin\Widgets\Metric;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\Dashboard;
+use WebtopUs\Admin\Tests\Fixtures\Discovery\Dashboard as DiscoveredDashboard;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Widgets\DateRange;
+use WebtopUs\Admin\Widgets\Metric;
 
 it('takes its key from the label, or from the second argument', function () {
     expect(Metric::make('New Orders')->key)->toBe('new-orders')
@@ -109,14 +109,14 @@ it('refuses two widgets with one key', function () {
 
 it('finds the dashboard in the resources directory', function () {
     config()->set('admin.resources.path', __DIR__.'/../../Fixtures/Discovery');
-    config()->set('admin.resources.namespace', 'Sevak88\\Admin\\Tests\\Fixtures\\Discovery');
+    config()->set('admin.resources.namespace', 'WebtopUs\\Admin\\Tests\\Fixtures\\Discovery');
 
     expect(app(Admin::class)->currentDashboard())->toBeInstanceOf(DiscoveredDashboard::class);
 });
 
 it('prefers a registered dashboard to a discovered one', function () {
     config()->set('admin.resources.path', __DIR__.'/../../Fixtures/Discovery');
-    config()->set('admin.resources.namespace', 'Sevak88\\Admin\\Tests\\Fixtures\\Discovery');
+    config()->set('admin.resources.namespace', 'WebtopUs\\Admin\\Tests\\Fixtures\\Discovery');
 
     $dashboard = app(Admin::class)->dashboard(Dashboard::class)->currentDashboard();
 

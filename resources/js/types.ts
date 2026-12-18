@@ -316,7 +316,7 @@ export interface FieldDefinition {
 }
 
 /**
- * A test on other fields' values, from `Sevak88\Admin\Fields\Condition`. `lib/conditions.ts` evaluates it.
+ * A test on other fields' values, from `WebtopUs\Admin\Fields\Condition`. `lib/conditions.ts` evaluates it.
  */
 export type FieldCondition =
     | {
@@ -334,7 +334,7 @@ export interface ResourceTab {
 }
 
 /**
- * A part of the form's layout, from `Sevak88\Admin\Support\FormLayout`. Fields are named by attribute, and only top nodes have a tab.
+ * A part of the form's layout, from `WebtopUs\Admin\Support\FormLayout`. Fields are named by attribute, and only top nodes have a tab.
  */
 export interface ResourceLayoutNode {
     type: 'field' | 'section' | 'columns' | 'heading' | 'note';

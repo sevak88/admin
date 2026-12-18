@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Widgets;
+namespace WebtopUs\Admin\Widgets;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use InvalidArgumentException;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Support\IconNames;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Support\IconNames;
 
 /**
  * Buttons for common tasks, such as Create post or Open reports.

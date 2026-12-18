@@ -7,12 +7,12 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
-use Sevak88\Admin\Backups\BackupContents;
-use Sevak88\Admin\Backups\Backups;
-use Sevak88\Admin\Backups\RunBackup;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Roles\Roles;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Backups\BackupContents;
+use WebtopUs\Admin\Backups\Backups;
+use WebtopUs\Admin\Backups\RunBackup;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Roles\Roles;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\deleteJson;

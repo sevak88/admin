@@ -3,13 +3,13 @@
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Tests\Fixtures\DoctorPostResource;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostPolicy;
-use Sevak88\Admin\Tests\Fixtures\PostResource;
-use Sevak88\Admin\Tests\Fixtures\RepeatedFilterResource;
-use Sevak88\Admin\Tests\Fixtures\ViewedPostResource;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Tests\Fixtures\DoctorPostResource;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostPolicy;
+use WebtopUs\Admin\Tests\Fixtures\PostResource;
+use WebtopUs\Admin\Tests\Fixtures\RepeatedFilterResource;
+use WebtopUs\Admin\Tests\Fixtures\ViewedPostResource;
 
 use function Pest\Laravel\artisan;
 
@@ -169,9 +169,26 @@ it('warns when the AI agent files are from another version', function () {
 
     expect(runDoctor()['checks']['ai']['passed'])->toBeTrue();
 
-    File::put(base_path('.claude/skills/sevak88-admin/SKILL.md'), 'an older skill');
+    File::put(base_path('.claude/skills/webtop-us-admin/SKILL.md'), 'an older skill');
 
-    expect(findingMessages(runDoctor()['checks']['ai']))->toContain('.claude/skills/sevak88-admin');
+    expect(findingMessages(runDoctor()['checks']['ai']))->toContain('.claude/skills/webtop-us-admin');
+});
+
+it('warns about host files that still use the old Sevak88\\Admin classes', function () {
+    configureHostApplication();
+
+    expect(runDoctor()['checks']['namespace']['passed'])->toBeTrue();
+
+    File::ensureDirectoryExists(app_path('Admin'));
+    File::put(app_path('Admin/LegacyPostResource.php'), "<?php\n\nnamespace App\\Admin;\n\nuse Sevak88\\Admin\\Resource;\n");
+
+    try {
+        expect(findingMessages(runDoctor()['checks']['namespace']))
+            ->toContain('1 file names the old Sevak88\\Admin classes')
+            ->toContain('app/Admin/LegacyPostResource.php');
+    } finally {
+        File::deleteDirectory(app_path('Admin'));
+    }
 });
 
 /**

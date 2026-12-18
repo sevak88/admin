@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany as MorphManyRelation;
 use LogicException;
-use Sevak88\Admin\Fields\Concerns\FindsMorphInverse;
+use WebtopUs\Admin\Fields\Concerns\FindsMorphInverse;
 
 /**
  * A list of the related records on the detail page, through a polymorphic relationship, such as an article's comments.

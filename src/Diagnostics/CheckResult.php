@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Diagnostics;
+namespace WebtopUs\Admin\Diagnostics;
 
 /**
  * The outcome of one admin:doctor check: what it looked at, and what it found.

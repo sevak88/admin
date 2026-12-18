@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Filters;
+namespace WebtopUs\Admin\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
 

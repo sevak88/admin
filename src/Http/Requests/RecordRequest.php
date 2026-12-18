@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Http\Requests;
+namespace WebtopUs\Admin\Http\Requests;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\FormRequest;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Resource as AdminResource;
 
 abstract class RecordRequest extends FormRequest
 {

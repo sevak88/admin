@@ -18,13 +18,13 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Sevak88\Admin\Audit\AuditEvent;
-use Sevak88\Admin\Audit\AuditRecorder;
-use Sevak88\Admin\Models\AdminRole;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\TwoFactor\Totp;
-use Sevak88\Admin\TwoFactor\TwoFactor;
-use Sevak88\Admin\TwoFactor\TwoFactorMethod;
+use WebtopUs\Admin\Audit\AuditEvent;
+use WebtopUs\Admin\Audit\AuditRecorder;
+use WebtopUs\Admin\Models\AdminRole;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\TwoFactor\Totp;
+use WebtopUs\Admin\TwoFactor\TwoFactor;
+use WebtopUs\Admin\TwoFactor\TwoFactorMethod;
 
 /**
  * Seeds Ember Roasters, the demo coffee shop used for the documentation's screenshots.

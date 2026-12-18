@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Sevak88\Admin\Fields\File;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use WebtopUs\Admin\Fields\File;
 
 class FileController
 {

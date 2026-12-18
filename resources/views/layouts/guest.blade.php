@@ -1,5 +1,5 @@
 {{-- The layout of the auth pages, around each form. --}}
-@php($assetVersion = \Sevak88\Admin\Support\Assets::version())
+@php($assetVersion = \WebtopUs\Admin\Support\Assets::version())
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -10,10 +10,10 @@
     @if ($assetVersion)
         <link rel="stylesheet" href="{{ asset('vendor/admin/admin.css') }}?v={{ $assetVersion }}">
         {{-- admin.brand.color: built from validated hex values only, so it is printed raw. --}}
-        @if ($brandColorStyle = \Sevak88\Admin\Support\Brand::colorStyle())
+        @if ($brandColorStyle = \WebtopUs\Admin\Support\Brand::colorStyle())
             <style>{!! $brandColorStyle !!}</style>
         @endif
-        <script>window.AdminConfig = {{ Js::from(\Sevak88\Admin\Support\FrontendConfig::make()) }};</script>
+        <script>window.AdminConfig = {{ Js::from(\WebtopUs\Admin\Support\FrontendConfig::make()) }};</script>
         <script type="module" src="{{ asset('vendor/admin/admin.js') }}?v={{ $assetVersion }}"></script>
     @endif
     @include('admin::partials.icons')

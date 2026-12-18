@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Widgets;
+namespace WebtopUs\Admin\Widgets;
 
 use Carbon\CarbonImmutable;
 use Closure;
@@ -8,10 +8,10 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Connection;
 use InvalidArgumentException;
 use LogicException;
-use Sevak88\Admin\Widgets\Concerns\AggregatesResource;
-use Sevak88\Admin\Widgets\Concerns\FormatsNumbers;
-use Sevak88\Admin\Widgets\Concerns\HasRanges;
-use Sevak88\Admin\Widgets\Sql\DateBucket;
+use WebtopUs\Admin\Widgets\Concerns\AggregatesResource;
+use WebtopUs\Admin\Widgets\Concerns\FormatsNumbers;
+use WebtopUs\Admin\Widgets\Concerns\HasRanges;
+use WebtopUs\Admin\Widgets\Sql\DateBucket;
 
 /**
  * A chart of one number over time, such as orders per day, drawn with Chart.js.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Logs;
+namespace WebtopUs\Admin\Logs;
 
 use Illuminate\Support\Facades\Gate;
 

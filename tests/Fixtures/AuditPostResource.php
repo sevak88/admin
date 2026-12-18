@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Collection;
-use Sevak88\Admin\Actions\Action;
-use Sevak88\Admin\Actions\BulkAction;
-use Sevak88\Admin\Audit\Audit;
-use Sevak88\Admin\Fields\Text;
+use WebtopUs\Admin\Actions\Action;
+use WebtopUs\Admin\Actions\BulkAction;
+use WebtopUs\Admin\Audit\Audit;
+use WebtopUs\Admin\Fields\Text;
 
 /**
  * Posts with an audit log, an inline-editable title, a record action, and bulk actions.

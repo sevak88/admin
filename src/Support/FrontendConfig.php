@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Support;
+namespace WebtopUs\Admin\Support;
 
-use Sevak88\Admin\Navigation\NavigationGroup;
+use WebtopUs\Admin\Navigation\NavigationGroup;
 
 class FrontendConfig
 {

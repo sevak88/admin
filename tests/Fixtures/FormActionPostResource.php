@@ -1,22 +1,22 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Carbon;
-use Sevak88\Admin\Actions\Action;
-use Sevak88\Admin\Actions\ActionResult;
-use Sevak88\Admin\Actions\BulkAction;
-use Sevak88\Admin\Audit\Audit;
-use Sevak88\Admin\Fields\Boolean;
-use Sevak88\Admin\Fields\Columns;
-use Sevak88\Admin\Fields\Date;
-use Sevak88\Admin\Fields\Note;
-use Sevak88\Admin\Fields\Number;
-use Sevak88\Admin\Fields\Price;
-use Sevak88\Admin\Fields\Section;
-use Sevak88\Admin\Fields\Select;
-use Sevak88\Admin\Fields\Textarea;
+use WebtopUs\Admin\Actions\Action;
+use WebtopUs\Admin\Actions\ActionResult;
+use WebtopUs\Admin\Actions\BulkAction;
+use WebtopUs\Admin\Audit\Audit;
+use WebtopUs\Admin\Fields\Boolean;
+use WebtopUs\Admin\Fields\Columns;
+use WebtopUs\Admin\Fields\Date;
+use WebtopUs\Admin\Fields\Note;
+use WebtopUs\Admin\Fields\Number;
+use WebtopUs\Admin\Fields\Price;
+use WebtopUs\Admin\Fields\Section;
+use WebtopUs\Admin\Fields\Select;
+use WebtopUs\Admin\Fields\Textarea;
 
 /**
  * Posts whose actions ask for values. $received records what the handlers got.

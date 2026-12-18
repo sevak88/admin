@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Contracts\Auth\Authenticatable;
-use Sevak88\Admin\Dashboard;
-use Sevak88\Admin\Widgets\DateRange;
-use Sevak88\Admin\Widgets\Metric;
-use Sevak88\Admin\Widgets\Period;
+use WebtopUs\Admin\Dashboard;
+use WebtopUs\Admin\Widgets\DateRange;
+use WebtopUs\Admin\Widgets\Metric;
+use WebtopUs\Admin\Widgets\Period;
 
 class MetricsDashboard extends Dashboard
 {

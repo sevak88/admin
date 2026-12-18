@@ -1,14 +1,14 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
 use Illuminate\Database\Eloquent\Builder;
-use Sevak88\Admin\Filters\BelongsToFilter;
-use Sevak88\Admin\Filters\BooleanFilter;
-use Sevak88\Admin\Filters\DateRangeFilter;
-use Sevak88\Admin\Filters\Filter;
-use Sevak88\Admin\Filters\NumberRangeFilter;
-use Sevak88\Admin\Filters\SelectFilter;
+use WebtopUs\Admin\Filters\BelongsToFilter;
+use WebtopUs\Admin\Filters\BooleanFilter;
+use WebtopUs\Admin\Filters\DateRangeFilter;
+use WebtopUs\Admin\Filters\Filter;
+use WebtopUs\Admin\Filters\NumberRangeFilter;
+use WebtopUs\Admin\Filters\SelectFilter;
 
 /**
  * Every core filter, a filter with its own query, and one hidden filter.

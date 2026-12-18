@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Actions\Duplicate;
-use Sevak88\Admin\Fields\Number;
-use Sevak88\Admin\Fields\Secret;
-use Sevak88\Admin\Fields\Text;
+use WebtopUs\Admin\Actions\Duplicate;
+use WebtopUs\Admin\Fields\Number;
+use WebtopUs\Admin\Fields\Secret;
+use WebtopUs\Admin\Fields\Text;
 
 /**
  * Slugged posts with duplication. Set $duplicate to change it, or to null to turn it off.

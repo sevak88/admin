@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Auth\SessionGuard;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -12,8 +12,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
-use Sevak88\Admin\TwoFactor\TwoFactor;
-use Sevak88\Admin\TwoFactor\TwoFactorMethod;
+use WebtopUs\Admin\TwoFactor\TwoFactor;
+use WebtopUs\Admin\TwoFactor\TwoFactorMethod;
 
 /**
  * The second login step, between a correct password and the login.

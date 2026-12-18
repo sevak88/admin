@@ -1,17 +1,17 @@
 <?php
 
-namespace Sevak88\Admin\Http\Resources;
+namespace WebtopUs\Admin\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Sevak88\Admin\Actions\Action;
-use Sevak88\Admin\Actions\BulkAction;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Filters\Filter;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Screens\ScreenView;
+use WebtopUs\Admin\Actions\Action;
+use WebtopUs\Admin\Actions\BulkAction;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Filters\Filter;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Screens\ScreenView;
 
 /**
  * @property AdminResource $resource

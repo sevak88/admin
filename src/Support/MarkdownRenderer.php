@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Support;
+namespace WebtopUs\Admin\Support;
 
 use Illuminate\Support\Str;
-use Sevak88\Admin\Fields\RichText;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
+use WebtopUs\Admin\Fields\RichText;
 
 /**
  * Turns Markdown into HTML that is safe to show.

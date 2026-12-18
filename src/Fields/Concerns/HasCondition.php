@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Fields\Concerns;
+namespace WebtopUs\Admin\Fields\Concerns;
 
 use InvalidArgumentException;
-use Sevak88\Admin\Fields\Condition;
+use WebtopUs\Admin\Fields\Condition;
 
 /**
  * Shows something only while other fields' values pass a condition.

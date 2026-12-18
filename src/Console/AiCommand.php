@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Console;
+namespace WebtopUs\Admin\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
@@ -18,11 +18,17 @@ use function Laravel\Prompts\multiselect;
 class AiCommand extends Command
 {
     /** The skill folder's name, also its name in SKILL.md. */
-    public const SKILL = 'sevak88-admin';
+    public const SKILL = 'webtop-us-admin';
 
-    public const START_MARKER = '<!-- sevak88/admin:start -->';
+    public const START_MARKER = '<!-- webtop-us/admin:start -->';
 
-    public const END_MARKER = '<!-- sevak88/admin:end -->';
+    public const END_MARKER = '<!-- webtop-us/admin:end -->';
+
+    /** The skill's folder before the package was renamed from sevak88/admin, replaced by the current one. */
+    public const LEGACY_SKILL = 'sevak88-admin';
+
+    /** The section's markers before the rename, so an old section is replaced instead of kept next to the new one. */
+    public const LEGACY_MARKERS = ['<!-- sevak88/admin:start -->', '<!-- sevak88/admin:end -->'];
 
     /**
      * Agents this command can set up, with the instructions file each reads and its project skills folder.
@@ -139,12 +145,19 @@ class AiCommand extends Command
     {
         return array_keys(array_filter(self::AGENTS, function (array $agent) use ($files): bool {
             if ($agent['skills'] !== null) {
-                return $files->isDirectory(base_path($agent['skills'].'/'.self::SKILL));
+                return $files->isDirectory(base_path($agent['skills'].'/'.self::SKILL))
+                    || $files->isDirectory(base_path($agent['skills'].'/'.self::LEGACY_SKILL));
             }
 
             $guidelines = base_path($agent['guidelines']);
 
-            return $files->exists($guidelines) && str_contains($files->get($guidelines), self::START_MARKER);
+            if (! $files->exists($guidelines)) {
+                return false;
+            }
+
+            $content = $files->get($guidelines);
+
+            return str_contains($content, self::START_MARKER) || str_contains($content, self::LEGACY_MARKERS[0]);
         }));
     }
 
@@ -176,8 +189,11 @@ class AiCommand extends Command
         }
 
         $content = $files->get($path);
-        $start = strpos($content, self::START_MARKER);
-        $end = strpos($content, self::END_MARKER);
+        [$startMarker, $endMarker] = str_contains($content, self::START_MARKER) || ! str_contains($content, self::LEGACY_MARKERS[0])
+            ? [self::START_MARKER, self::END_MARKER]
+            : self::LEGACY_MARKERS;
+        $start = strpos($content, $startMarker);
+        $end = strpos($content, $endMarker);
 
         if ($start === false && $end === false) {
             $files->put($path, rtrim($content)."\n\n".$section."\n");
@@ -192,7 +208,7 @@ class AiCommand extends Command
             return false;
         }
 
-        $updated = substr($content, 0, $start).$section.substr($content, $end + strlen(self::END_MARKER));
+        $updated = substr($content, 0, $start).$section.substr($content, $end + strlen($endMarker));
 
         if ($updated === $content) {
             $this->components->info("[{$relativePath}] is up to date.");
@@ -219,6 +235,13 @@ class AiCommand extends Command
         $files->copyDirectory(self::sourcePath('skills/'.self::SKILL), $target);
 
         $this->components->info(($existed ? 'Replaced' : 'Created')." [{$relativePath}].");
+
+        $legacyPath = "{$skillsFolder}/".self::LEGACY_SKILL;
+
+        if ($files->isDirectory(base_path($legacyPath))) {
+            $files->deleteDirectory(base_path($legacyPath));
+            $this->components->info("Removed [{$legacyPath}], the skill's name before the package became webtop-us/admin.");
+        }
     }
 
     /**

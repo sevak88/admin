@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers\Concerns;
+namespace WebtopUs\Admin\Http\Controllers\Concerns;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource;
 
 trait AuthorizesFieldWrites
 {

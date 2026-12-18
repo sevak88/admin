@@ -1,13 +1,13 @@
 <?php
 
-namespace Sevak88\Admin\Audit;
+namespace WebtopUs\Admin\Audit;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Models\AdminAuditLog;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Users\Impersonation;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Models\AdminAuditLog;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Users\Impersonation;
 
 /**
  * Takes snapshots of a record's audited fields and writes what changed between two of them.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Console\Concerns;
+namespace WebtopUs\Admin\Console\Concerns;
 
 use Illuminate\Filesystem\Filesystem;
 

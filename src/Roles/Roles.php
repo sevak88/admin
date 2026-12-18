@@ -1,17 +1,17 @@
 <?php
 
-namespace Sevak88\Admin\Roles;
+namespace WebtopUs\Admin\Roles;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use LogicException;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\Backups\Backups;
-use Sevak88\Admin\Logs\LogFiles;
-use Sevak88\Admin\Models\AdminRole;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\Backups\Backups;
+use WebtopUs\Admin\Logs\LogFiles;
+use WebtopUs\Admin\Models\AdminRole;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * Roles and permissions, from `admin.roles.enabled`.

@@ -1,14 +1,14 @@
 <?php
 
-namespace Sevak88\Admin\Widgets;
+namespace WebtopUs\Admin\Widgets;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
 use InvalidArgumentException;
 use LogicException;
-use Sevak88\Admin\Widgets\Concerns\AggregatesResource;
-use Sevak88\Admin\Widgets\Concerns\FormatsNumbers;
-use Sevak88\Admin\Widgets\Concerns\HasRanges;
+use WebtopUs\Admin\Widgets\Concerns\AggregatesResource;
+use WebtopUs\Admin\Widgets\Concerns\FormatsNumbers;
+use WebtopUs\Admin\Widgets\Concerns\HasRanges;
 
 /**
  * A value against a target, such as this month's sales against a goal, shown as a bar.

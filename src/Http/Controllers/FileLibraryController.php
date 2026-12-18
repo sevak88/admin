@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
@@ -8,10 +8,10 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Fields\FileManager;
-use Sevak88\Admin\Http\Controllers\Concerns\AuthorizesFieldWrites;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\FileManager;
+use WebtopUs\Admin\Http\Controllers\Concerns\AuthorizesFieldWrites;
+use WebtopUs\Admin\Resource;
 
 /**
  * Browse and change a file manager field's library.

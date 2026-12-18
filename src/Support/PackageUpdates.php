@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Support;
+namespace WebtopUs\Admin\Support;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -15,7 +15,7 @@ use Throwable;
 final class PackageUpdates
 {
     /** The packages checked, by the key of their row in SystemInfo. */
-    public const array PACKAGES = ['admin' => 'sevak88/admin', 'laravel' => 'laravel/framework'];
+    public const array PACKAGES = ['admin' => 'webtop-us/admin', 'laravel' => 'laravel/framework'];
 
     /** The package's changelog on the documentation site, with one heading per release, such as #0-42-0. */
     public const string CHANGELOG_URL = 'https://admin.webtop.us/docs/reference/changelog.html';

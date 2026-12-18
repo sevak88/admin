@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Widgets\Sql;
+namespace WebtopUs\Admin\Widgets\Sql;
 
 use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Grammar;
 use LogicException;
-use Sevak88\Admin\Widgets\TrendUnit;
+use WebtopUs\Admin\Widgets\TrendUnit;
 
 /**
  * A date column turned into the key of its trend step, such as 2026-11-07, optionally with an alias.

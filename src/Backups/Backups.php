@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Backups;
+namespace WebtopUs\Admin\Backups;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Cache;

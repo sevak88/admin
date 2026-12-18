@@ -1,17 +1,17 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Contracts\View\Factory as ViewFactory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\Backups\Backups;
-use Sevak88\Admin\Logs\LogFiles;
-use Sevak88\Admin\Support\Assets;
-use Sevak88\Admin\Support\FrontendConfig;
-use Sevak88\Admin\Support\SystemInfo;
-use Sevak88\Admin\Users\Impersonation;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\Backups\Backups;
+use WebtopUs\Admin\Logs\LogFiles;
+use WebtopUs\Admin\Support\Assets;
+use WebtopUs\Admin\Support\FrontendConfig;
+use WebtopUs\Admin\Support\SystemInfo;
+use WebtopUs\Admin\Users\Impersonation;
 
 class AppController
 {

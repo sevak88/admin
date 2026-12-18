@@ -1,8 +1,8 @@
 <?php
 
-namespace Sevak88\Admin\Tests\Fixtures;
+namespace WebtopUs\Admin\Tests\Fixtures;
 
-use Sevak88\Admin\Fields\MorphMany;
+use WebtopUs\Admin\Fields\MorphMany;
 
 /**
  * Posts with their comments, which CommentResource's MorphTo field points back to.

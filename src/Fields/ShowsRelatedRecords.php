@@ -1,12 +1,12 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo as BelongsToRelation;
 use Illuminate\Database\Eloquent\Relations\HasOneOrMany;
 use LogicException;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * What HasMany and HasOne share: a related resource, the parent resource that

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -18,9 +18,9 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\Validation\ValidationException;
-use Sevak88\Admin\AdminServiceProvider;
-use Sevak88\Admin\Notifications\ResetAdminPassword;
-use Sevak88\Admin\Support\Turnstile;
+use WebtopUs\Admin\AdminServiceProvider;
+use WebtopUs\Admin\Notifications\ResetAdminPassword;
+use WebtopUs\Admin\Support\Turnstile;
 
 class PasswordResetController
 {

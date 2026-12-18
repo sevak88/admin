@@ -9,9 +9,9 @@ Each feature here is off until the resource turns it on. Every one repeats the r
 `actions()` adds buttons that run your code. A record action shows in each row's menu and on the record's page. A standalone action shows at the top of the list.
 
 ```php
-use Sevak88\Admin\Actions\Action;
-use Sevak88\Admin\Actions\ActionResult;
-use Sevak88\Admin\RecordAction;
+use WebtopUs\Admin\Actions\Action;
+use WebtopUs\Admin\Actions\ActionResult;
+use WebtopUs\Admin\RecordAction;
 
 public function actions(): array
 {
@@ -68,7 +68,7 @@ Any other return value, such as `true` or a model, throws `LogicException`.
 
 ```php
 use Illuminate\Database\Eloquent\Collection;
-use Sevak88\Admin\Actions\BulkAction;
+use WebtopUs\Admin\Actions\BulkAction;
 
 public function bulkActions(): array
 {
@@ -125,8 +125,8 @@ Select::make('Status')->options([...])->inlineEditable(),
 ## Exports
 
 ```php
-use Sevak88\Admin\Exports\Export;
-use Sevak88\Admin\Exports\ExportFormat;
+use WebtopUs\Admin\Exports\Export;
+use WebtopUs\Admin\Exports\ExportFormat;
 
 public function export(): ?Export
 {
@@ -146,7 +146,7 @@ public function export(): ?Export
 ## Duplicating
 
 ```php
-use Sevak88\Admin\Actions\Duplicate;
+use WebtopUs\Admin\Actions\Duplicate;
 
 public function duplicate(): ?Duplicate
 {
@@ -176,7 +176,7 @@ Needs `create` on the resource and `view` on the record.
 ## Reordering
 
 ```php
-use Sevak88\Admin\Ordering\Reorder;
+use WebtopUs\Admin\Ordering\Reorder;
 
 public function reorder(): ?Reorder
 {
@@ -220,8 +220,8 @@ public function fields(): array
 ## History
 
 ```php
-use Sevak88\Admin\Audit\Audit;
-use Sevak88\Admin\Audit\AuditEvent;
+use WebtopUs\Admin\Audit\Audit;
+use WebtopUs\Admin\Audit\AuditEvent;
 
 public function audit(): ?Audit
 {
@@ -232,7 +232,7 @@ public function audit(): ?Audit
 - Records who changed what through the admin, with old and new values, on a History page per record. Changes made by your own code outside the admin are not recorded.
 - `Password`, `Secret` and fields hidden from the detail page are recorded as changed, never with values.
 - `withoutIpAddress()` stores no IP. `canView(fn (AdminUser $user, Model $record): bool)` limits who reads it.
-- To prune old entries, set `audit.keep_days` and schedule `php artisan model:prune --model="Sevak88\Admin\Models\AdminAuditLog"`.
+- To prune old entries, set `audit.keep_days` and schedule `php artisan model:prune --model="WebtopUs\Admin\Models\AdminAuditLog"`.
 
 ## Recycle bin
 
@@ -248,7 +248,7 @@ public function softDeletes(): bool
 ## Global search
 
 ```php
-use Sevak88\Admin\Search\GlobalSearch;
+use WebtopUs\Admin\Search\GlobalSearch;
 
 public function globalSearch(): ?GlobalSearch
 {

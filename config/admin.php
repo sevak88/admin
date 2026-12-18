@@ -1,8 +1,8 @@
 <?php
 
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Roles\AdminRoleResource;
-use Sevak88\Admin\Users\AdminUserResource;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Roles\AdminRoleResource;
+use WebtopUs\Admin\Users\AdminUserResource;
 
 return [
 
@@ -181,7 +181,7 @@ return [
     |
     | Resources with audit() record the changes admins make. Entries older
     | than this many days are removed by `php artisan model:prune --model=
-    | "Sevak88\Admin\Models\AdminAuditLog"`. Null keeps them for ever.
+    | "WebtopUs\Admin\Models\AdminAuditLog"`. Null keeps them for ever.
     |
     */
 

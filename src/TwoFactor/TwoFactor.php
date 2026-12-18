@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\TwoFactor;
+namespace WebtopUs\Admin\TwoFactor;
 
 use BaconQrCode\Renderer\Image\SvgImageBackEnd;
 use BaconQrCode\Renderer\ImageRenderer;
@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use LogicException;
-use Sevak88\Admin\Notifications\TwoFactorCode;
+use WebtopUs\Admin\Notifications\TwoFactorCode;
 
 /**
  * The second login step: the configured method, each admin's setup, recovery codes and emailed codes.

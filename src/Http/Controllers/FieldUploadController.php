@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -8,13 +8,13 @@ use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
-use Sevak88\Admin\Fields\FileManager;
-use Sevak88\Admin\Fields\Media;
-use Sevak88\Admin\Fields\UploadField;
-use Sevak88\Admin\Http\Controllers\Concerns\AuthorizesFieldWrites;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Support\RemoteFile;
-use Sevak88\Admin\Support\RemoteFileException;
+use WebtopUs\Admin\Fields\FileManager;
+use WebtopUs\Admin\Fields\Media;
+use WebtopUs\Admin\Fields\UploadField;
+use WebtopUs\Admin\Http\Controllers\Concerns\AuthorizesFieldWrites;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Support\RemoteFile;
+use WebtopUs\Admin\Support\RemoteFileException;
 
 class FieldUploadController
 {

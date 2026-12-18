@@ -1,14 +1,14 @@
 <?php
 
-namespace Sevak88\Admin;
+namespace WebtopUs\Admin;
 
 use Closure;
 use Illuminate\Contracts\Container\Container;
 use InvalidArgumentException;
 use ReflectionClass;
-use Sevak88\Admin\Navigation\NavigationGroup;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Roles\Roles;
+use WebtopUs\Admin\Navigation\NavigationGroup;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Roles\Roles;
 
 class Admin
 {

@@ -2,8 +2,8 @@
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
-use Sevak88\Admin\Http\Middleware\SetAdminLocale;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Http\Middleware\SetAdminLocale;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\from;

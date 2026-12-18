@@ -1,17 +1,17 @@
 <?php
 
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Actions\Duplicate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\FileManager;
-use Sevak88\Admin\Fields\HasMany;
-use Sevak88\Admin\Fields\Image;
-use Sevak88\Admin\Fields\Password;
-use Sevak88\Admin\Fields\Secret;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Tests\Fixtures\DuplicatePostResource;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Actions\Duplicate;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\FileManager;
+use WebtopUs\Admin\Fields\HasMany;
+use WebtopUs\Admin\Fields\Image;
+use WebtopUs\Admin\Fields\Password;
+use WebtopUs\Admin\Fields\Secret;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Tests\Fixtures\DuplicatePostResource;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseCount;

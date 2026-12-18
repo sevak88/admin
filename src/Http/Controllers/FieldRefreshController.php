@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Sevak88\Admin\Http\Controllers\Concerns\AuthorizesFieldWrites;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Http\Controllers\Concerns\AuthorizesFieldWrites;
+use WebtopUs\Admin\Resource;
 
 class FieldRefreshController
 {

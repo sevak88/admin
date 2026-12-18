@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Console;
+namespace WebtopUs\Admin\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
-use Sevak88\Admin\Models\AdminUser;
+use WebtopUs\Admin\Models\AdminUser;
 
 class MakeResourceCommand extends Command
 {
@@ -136,7 +136,7 @@ class MakeResourceCommand extends Command
     private function buildResource(Filesystem $files, Model $model, string $name): string
     {
         $fields = [];
-        $imports = [ltrim($model::class, '\\'), 'Sevak88\\Admin\\Resource'];
+        $imports = [ltrim($model::class, '\\'), 'WebtopUs\\Admin\\Resource'];
         $columns = $this->columns($model);
         $uniqueColumns = $this->uniqueColumns($model);
         $usesModelType = false;
@@ -164,7 +164,7 @@ class MakeResourceCommand extends Command
             // A Slug adds its own unique rule through ->unique(), so it needs no Rule import or closure.
             $usesRuleClosure = $isUnique && $fieldClass !== 'Slug';
             $usesModelType = $usesModelType || $usesRuleClosure;
-            $imports[] = "Sevak88\\Admin\\Fields\\{$fieldClass}";
+            $imports[] = "WebtopUs\\Admin\\Fields\\{$fieldClass}";
 
             if ($usesRuleClosure) {
                 $imports[] = 'Illuminate\\Validation\\Rule';
@@ -180,7 +180,7 @@ class MakeResourceCommand extends Command
         $isTitleTranslatable = in_array($titleColumn, $translatableColumns, true);
 
         if ($isTitleTranslatable) {
-            $imports[] = 'Sevak88\\Admin\\Support\\ContentLocales';
+            $imports[] = 'WebtopUs\\Admin\\Support\\ContentLocales';
         }
 
         $this->warnAboutForeignKeys($columns);

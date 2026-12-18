@@ -7,17 +7,17 @@ use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Builder;
-use Sevak88\Admin\Dashboard as AdminDashboard;
-use Sevak88\Admin\Widgets\Actions;
-use Sevak88\Admin\Widgets\Breakdown;
-use Sevak88\Admin\Widgets\DateRange;
-use Sevak88\Admin\Widgets\Metric;
-use Sevak88\Admin\Widgets\Note;
-use Sevak88\Admin\Widgets\Period;
-use Sevak88\Admin\Widgets\Progress;
-use Sevak88\Admin\Widgets\RecordList;
-use Sevak88\Admin\Widgets\Table;
-use Sevak88\Admin\Widgets\Trend;
+use WebtopUs\Admin\Dashboard as AdminDashboard;
+use WebtopUs\Admin\Widgets\Actions;
+use WebtopUs\Admin\Widgets\Breakdown;
+use WebtopUs\Admin\Widgets\DateRange;
+use WebtopUs\Admin\Widgets\Metric;
+use WebtopUs\Admin\Widgets\Note;
+use WebtopUs\Admin\Widgets\Period;
+use WebtopUs\Admin\Widgets\Progress;
+use WebtopUs\Admin\Widgets\RecordList;
+use WebtopUs\Admin\Widgets\Table;
+use WebtopUs\Admin\Widgets\Trend;
 
 class Dashboard extends AdminDashboard
 {

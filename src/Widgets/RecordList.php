@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Widgets;
+namespace WebtopUs\Admin\Widgets;
 
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -8,10 +8,10 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
 use LogicException;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Http\Resources\RecordResource;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Http\Resources\RecordResource;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * A short list of a resource's records, such as the latest five orders, with links to view them.

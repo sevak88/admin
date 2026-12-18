@@ -3,13 +3,13 @@
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Fields\Gallery;
-use Sevak88\Admin\Tests\Fixtures\Document;
-use Sevak88\Admin\Tests\Fixtures\GalleryDocumentResource;
-use Sevak88\Admin\Tests\Fixtures\OpenPolicy;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\Gallery;
+use WebtopUs\Admin\Tests\Fixtures\Document;
+use WebtopUs\Admin\Tests\Fixtures\GalleryDocumentResource;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\deleteJson;

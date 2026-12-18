@@ -1,14 +1,14 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Routing\UrlRoutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Sevak88\Admin\Models\AdminAuditLog;
-use Sevak88\Admin\Resource;
+use WebtopUs\Admin\Models\AdminAuditLog;
+use WebtopUs\Admin\Resource;
 
 class AuditController
 {

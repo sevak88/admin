@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Console;
+namespace WebtopUs\Admin\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Model;
-use Sevak88\Admin\Roles\HoldsAdminRoles;
-use Sevak88\Admin\Roles\Roles;
+use WebtopUs\Admin\Roles\HoldsAdminRoles;
+use WebtopUs\Admin\Roles\Roles;
 
 /**
  * Prepares roles before admin.roles is turned on: a super admin role, given to every

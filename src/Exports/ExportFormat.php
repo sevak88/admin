@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Exports;
+namespace WebtopUs\Admin\Exports;
 
 use XMLWriter;
 use ZipArchive;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Backups;
+namespace WebtopUs\Admin\Backups;
 
 /**
  * What a new backup holds, chosen when an admin starts one.

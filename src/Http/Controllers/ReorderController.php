@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Collection;
@@ -9,12 +9,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Sevak88\Admin\Audit\AuditEvent;
-use Sevak88\Admin\Audit\AuditRecorder;
-use Sevak88\Admin\Ordering\Reorder;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource;
 use Symfony\Component\HttpFoundation\Response;
+use WebtopUs\Admin\Audit\AuditEvent;
+use WebtopUs\Admin\Audit\AuditRecorder;
+use WebtopUs\Admin\Ordering\Reorder;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource;
 
 class ReorderController
 {

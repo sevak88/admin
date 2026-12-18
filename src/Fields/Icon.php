@@ -1,9 +1,9 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use LogicException;
-use Sevak88\Admin\Support\IconNames;
+use WebtopUs\Admin\Support\IconNames;
 
 /**
  * An icon picked from Lucide, stored by its name, such as `truck`.

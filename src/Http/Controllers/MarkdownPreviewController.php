@@ -1,11 +1,11 @@
 <?php
 
-namespace Sevak88\Admin\Http\Controllers;
+namespace WebtopUs\Admin\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Sevak88\Admin\Fields\Markdown;
-use Sevak88\Admin\Support\MarkdownRenderer;
+use WebtopUs\Admin\Fields\Markdown;
+use WebtopUs\Admin\Support\MarkdownRenderer;
 
 class MarkdownPreviewController
 {

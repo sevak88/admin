@@ -1,34 +1,34 @@
 <?php
 
-namespace Sevak88\Admin;
+namespace WebtopUs\Admin;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Routing\Route as RouteDefinition;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
-use Sevak88\Admin\Backups\Backups;
-use Sevak88\Admin\Console\AiCommand;
-use Sevak88\Admin\Console\DoctorCommand;
-use Sevak88\Admin\Console\InspectCommand;
-use Sevak88\Admin\Console\InstallCommand;
-use Sevak88\Admin\Console\MakeFieldCommand;
-use Sevak88\Admin\Console\MakeResourceCommand;
-use Sevak88\Admin\Console\MakeUserCommand;
-use Sevak88\Admin\Console\MakeViewCommand;
-use Sevak88\Admin\Console\PublishCommand;
-use Sevak88\Admin\Console\ResetTwoFactorCommand;
-use Sevak88\Admin\Console\RolesCommand;
-use Sevak88\Admin\Http\Middleware\AuthenticateAdmin;
-use Sevak88\Admin\Http\Middleware\AuthenticateAdminSession;
-use Sevak88\Admin\Http\Middleware\AuthorizeAdmin;
-use Sevak88\Admin\Http\Middleware\EnsureAdminEmailIsVerified;
-use Sevak88\Admin\Http\Middleware\SetAdminLocale;
-use Sevak88\Admin\Logs\LogFiles;
-use Sevak88\Admin\Models\AdminUser;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Roles\Roles;
-use Sevak88\Admin\Support\Trash;
+use WebtopUs\Admin\Backups\Backups;
+use WebtopUs\Admin\Console\AiCommand;
+use WebtopUs\Admin\Console\DoctorCommand;
+use WebtopUs\Admin\Console\InspectCommand;
+use WebtopUs\Admin\Console\InstallCommand;
+use WebtopUs\Admin\Console\MakeFieldCommand;
+use WebtopUs\Admin\Console\MakeResourceCommand;
+use WebtopUs\Admin\Console\MakeUserCommand;
+use WebtopUs\Admin\Console\MakeViewCommand;
+use WebtopUs\Admin\Console\PublishCommand;
+use WebtopUs\Admin\Console\ResetTwoFactorCommand;
+use WebtopUs\Admin\Console\RolesCommand;
+use WebtopUs\Admin\Http\Middleware\AuthenticateAdmin;
+use WebtopUs\Admin\Http\Middleware\AuthenticateAdminSession;
+use WebtopUs\Admin\Http\Middleware\AuthorizeAdmin;
+use WebtopUs\Admin\Http\Middleware\EnsureAdminEmailIsVerified;
+use WebtopUs\Admin\Http\Middleware\SetAdminLocale;
+use WebtopUs\Admin\Logs\LogFiles;
+use WebtopUs\Admin\Models\AdminUser;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Roles\Roles;
+use WebtopUs\Admin\Support\Trash;
 
 class AdminServiceProvider extends ServiceProvider
 {

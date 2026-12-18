@@ -1,26 +1,26 @@
 <?php
 
-namespace Sevak88\Admin\Diagnostics;
+namespace WebtopUs\Admin\Diagnostics;
 
 use BackedEnum;
 use Closure;
 use Composer\InstalledVersions;
 use Illuminate\Support\Facades\Gate;
 use JsonSerializable;
-use Sevak88\Admin\Actions\Action;
-use Sevak88\Admin\Actions\BulkAction;
-use Sevak88\Admin\Admin;
-use Sevak88\Admin\Fields\Field;
-use Sevak88\Admin\Fields\FieldContext;
-use Sevak88\Admin\Filters\Filter;
-use Sevak88\Admin\RecordAction;
-use Sevak88\Admin\Resource as AdminResource;
-use Sevak88\Admin\Roles\Roles;
-use Sevak88\Admin\Support\SystemInfo;
-use Sevak88\Admin\Support\Turnstile;
-use Sevak88\Admin\Widgets\Widget;
 use Stringable;
 use Throwable;
+use WebtopUs\Admin\Actions\Action;
+use WebtopUs\Admin\Actions\BulkAction;
+use WebtopUs\Admin\Admin;
+use WebtopUs\Admin\Fields\Field;
+use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Filters\Filter;
+use WebtopUs\Admin\RecordAction;
+use WebtopUs\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Roles\Roles;
+use WebtopUs\Admin\Support\SystemInfo;
+use WebtopUs\Admin\Support\Turnstile;
+use WebtopUs\Admin\Widgets\Widget;
 
 /**
  * Describes the admin as the host set it up, for admin:inspect.
@@ -43,9 +43,9 @@ class Inspector
     {
         return [
             'package' => [
-                'name' => 'sevak88/admin',
-                'version' => class_exists(InstalledVersions::class) && InstalledVersions::isInstalled('sevak88/admin')
-                    ? InstalledVersions::getPrettyVersion('sevak88/admin')
+                'name' => 'webtop-us/admin',
+                'version' => class_exists(InstalledVersions::class) && InstalledVersions::isInstalled('webtop-us/admin')
+                    ? InstalledVersions::getPrettyVersion('webtop-us/admin')
                     : null,
             ],
             'config' => $this->config(),

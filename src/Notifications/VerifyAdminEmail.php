@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Notifications;
+namespace WebtopUs\Admin\Notifications;
 
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Notifications\Messages\MailMessage;

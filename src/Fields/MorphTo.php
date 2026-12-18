@@ -1,6 +1,6 @@
 <?php
 
-namespace Sevak88\Admin\Fields;
+namespace WebtopUs\Admin\Fields;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo as MorphToRelation;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use InvalidArgumentException;
 use LogicException;
-use Sevak88\Admin\Resource as AdminResource;
+use WebtopUs\Admin\Resource as AdminResource;
 
 /**
  * A record of one of several resources, such as a comment on a post or on a category.

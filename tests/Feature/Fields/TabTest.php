@@ -1,14 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Gate;
-use Sevak88\Admin\Facades\Admin;
-use Sevak88\Admin\Fields\Tab;
-use Sevak88\Admin\Fields\Text;
-use Sevak88\Admin\Resource;
-use Sevak88\Admin\Tests\Fixtures\Post;
-use Sevak88\Admin\Tests\Fixtures\PostPolicy;
-use Sevak88\Admin\Tests\Fixtures\TabbedPostResource;
-use Sevak88\Admin\Tests\Fixtures\User;
+use WebtopUs\Admin\Facades\Admin;
+use WebtopUs\Admin\Fields\Tab;
+use WebtopUs\Admin\Fields\Text;
+use WebtopUs\Admin\Resource;
+use WebtopUs\Admin\Tests\Fixtures\Post;
+use WebtopUs\Admin\Tests\Fixtures\PostPolicy;
+use WebtopUs\Admin\Tests\Fixtures\TabbedPostResource;
+use WebtopUs\Admin\Tests\Fixtures\User;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseHas;
