@@ -26,6 +26,7 @@ class Order extends Model
             'total' => 'decimal:2',
             'shipped_on' => 'date',
             'review' => 'integer',
+            'drop_off' => 'array',
         ];
     }
 

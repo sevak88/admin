@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- An `Address` field: the address people read, with real places suggested as they type. `coordinates('latitude', 'longitude')` also saves the chosen place's point and shows a map where people click or drag the marker, and `parts()` saves its street, city, postcode, country and other parts in columns of their own. `countries()` limits the suggestions, and `autocomplete(false)` makes a plain input. See [Addresses and maps](https://admin.webtop.us/docs/fields/maps.html).
+- A `Location` field: a point picked on a map, typed as two numbers, or found with `search()`. It is stored in two decimal columns with `longitude()`, or in one JSON column with `json()`.
+- Map providers in `config/admin.php` under `maps`. `osm`, the default, needs no key: Leaflet draws OpenStreetMap, and Photon suggests places. Nominatim is a setting away, with a Search button as its usage policy asks. `google` uses Google Maps and the Places API (New) once `ADMIN_GOOGLE_MAPS_KEY` is set. Fields choose one with `provider()`, and `ADMIN_MAP_PROVIDER` sets the default.
+- Searches go through your server, which keeps server keys out of the browser, remembers OpenStreetMap answers for a day, and lets only admins who may change the field search. The map loads in its own file, `admin-maps.js`, only on pages that show one.
+- `window.Admin.map(name, component)` registers a map driver of your own, such as Mapbox, for a provider's `map` option.
+- `admin:doctor` checks the providers of every address and location field: an unknown provider, a missing Google key, or a tile address without `{z}`.
+
+### Upgrading
+
+Run `php artisan admin:install`, or `php artisan vendor:publish --tag=admin-assets --force`, to publish the new `admin-maps.js`. A published `config/admin.php` needs no change: the `maps` settings come from the package until you add them.
+
 ## 1.0.0
 
 ### Changed

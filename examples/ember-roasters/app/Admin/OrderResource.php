@@ -21,6 +21,7 @@ use WebtopUs\Admin\Fields\Country;
 use WebtopUs\Admin\Fields\Date;
 use WebtopUs\Admin\Fields\DateTime;
 use WebtopUs\Admin\Fields\Heading;
+use WebtopUs\Admin\Fields\Location;
 use WebtopUs\Admin\Fields\Number;
 use WebtopUs\Admin\Fields\Price;
 use WebtopUs\Admin\Fields\Rating;
@@ -118,6 +119,8 @@ class OrderResource extends Resource
                     ->dependsOn('customer', fn (Select $field, array $values): ?Select => $this->shippingFor($field, $values['customer'] ?? null)),
                 Textarea::make('Notes')->rows(3)->rules(['nullable', 'string', 'max:2000'])
                     ->help('Delivery instructions from the customer.'),
+                Location::make('Drop-off point', 'drop_off')->json()->search()->hideFromIndex()
+                    ->help('Where the courier leaves the parcel, if not at the door.'),
                 Rating::make('Review')->showWhen('status', 'delivered')->help('What the customer thought of the order.'),
             ])->key('delivery'),
         ];

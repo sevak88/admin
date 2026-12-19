@@ -5,10 +5,13 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Gate;
 use WebtopUs\Admin\Facades\Admin;
 use WebtopUs\Admin\Tests\Fixtures\DoctorPostResource;
+use WebtopUs\Admin\Tests\Fixtures\OpenPolicy;
 use WebtopUs\Admin\Tests\Fixtures\Post;
 use WebtopUs\Admin\Tests\Fixtures\PostPolicy;
 use WebtopUs\Admin\Tests\Fixtures\PostResource;
 use WebtopUs\Admin\Tests\Fixtures\RepeatedFilterResource;
+use WebtopUs\Admin\Tests\Fixtures\Shop;
+use WebtopUs\Admin\Tests\Fixtures\ShopResource;
 use WebtopUs\Admin\Tests\Fixtures\ViewedPostResource;
 
 use function Pest\Laravel\artisan;
@@ -328,4 +331,42 @@ describe('turnstile', function () {
 
         expect(runDoctor()['checks']['turnstile']['passed'])->toBeTrue();
     });
+});
+
+it('passes the maps check without map fields, whatever the providers say', function () {
+    configureHostApplication();
+    config()->set('admin.maps.providers.osm.geocoder', null);
+
+    expect(runDoctor()['checks']['maps']['passed'])->toBeTrue();
+});
+
+describe('maps', function () {
+    beforeEach(function () {
+        configureHostApplication();
+        Admin::resources([ShopResource::class]);
+        Gate::policy(Shop::class, OpenPolicy::class);
+        config()->set(['admin.maps.providers.google.key' => 'server-key', 'admin.maps.providers.google.browser_key' => 'browser-key']);
+    });
+
+    it('passes when every provider in use is set up', function () {
+        expect(runDoctor()['checks']['maps']['passed'])->toBeTrue();
+    });
+
+    it('does not ask for a server key when no field searches with Google', function () {
+        config()->set('admin.maps.providers.google.key', null);
+
+        expect(runDoctor()['checks']['maps']['passed'])->toBeTrue();
+    });
+
+    it('fails on a missing Google key, an unknown provider, no geocoder and tiles without a place for the tile', function (array $config, string $message) {
+        config()->set($config);
+
+        expect(findingMessages(runDoctor()['checks']['maps']))->toContain($message);
+    })->with([
+        'no server key for a field that searches' => [['admin.maps.provider' => 'google', 'admin.maps.providers.google.key' => null], 'has no server key'],
+        'no browser key' => [['admin.maps.providers.google.browser_key' => null], 'has no browser key'],
+        'an unknown default' => [['admin.maps.provider' => 'mapbox'], 'No map provider is named [mapbox]'],
+        'no geocoder' => [['admin.maps.providers.osm.geocoder' => 'nowhere'], 'names no geocoder'],
+        'tiles without {z}' => [['admin.maps.providers.osm.tiles' => 'https://tiles.example.test/map.png'], 'has no {z}'],
+    ]);
 });

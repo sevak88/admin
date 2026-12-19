@@ -9,6 +9,7 @@ use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 use ReflectionClass;
 use Throwable;
 use WebtopUs\Admin\Actions\Action;
@@ -17,11 +18,15 @@ use WebtopUs\Admin\Admin;
 use WebtopUs\Admin\Backups\Backups;
 use WebtopUs\Admin\Console\AiCommand;
 use WebtopUs\Admin\Console\PublishCommand;
+use WebtopUs\Admin\Fields\Address;
 use WebtopUs\Admin\Fields\ChoosesRelatedRecords;
 use WebtopUs\Admin\Fields\Field;
 use WebtopUs\Admin\Fields\FieldContext;
+use WebtopUs\Admin\Fields\Location;
 use WebtopUs\Admin\Fields\ShowsRelatedRecords;
 use WebtopUs\Admin\Filters\Filter;
+use WebtopUs\Admin\Maps\Geocoder;
+use WebtopUs\Admin\Maps\MapProvider;
 use WebtopUs\Admin\RecordAction;
 use WebtopUs\Admin\Resource as AdminResource;
 use WebtopUs\Admin\Roles\HoldsAdminRoles;
@@ -57,6 +62,7 @@ class Doctor
             $this->check('turnstile', 'Setup', 'Cloudflare Turnstile is set up, or off', fn (): array => $this->checkTurnstile()),
             $this->check('backups', 'Setup', 'Backups are set up, or off', fn (): array => $this->checkBackups()),
             $this->check('namespace', 'Setup', "Your code uses the package's current class names", fn (): array => $this->checkLegacyNamespace()),
+            $this->check('maps', 'Setup', 'The map providers of address and location fields are set up', fn (): array => $this->checkMaps($resources['resources'])),
             $this->check('discovery', 'Resources', 'Every resource class is registered', fn (): array => $this->checkDiscovery($resources['resources'])),
         ];
 
@@ -283,6 +289,60 @@ class Doctor
 
         if ($connection === 'sync') {
             $findings[] = Finding::warning('Backups run on the sync queue connection, so a backup started from the admin runs while the admin waits, and a large one can hit the web server\'s timeout.', 'Run a queue worker and set ADMIN_BACKUPS_CONNECTION, or QUEUE_CONNECTION, to a real queue.');
+        }
+
+        return $findings;
+    }
+
+    /**
+     * The providers that Address and Location fields use, which only fail once someone opens a form.
+     *
+     * @param  list<AdminResource>  $resources
+     * @return list<Finding>
+     */
+    private function checkMaps(array $resources): array
+    {
+        $uses = [];
+
+        foreach ($resources as $resource) {
+            foreach ($resource->flatFields() as $field) {
+                if ($field instanceof Address || $field instanceof Location) {
+                    try {
+                        $provider = $field->mapProvider();
+                    } catch (InvalidArgumentException $exception) {
+                        return [Finding::error($exception->getMessage(), 'Add the provider to admin.maps.providers, or fix provider() on the field.', $resource::class)];
+                    }
+
+                    $uses[$provider->name] = [
+                        'provider' => $provider,
+                        'searches' => ($uses[$provider->name]['searches'] ?? false) || $field->searchesPlaces(),
+                        'draws' => ($uses[$provider->name]['draws'] ?? false) || ! $field instanceof Address || $field->hasCoordinates(),
+                    ];
+                }
+            }
+        }
+
+        $findings = [];
+
+        foreach ($uses as $name => ['provider' => $provider, 'searches' => $searches, 'draws' => $draws]) {
+            $class = $provider->geocoderClass();
+            $options = $provider->browserOptions();
+
+            if ($searches && ($class === null || ! is_subclass_of($class, Geocoder::class))) {
+                $findings[] = Finding::error("The [{$name}] map provider names no geocoder, so its place search fails.", 'Set its geocoder to photon, nominatim, google, or a class implementing '.Geocoder::class.'.');
+            }
+
+            if ($searches && $class === MapProvider::GEOCODERS['google'] && ! is_string(config("admin.maps.providers.{$name}.key"))) {
+                $findings[] = Finding::error("The [{$name}] map provider has no server key, so its place search fails.", 'Set ADMIN_GOOGLE_MAPS_KEY to a key with the Places API (New) turned on.');
+            }
+
+            if ($draws && $options['driver'] === 'google' && ! is_string($options['key'] ?? null)) {
+                $findings[] = Finding::error("The [{$name}] map provider has no browser key, so its maps do not draw.", 'Set ADMIN_GOOGLE_MAPS_BROWSER_KEY to a key with the Maps JavaScript API, restricted to your admin\'s address.');
+            }
+
+            if ($draws && $options['driver'] === 'leaflet' && ! str_contains((string) ($options['tiles'] ?? '{z}/{x}/{y}'), '{z}')) {
+                $findings[] = Finding::error("The [{$name}] map provider's tiles address has no {z}, {x} and {y}, so its maps stay empty.", 'Use an address such as https://tile.openstreetmap.org/{z}/{x}/{y}.png.');
+            }
         }
 
         return $findings;

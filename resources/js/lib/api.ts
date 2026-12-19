@@ -1,5 +1,5 @@
 import { t } from '@/lib/i18n';
-import type { Account, AccountResult, ActionForm, ActionResult, AdminRecord, AuditEntry, Backup, BackupContents, BackupListing, GlobalSearchGroup, FieldDefinition, FieldOption, FieldOptionPage, FileUpload, LibraryItem, LibraryPage, LogEntry, LogFile, PackageUpdate, PaginatedRecords, ResourceDefinition, SecurityReport, SystemInfo, TwoFactorResult, TwoFactorSetup, WidgetDefinition } from '@/types';
+import type { Account, AccountResult, ActionForm, ActionResult, AdminRecord, AuditEntry, Backup, BackupContents, BackupListing, GlobalSearchGroup, FieldDefinition, FieldOption, FieldOptionPage, FileUpload, LibraryItem, LibraryPage, LogEntry, LogFile, PackageUpdate, PaginatedRecords, Place, ResourceDefinition, SecurityReport, SystemInfo, TwoFactorResult, TwoFactorSetup, WidgetDefinition } from '@/types';
 
 export class ApiError extends Error {
     constructor(
@@ -160,6 +160,8 @@ function saveFile(blob: Blob, name: string): void {
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+const fieldPath = (uriKey: string, attribute: string): string => `/resources/${encodeURIComponent(uriKey)}/fields/${encodeURIComponent(attribute)}`;
 
 const libraryPath = (uriKey: string, attribute: string, action = ''): string =>
     `/resources/${encodeURIComponent(uriKey)}/fields/${encodeURIComponent(attribute)}/library${action ? `/${action}` : ''}`;
@@ -342,6 +344,24 @@ export const api = {
         const path = `/resources/${encodeURIComponent(uriKey)}/fields/${encodeURIComponent(attribute)}/slug?${query}`;
 
         return (await request<{ data: { slug: string } }>(path)).data.slug;
+    },
+
+    /**
+     * Places matching the text, for the place search of an Address or a Location field.
+     */
+    async searchPlaces(uriKey: string, attribute: string, text: string, session: string, recordId?: string | number | null): Promise<Place[]> {
+        const query = new URLSearchParams(withRecord({ q: text, session }, recordId) as Record<string, string>);
+
+        return (await request<{ data: Place[] }>(`${fieldPath(uriKey, attribute)}/places?${query}`)).data;
+    },
+
+    /**
+     * The chosen place with its point, for a suggestion that came without one, in the same search session.
+     */
+    async findPlace(uriKey: string, attribute: string, id: string, session: string, recordId?: string | number | null): Promise<Place> {
+        const query = new URLSearchParams(withRecord({ id, session }, recordId) as Record<string, string>);
+
+        return (await request<{ data: Place }>(`${fieldPath(uriKey, attribute)}/places/find?${query}`)).data;
     },
 
     /**

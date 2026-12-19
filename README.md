@@ -72,6 +72,7 @@ The generated policy allows every admin user, so tighten it if admins need diffe
 | Dates and times | `Date`, `DateTime`, `Time` |
 | Files | `File`, `Image`, `Gallery`, `FileManager` |
 | Relationships | `BelongsTo`, `BelongsToMany`, `HasMany` |
+| Places | `Address` with suggestions as you type, and `Location`, a point on a map |
 | Groups | `Repeater`, and `Tab` to split a form into sections |
 
 The [fields guide](https://admin.webtop.us/docs/fields/) explains when to use each one, with screenshots.

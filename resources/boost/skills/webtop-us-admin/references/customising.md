@@ -22,6 +22,13 @@ Change behaviour in this order, and stop at the first that works: the resource c
 | `pagination.per_page_options` | | `[10, 25, 50, 100]` | Page sizes offered, unless a resource's `perPageOptions()` says otherwise |
 | `uploads.temporary_directory` | | `admin-tmp` | Where uploads wait, on the field's own disk, until the form is saved. Uploads never saved stay there, and nothing removes them: schedule a job deleting files older than a day |
 | `rich_text.editor` | `ADMIN_RICH_TEXT_EDITOR` | `tiptap` | `tiptap`, `quill` or `suneditor` |
+| `maps.provider` | `ADMIN_MAP_PROVIDER` | `osm` | The provider of `Address` and `Location` fields without `provider()`, a key of `maps.providers` |
+| `maps.center`, `maps.zoom` | | `[20, 0]`, `2` | Where an empty map starts, unless a field calls `center()` and `zoom()` |
+| `maps.providers.osm.map`, `maps.providers.osm.tiles`, `maps.providers.osm.attribution`, `maps.providers.osm.max_zoom` | `ADMIN_MAP_TILES` | `leaflet`, OpenStreetMap's tiles | The map Leaflet draws. Another tile server, such as MapTiler's, needs its own URL with `{z}/{x}/{y}` and its attribution |
+| `maps.providers.osm.geocoder`, `maps.providers.osm.url` | | `photon`, `null` | `photon` suggests as you type. `nominatim` searches with a button instead, as its usage policy asks. `url` points either at your own server |
+| `maps.providers.google.map`, `maps.providers.google.geocoder` | | `google` | Google Maps and the Places API (New) |
+| `maps.providers.google.key` | `ADMIN_GOOGLE_MAPS_KEY` | `null` | Server key for the Places API (New). Never sent to the browser |
+| `maps.providers.google.browser_key`, `maps.providers.google.map_id` | `ADMIN_GOOGLE_MAPS_BROWSER_KEY`, `ADMIN_GOOGLE_MAPS_MAP_ID` | the server key, `null` | Key for the Maps JavaScript API, restricted to the admin's address, and a map ID for Google's advanced markers |
 | `export.max_rows` | | `10000` | Export limit |
 | `audit.keep_days` | | `null` | History retention, with `model:prune` |
 | `brand.logo`, `brand.logo_dark` | `ADMIN_LOGO`, `ADMIN_LOGO_DARK` | `null` | Logo URL or path in `public/` |
@@ -133,7 +140,7 @@ Emit `update:modelValue` with the new value, and only the field's own value. Dis
 
 ### Changing a core field
 
-`admin:publish fields/text` copies a core field to edit. `RichText`, `Repeater`, `HasMany`, `HasOne`, `Tags`, `KeyValue`, `Markdown`, `Icon`, `DateRange`, `Media`, `Hidden` and the pivot form of `BelongsToMany` cannot be published.
+`admin:publish fields/text` copies a core field to edit. `RichText`, `Repeater`, `HasMany`, `HasOne`, `Tags`, `KeyValue`, `Markdown`, `Icon`, `DateRange`, `Address`, `Location`, `Media`, `Hidden` and the pivot form of `BelongsToMany` cannot be published.
 
 ## Screens of your own
 
@@ -234,6 +241,7 @@ Everything a field, part, widget, filter or slot component may use is on `window
 | `filter(name, component)` | Registers a list filter control. A core name, such as `select`, replaces it |
 | `widget(name, component)` | Registers a dashboard widget component. A core name, such as `metric`, replaces it |
 | `editor(name, editor)` | Registers a rich text editor that `RichText::editor(name)` can choose |
+| `map(name, component)` | Registers a map driver that a provider's `map` option can name. The component takes `marker`, `center` and `zoom` as `{lat, lng}` and a number, `editable`, `options` (the provider's browser options) and `label`, and emits `update:marker` with `{lat, lng}` |
 | `part(name, component)` | Replaces a screen part |
 | `slot(name, component)`, `AppSlot` | Adds a component to a slot point, and renders one: `<AppSlot name="sidebar.after-nav" />` |
 | `view(path, component)` | Registers a component that `views()` can name. The shared build does it for `resources/admin/views` |

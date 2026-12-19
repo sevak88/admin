@@ -6,6 +6,7 @@ use App\Enums\OrderStatus;
 use App\Models\Customer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Rule;
+use WebtopUs\Admin\Fields\Address;
 use WebtopUs\Admin\Fields\Boolean;
 use WebtopUs\Admin\Fields\Columns;
 use WebtopUs\Admin\Fields\Computed;
@@ -77,6 +78,12 @@ class CustomerResource extends Resource
                     Country::make('Country')->only(self::MARKETS)->first(['DE'])->rules(['required'])->sortable(),
                     Text::make('City')->rules(['required', 'string', 'max:120'])->sortable(),
                 ]),
+                Address::make('Street address', 'address')
+                    ->coordinates('latitude', 'longitude')
+                    ->parts(['postcode' => 'postcode'])
+                    ->countries(self::MARKETS)
+                    ->hideFromIndex()
+                    ->help('Start typing, then choose the address to place it on the map.'),
                 Columns::make([
                     Locale::make('Language')->only(self::LANGUAGES)->first(['en', 'de'])->hideFromIndex(),
                     Timezone::make('Timezone')->withOffsets()->hideFromIndex()->help('So we never call at night.'),

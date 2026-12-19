@@ -221,6 +221,48 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Admin Maps
+    |--------------------------------------------------------------------------
+    |
+    | Address and Location fields draw maps and search places through one of
+    | these providers, the default one unless a field calls provider(). A
+    | provider names the browser's map and the server's geocoder.
+    |
+    | osm draws OpenStreetMap tiles with Leaflet and searches with Photon,
+    | which needs no key. Set its geocoder to nominatim for OpenStreetMap's
+    | own search, with a Search button, or point url at your own server.
+    |
+    | google uses Google Maps and the Places API (New). The key stays on the
+    | server, and the browser key, restricted to your admin's address, draws
+    | the map. A map ID turns on Google's advanced markers.
+    |
+    */
+
+    'maps' => [
+        'provider' => env('ADMIN_MAP_PROVIDER', 'osm'),
+        'center' => [20, 0],
+        'zoom' => 2,
+        'providers' => [
+            'osm' => [
+                'map' => 'leaflet',
+                'tiles' => env('ADMIN_MAP_TILES', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
+                'attribution' => '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                'max_zoom' => 19,
+                'geocoder' => 'photon',
+                'url' => null,
+            ],
+            'google' => [
+                'map' => 'google',
+                'geocoder' => 'google',
+                'key' => env('ADMIN_GOOGLE_MAPS_KEY'),
+                'browser_key' => env('ADMIN_GOOGLE_MAPS_BROWSER_KEY', env('ADMIN_GOOGLE_MAPS_KEY')),
+                'map_id' => env('ADMIN_GOOGLE_MAPS_MAP_ID'),
+            ],
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Admin Registration
     |--------------------------------------------------------------------------
     |

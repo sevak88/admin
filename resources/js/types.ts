@@ -19,6 +19,38 @@ export interface FieldProps {
     recordId?: string | null;
 }
 
+/** A point on a map, in degrees. */
+export interface MapPoint {
+    lat: number;
+    lng: number;
+}
+
+/**
+ * The props every map driver component receives, from `window.Admin.map()`. It emits `update:marker` with the point
+ * a click or a drag gives, and follows changes of `marker` from outside by moving the marker and the view.
+ */
+export interface MapProps {
+    marker: MapPoint | null;
+    /** Where the map starts while there is no marker. */
+    center: MapPoint;
+    zoom: number;
+    /** Whether a click or a drag may move the marker. */
+    editable: boolean;
+    /** The provider's browser options, from the field's `meta.map`: `driver`, and `tiles`, `attribution`, `max_zoom`, `key` or `map_id`. */
+    options: Record<string, unknown>;
+    /** The map's accessible name. */
+    label: string;
+}
+
+/** A place a search found, from `GET .../places`. `lat` and `lng` are null until `places/find` completes it. */
+export interface Place {
+    id: string;
+    label: string;
+    lat: number | null;
+    lng: number | null;
+    parts: Record<string, string | null>;
+}
+
 /** The props every rich text editor component receives, and emits `update:modelValue` with HTML or null. */
 export interface RichTextEditorProps {
     modelValue: string | null;
@@ -194,6 +226,8 @@ export interface AdminConfig {
     editorUrls: Record<string, string | null>;
     /** Versioned URL of admin-charts.js, loaded only when a chart widget shows. */
     chartsUrl: string | null;
+    /** Versioned URL of admin-maps.js, loaded only when a map shows. */
+    mapsUrl: string | null;
     /** Versioned URL of admin-icons.js, loaded only when an icon field shows. */
     iconsUrl: string | null;
 }
@@ -605,6 +639,7 @@ declare global {
             AppWidgetGrid: import('vue').Component;
             editor: (name: string, editor: import('vue').Component | RichTextEditorAdapter) => void;
             field: (name: string, component: import('vue').Component) => void;
+            map: (name: string, component: import('vue').Component) => void;
             fieldOptionPage: (uriKey: string, attribute: string, search: string, page: number, params?: Record<string, string>) => Promise<FieldOptionPage>;
             fieldOptions: (uriKey: string, attribute: string, search: string) => Promise<FieldOption[]>;
             filter: (name: string, component: import('vue').Component) => void;

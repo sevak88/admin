@@ -25,6 +25,7 @@ import { inputClasses } from '@/fields/styles';
 import { registerFilter } from '@/filters/registry';
 import { api, request } from '@/lib/api';
 import { registerRichTextEditor } from '@/lib/editor';
+import { registerMapDriver } from '@/lib/maps';
 import { t } from '@/lib/i18n';
 import { icon } from '@/lib/icons';
 import { formatNumber } from '@/lib/numbers';
@@ -66,6 +67,7 @@ window.Admin = {
     icon,
     inputClasses,
     LocaleSwitcher,
+    map: registerMapDriver,
     notify: showNotice,
     part: registerPart,
     relationOptionPage: api.relationOptionPage,

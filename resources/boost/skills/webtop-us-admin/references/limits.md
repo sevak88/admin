@@ -35,10 +35,11 @@ What the package does not do. Check here before promising a feature, and build t
 | File library | No rename. Moving or deleting a file does not update records that use it. Search covers the current folder only, and very large folders are slow | |
 | `Repeater` | No nesting. Items move with buttons only. Sub-fields cannot be translatable, only the whole list. No search or sorting by item values | |
 | `Phone` | No country check, formatting or country picker | |
+| `Address` and `Location` | One marker per field: no areas, routes or several points, and no list filter by distance. Moving the marker never looks up the address. No spatial `POINT` columns. OpenStreetMap tiles stay light in the dark theme | A `Repeater` cannot hold them, so use a related resource with its own `Location` for several points |
 | Conditions | None inside repeater items or on tabs. No `requiredWhen()` beyond the field showing. Exports and the history ignore them | |
 | `dependsOn()` | A callback cannot set another field's value, such as a price from a product. `MorphTo` options cannot be scoped | |
 | Form layout | Sections cannot be nested. Columns hold fields only, all one width. Tabs cannot be nested and have no conditions | |
-| Action forms | No uploads, `MorphTo`, `pivotFields()`, repeaters, `KeyValue` or `dependsOn()` | |
+| Action forms | No uploads, `MorphTo`, `pivotFields()`, repeaters, `KeyValue`, `Address`, `Location` or `dependsOn()` | |
 
 ## Dashboard
 

@@ -1,6 +1,6 @@
 ---
 name: webtop-us-admin
-description: Builds and changes admin screens made with the webtop-us/admin Laravel package. Use when creating or editing resource classes in app/Admin, fields, custom field types, relationships, form layout, conditional or dependent fields, list filters, custom or bulk actions, exports, duplicating, reordering by hand, nested parent and child records such as menus or category trees, the audit log, soft deletes, dashboard widgets, admin roles and permissions, login pages and Cloudflare Turnstile, replacing a resource's list, create, show or edit page with a custom Vue or Blade view, or when customising the admin's views, fields, screen parts, languages and branding.
+description: Builds and changes admin screens made with the webtop-us/admin Laravel package. Use when creating or editing resource classes in app/Admin, fields, address fields with place suggestions, maps and map points, custom field types, relationships, form layout, conditional or dependent fields, list filters, custom or bulk actions, exports, duplicating, reordering by hand, nested parent and child records such as menus or category trees, the audit log, soft deletes, dashboard widgets, admin roles and permissions, login pages and Cloudflare Turnstile, replacing a resource's list, create, show or edit page with a custom Vue or Blade view, or when customising the admin's views, fields, screen parts, languages and branding.
 ---
 
 # Building with webtop-us/admin
@@ -24,7 +24,7 @@ Before changing an existing resource, run `php artisan admin:inspect {resource}`
 | Task | Read |
 | --- | --- |
 | Resource class: labels, title, icon, sidebar groups, list columns, scoping with `query()`, search, page sizes, denying actions | [references/resources.md](references/resources.md) |
-| Choosing a field type and its options, validation, visibility | [references/fields.md](references/fields.md) |
+| Choosing a field type and its options, validation, visibility, addresses and map points with their providers | [references/fields.md](references/fields.md) |
 | `BelongsTo`, `BelongsToMany` with pivot values, `HasMany`, `HasOne`, polymorphic and through relationships | [references/relationships.md](references/relationships.md) |
 | Tabs, sections and columns, fields shown by condition, choices that follow another field, translatable fields | [references/forms.md](references/forms.md) |
 | Buttons that run code, bulk actions, action forms, inline editing, exports, duplicating, reordering and nesting, history, recycle bin, global search | [references/actions.md](references/actions.md) |

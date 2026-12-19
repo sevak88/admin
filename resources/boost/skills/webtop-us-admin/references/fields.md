@@ -1,6 +1,6 @@
 # Fields
 
-Full guides: [How fields work](https://admin.webtop.us/docs/fields/), [Text](https://admin.webtop.us/docs/fields/text.html), [Numbers and prices](https://admin.webtop.us/docs/fields/numbers.html), [Choices](https://admin.webtop.us/docs/fields/choices.html), [Dates and times](https://admin.webtop.us/docs/fields/dates.html), [Files and images](https://admin.webtop.us/docs/fields/files.html), [File library and media](https://admin.webtop.us/docs/fields/file-library.html), [Rich text, Markdown and code](https://admin.webtop.us/docs/fields/rich-text.html), [Repeater](https://admin.webtop.us/docs/fields/repeater.html).
+Full guides: [How fields work](https://admin.webtop.us/docs/fields/), [Text](https://admin.webtop.us/docs/fields/text.html), [Numbers and prices](https://admin.webtop.us/docs/fields/numbers.html), [Choices](https://admin.webtop.us/docs/fields/choices.html), [Dates and times](https://admin.webtop.us/docs/fields/dates.html), [Files and images](https://admin.webtop.us/docs/fields/files.html), [File library and media](https://admin.webtop.us/docs/fields/file-library.html), [Rich text, Markdown and code](https://admin.webtop.us/docs/fields/rich-text.html), [Repeater](https://admin.webtop.us/docs/fields/repeater.html), [Addresses and maps](https://admin.webtop.us/docs/fields/maps.html).
 
 Every field is created with `Type::make('Label', 'attribute')`. The attribute defaults to the label in snake case. All field classes are in `WebtopUs\Admin\Fields`.
 
@@ -61,6 +61,8 @@ Every field is created with `Type::make('Label', 'attribute')`. The attribute de
 | `Time` | `H:i:s` | `withSeconds()`, `minuteStep(int)`, `min('09:00')`, `max('18:00')` |
 | `Month` | `Y-m` text, or the first day with a date cast | `min('2026-03')`, `max('2026-11')` |
 | `DateRange` | Two columns, value `{start, end}` | `endsAt('ends_on')`, required, `withTime()`, `openEnded()`, `min()`, `max()` |
+| `Address` | The address text, plus optional point and part columns. Value `{address, lat, lng, parts}` | `autocomplete(bool)`, `coordinates('lat', 'lng')` or `coordinates('json_column')`, `parts([...])`, `countries([...])`, `provider()`, `center()`, `zoom()` |
+| `Location` | A point on a map in two decimal columns, or one JSON column. Value `{lat, lng}` | `longitude('lng')` or `json()`, required, `search()`, `countries([...])`, `provider()`, `center()`, `zoom()` |
 | `File` | Path on a disk | `disk()`, `directory()`, `visibility()`, `keepFiles()` |
 | `Image` | Path on a disk, images only, no SVG | As `File` |
 | `Gallery` | JSON list of paths, or `{path, alt}` with `altText()` | As `File`, plus `files()`, `altText()`, `minFiles(int)`, `maxFiles(int)` |
@@ -118,6 +120,24 @@ Code::make('Settings')->json(),                               // validated JSON,
 - Set a `max` rule: the sanitizer has no length limit.
 - The default editor comes from `admin.rich_text.editor` or `ADMIN_RICH_TEXT_EDITOR`.
 
+## Addresses and maps
+
+```php
+Address::make('Address')                                       // text with suggestions as you type
+    ->coordinates('latitude', 'longitude')                     // also store the point, and show a map
+    ->parts(['city' => 'city', 'postcode' => 'zip', 'country_code' => 'country'])
+    ->countries(['de', 'at']),
+Address::make('Billing address')->autocomplete(false),         // a plain input
+Location::make('Location', 'latitude')->longitude('longitude')->search(),
+Location::make('Drop-off point')->json(),                      // {"lat": .., "lng": ..} in one column
+```
+
+- Use `decimal(10, 7)` columns for coordinates, or a JSON column with an `array` cast for `json()`.
+- `parts()` names columns for parts of the chosen place: `house_number`, `street`, `city`, `state`, `postcode`, `country` and `country_code`. Parts are written only when a suggestion is chosen, and no other field may write those columns. Show a part elsewhere with a `readonly()` field.
+- The host's rules on `Address` apply to the text. `required` never needs the point, because an address may be typed that no provider knows. A `required` `Location` needs both coordinates.
+- Providers come from `admin.maps`: `osm`, the default, draws OpenStreetMap tiles with Leaflet and searches with Photon, with no key. `google` needs `ADMIN_GOOGLE_MAPS_KEY`. Pick one per field with `provider('google')`, or for all with `ADMIN_MAP_PROVIDER`. Never show Google's suggestions on an `osm` map: Google's terms forbid it.
+- Neither field can be translatable, inline edited, in a `Repeater` or in an action form.
+
 ## Repeater
 
 ```php
@@ -130,16 +150,16 @@ Repeater::make('FAQ', 'faq')
 ```
 
 - The column must be JSON, or text holding JSON. An `array` cast is recommended.
-- Sub-fields cannot be relationships, `MorphTo` included, uploads, `FileManager`, `DateRange`, `Slug`, `Password`, `Secret`, `KeyValue`, `Computed` or another `Repeater`, and cannot have conditions, `dependsOn()`, `translatable()` or `readonly()`. The whole repeater can be `translatable()`.
+- Sub-fields cannot be relationships, `MorphTo` included, uploads, `FileManager`, `DateRange`, `Address`, `Location`, `Slug`, `Password`, `Secret`, `KeyValue`, `Computed` or another `Repeater`, and cannot have conditions, `dependsOn()`, `translatable()` or `readonly()`. The whole repeater can be `translatable()`.
 
 ## Other notes
 
 - `Tags` suggests but never enforces. Use `Select::multiple()` for fixed choices.
 - `KeyValue` cannot be translatable, inline edited or repeated.
 - `Computed` is never on a form and never written, sorted or searched. Eager load what its closure reads with `with()`, or in `query()`.
-- `DateRange` writes two columns, so no other field may write the second one.
+- `DateRange` writes two columns, so no other field may write the second one. The same goes for the point and part columns of `Address` and `Location`.
 - `DateTime` and `Time` do no timezone conversion.
-- Only `Text`, `Textarea`, `RichText`, `Code` without `json()`, `Slug`, `Url`, `Number`, `Color` and `Repeater` can be translatable. `translatable()` throws for every other type, including `Select` and the lists built on it (`Country`, `Locale`, `Timezone`, `Year`, `Icon`), `Markdown`, `Email`, `Phone`, `Price`, `Slider`, `Rating`, `Boolean`, dates, uploads, relationships, `Tags`, `KeyValue`, `Password`, `Secret`, `Hidden` and `Computed`.
+- Only `Text`, `Textarea`, `RichText`, `Code` without `json()`, `Slug`, `Url`, `Number`, `Color` and `Repeater` can be translatable. `translatable()` throws for every other type, including `Select` and the lists built on it (`Country`, `Locale`, `Timezone`, `Year`, `Icon`), `Address`, `Location`, `Markdown`, `Email`, `Phone`, `Price`, `Slider`, `Rating`, `Boolean`, dates, uploads, relationships, `Tags`, `KeyValue`, `Password`, `Secret`, `Hidden` and `Computed`.
 
 ## A field type of your own
 

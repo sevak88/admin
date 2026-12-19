@@ -10,6 +10,7 @@ use WebtopUs\Admin\Http\Controllers\DashboardController;
 use WebtopUs\Admin\Http\Controllers\DuplicateController;
 use WebtopUs\Admin\Http\Controllers\ExportController;
 use WebtopUs\Admin\Http\Controllers\FieldOptionsController;
+use WebtopUs\Admin\Http\Controllers\FieldPlacesController;
 use WebtopUs\Admin\Http\Controllers\FieldRefreshController;
 use WebtopUs\Admin\Http\Controllers\FieldSlugController;
 use WebtopUs\Admin\Http\Controllers\FieldUploadController;
@@ -108,6 +109,14 @@ Route::post('resources/{adminResource}/fields/{attribute}/refresh', FieldRefresh
 Route::get('resources/{adminResource}/fields/{attribute}/slug', FieldSlugController::class)
     ->middleware('throttle:120,1')
     ->name('fields.slug');
+
+Route::get('resources/{adminResource}/fields/{attribute}/places', [FieldPlacesController::class, 'search'])
+    ->middleware('throttle:120,1')
+    ->name('fields.places');
+
+Route::get('resources/{adminResource}/fields/{attribute}/places/find', [FieldPlacesController::class, 'find'])
+    ->middleware('throttle:120,1')
+    ->name('fields.places.find');
 
 Route::post('resources/{adminResource}/actions/{action}', [ActionController::class, 'standalone'])->name('actions.run');
 Route::get('resources/{adminResource}/actions/{action}/form', [ActionController::class, 'standaloneForm'])->name('actions.form');

@@ -53,6 +53,7 @@ class FrontendConfig
      *     translations: array<string, string>,
      *     editorUrls: array<string, ?string>,
      *     chartsUrl: ?string,
+     *     mapsUrl: ?string,
      *     iconsUrl: ?string,
      * }
      */
@@ -90,6 +91,7 @@ class FrontendConfig
                 'suneditor' => Assets::url('admin-editor-suneditor.js'),
             ],
             'chartsUrl' => Assets::url('admin-charts.js'),
+            'mapsUrl' => Assets::url('admin-maps.js'),
             'iconsUrl' => Assets::url('admin-icons.js'),
         ];
     }
